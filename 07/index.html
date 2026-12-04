@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0907">
+  <meta name="description" content="Cyber week broke records, and nearly a third of the visits to online stores weren't people. Tonight the store is open late, and one of the bots is yours.">
+  <meta property="og:title" content="One in three shoppers was a bot.">
+  <meta property="og:description" content="A department store at midnight, with a shopping bot of your own.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://simibharaj.me/aiimo/07/">
+  <meta property="og:site_name" content="ai, in my opinion">
+  <meta property="og:image" content="https://simibharaj.me/aiimo/07/assets/storefront.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="A department store entrance at night with its windows lit.">
+  <link rel="canonical" href="https://simibharaj.me/aiimo/07/">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/libre-caslon-text-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <title>One in three shoppers was a bot. | ai, in my opinion · edition 07</title>
+<style>
+@font-face{font-family:"Libre Caslon Text";src:url("assets/fonts/libre-caslon-text-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url("assets/fonts/libre-caslon-text-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url("assets/fonts/libre-caslon-text-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url("assets/fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url("assets/fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url("assets/fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+/* layout: a department store at night. one full-screen photo per floor stays fixed behind everything and pushes in as you scroll. content sits on smoked-glass cards with gaps so the room stays in view. brass elevator doors close and open between floors. paper is kept for paper things: tags, the receipt, the audit pages. */
+:root{
+  --bg:#0f0907; --panel:rgba(19,12,9,.9); --panel2:rgba(40,27,19,.92);
+  --ink:#f6efe2; --ink2:#d6cab6; --ink3:#ab9c86;
+  --brass:#e3bf82; --brass2:#c39a56; --brassd:#8a6630;
+  --paper:#f6efe1; --pi:#1e1612; --pi2:#5e5146; --pline:#c9bda9;
+  --line:rgba(227,191,130,.34); --line2:rgba(246,239,226,.16);
+  --bot:#a9cdf2; --botd:#2b5d8c; --red:#e0626c; --redd:#9a2233;
+  --serif:"Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --sans:"Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gut:16px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+p{margin:0 0 16px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--brass)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the picture behind everything */
+.cinema{position:fixed;inset:0;z-index:0;overflow:hidden;background:#090504}
+.layer{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.layer.showing{opacity:1;visibility:visible;transition:opacity .5s ease}
+.layer img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;transform-origin:50% 46%}
+@media (prefers-reduced-motion:no-preference){.layer.showing{animation:breathe 16s ease-in-out infinite alternate}}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
+.cinema .veil{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 42%,rgba(15,9,7,0) 40%,rgba(15,9,7,.5) 100%),linear-gradient(180deg,rgba(15,9,7,.5) 0,rgba(15,9,7,0) 20%,rgba(15,9,7,0) 70%,rgba(15,9,7,.55) 100%)}
+.bloom{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 58% 53%,#fff6de 0,#ffe2ac 30%,#eeb264 66%,#8f5a27 100%)}
+
+/* elevator doors */
+.liftov{position:fixed;inset:0;z-index:20;pointer-events:none;visibility:hidden;overflow:hidden}
+.liftov.on{visibility:visible}
+.door{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.door.l{clip-path:inset(0 50% 0 0);transform:translateX(-51%)}
+.door.r{clip-path:inset(0 0 0 50%);transform:translateX(51%)}
+.liftov.auto .door{transition:transform .8s cubic-bezier(.65,0,.3,1)}
+.dest{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;padding:24px}
+.liftov.auto .dest{transition:opacity .3s ease .5s}
+.plate{background:rgba(15,9,7,.9);border:1px solid var(--brass);outline:1px solid rgba(227,191,130,.35);outline-offset:5px;padding:22px 28px 24px;text-align:center;min-width:250px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.dial{display:flex;justify-content:center;gap:4px;font:600 15px/1 var(--sans);font-variant-numeric:tabular-nums;margin-bottom:18px}
+.dial span{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:var(--ink3)}
+.dial span.cur{background:var(--brass);color:var(--pi)}
+.plate small{display:block;font:600 13px/1 var(--sans);letter-spacing:.18em;color:var(--brass)}
+.plate b{display:block;font:400 44px/1.05 var(--serif);letter-spacing:-.03em;margin:10px 0 4px}
+.plate i{display:block;font:italic 400 22px/1.2 var(--serif);color:var(--brass)}
+
+/* top bar */
+.mast{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(env(safe-area-inset-top,0px) + 13px) max(var(--gut),env(safe-area-inset-right,0px)) 22px max(var(--gut),env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(15,9,7,.96) 0,rgba(15,9,7,.86) 55%,rgba(15,9,7,0) 100%);pointer-events:none}
+.mast-in{display:flex;align-items:baseline;gap:12px}
+.wordmark{font:400 19px/1.2 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.wordmark em{font-style:italic}
+.mast .ed{font:500 14px/1 var(--sans);color:var(--brass);padding-left:12px;border-left:1px solid var(--line);display:none;white-space:nowrap}
+.mast .spacer{flex:1}
+.mbtn{pointer-events:auto;background:none;border:0;padding:6px 0;font:500 14px/1 var(--sans);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.mbtn b{font-weight:600;color:var(--brass);font-variant-numeric:tabular-nums}
+.mbtn.rc{color:var(--ink)}
+.mbtn.rc.print{animation:pulse .7s ease}
+@keyframes pulse{30%{transform:translateY(2px);color:var(--brass)}}
+.mast-rule{height:1px;background:var(--line2);margin-top:9px;position:relative}
+.mast-rule i{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--brass)}
+@media (min-width:560px){.mast .ed{display:inline}}
+
+/* the printed slip, the receipt sheet, the toast */
+.slip{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 50px);z-index:41;max-width:min(300px,calc(100% - 24px));background:var(--paper);color:var(--pi);font:500 14px/1.4 var(--mono);padding:9px 12px 12px;transform:translateY(-14px);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.slip::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;background:linear-gradient(135deg,var(--paper) 33%,transparent 33%) 0 0/10px 10px,linear-gradient(225deg,var(--paper) 33%,transparent 33%) 0 0/10px 10px}
+.slip.on{transform:none;opacity:1}
+.slip small{display:block;font:600 12px/1.2 var(--sans);letter-spacing:.14em;color:var(--pi2);margin-bottom:3px}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(460px,100%);max-height:82vh;overflow-y:auto;z-index:55;transition:transform .35s ease;background:var(--paper);color:var(--pi);padding:24px 20px calc(env(safe-area-inset-bottom,0px) + 20px);box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+.sheet.open{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);background:var(--ink);color:var(--pi);padding:10px 16px;z-index:60;font-size:15.5px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1}
+
+main{position:relative;z-index:1;padding-bottom:60px}
+.col{max-width:620px;margin:0 auto}
+
+/* small signs and shared bits */
+.sign{display:flex;align-items:center;gap:12px;font:600 13px/1.2 var(--sans);letter-spacing:.16em;color:var(--brass);margin:0}
+.sign i{width:30px;height:1px;background:var(--brass);flex:none}
+.eyebrow{font:600 13px/1.2 var(--sans);letter-spacing:.16em;color:var(--brass);margin:0 0 10px;display:block}
+.src{font-size:15px;line-height:1.5;color:var(--ink2)}
+.src a{color:var(--ink)}
+.rule{border:0;border-top:1px solid var(--line2);margin:26px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--brass);color:var(--pi);border:1px solid var(--brass);border-radius:2px;padding:13px 22px;font:600 16.5px/1.2 var(--sans);text-decoration:none;cursor:pointer;min-height:50px;transition:background .2s}
+.btn:hover{background:#efd09a}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:rgba(227,191,130,.12)}
+.btn[disabled]{background:rgba(246,239,226,.12);border-color:transparent;color:var(--ink3);cursor:default}
+.btn.wide{width:100%}
+.link{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:16.5px;color:inherit}
+:is(.btn,.link,.chip,.opt,.mcard,.set,.mbtn,.key,a,.vbtn):focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid rgba(246,239,226,.5);background:none;border-radius:2px;padding:9px 15px;font:500 16px/1.2 var(--sans);cursor:pointer;min-height:44px;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--brass)}
+.chip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--pi)}
+.field{width:100%;margin-top:10px;border:1px solid rgba(246,239,226,.34);border-radius:2px;padding:12px 13px;font-size:17px;background:rgba(246,239,226,.05);color:var(--ink)}
+.field::placeholder{color:var(--ink3)}
+.field:focus{outline:2px solid var(--brass);outline-offset:1px}
+.out{min-height:28px;margin:14px 0 0;font-weight:500}
+.say{border-left:1px solid var(--brass);padding:2px 0 2px 18px;margin:0 0 6px}
+.say p{font:italic 400 23px/1.32 var(--serif);letter-spacing:-.01em;margin:0}
+.by{font-size:15px;color:var(--ink2);margin:10px 0 0 19px}
+.paper{background:var(--paper);color:var(--pi)}
+.draft{font-size:15px;color:var(--ink3);border:1px dashed rgba(246,239,226,.3);padding:8px 10px;margin:12px 0 0}
+
+/* the street */
+.hero{height:230svh}
+.hero-inner{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(22px,var(--gut)) calc(env(safe-area-inset-bottom,0px) + 38px)}
+#coverCopy{position:relative;width:100%}
+#coverCopy::before{content:"";position:absolute;inset:-210px -22px -80px;background:linear-gradient(180deg,rgba(15,9,7,0),rgba(15,9,7,.72) 30%,rgba(15,9,7,.88) 46%,rgba(15,9,7,.94));z-index:-1;pointer-events:none}
+h1{font-size:clamp(50px,14.6vw,112px);line-height:.95;letter-spacing:-.045em;margin:16px 0 18px}
+.dek{font-size:19.5px;line-height:1.45;max-width:33ch;margin:0 0 14px}
+.essayline{font-size:15.5px;color:var(--ink2);margin:0 0 24px;max-width:42ch}
+.cue{display:flex;align-items:center;gap:12px;font:600 13px/1 var(--sans);letter-spacing:.16em;color:var(--brass);margin:0}
+.cue i{width:1px;height:34px;background:var(--brass);display:block}
+@media (prefers-reduced-motion:no-preference){.cue i{animation:drip 1.8s ease-in-out infinite}}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:.2}}
+
+/* a floor: you arrive on the scene, then cards float over it */
+.floor,.lobby{position:relative;padding:0 var(--gut)}
+.arrival{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6px 34px}
+.arrival::before{content:"";position:absolute;left:calc(var(--gut) * -1);right:calc(var(--gut) * -1);bottom:-40px;height:78%;background:linear-gradient(180deg,rgba(15,9,7,0),rgba(15,9,7,.74) 52%,rgba(15,9,7,.86) 82%,rgba(15,9,7,0));pointer-events:none}
+.arrival .col{position:relative;width:100%}
+h2{font-size:clamp(40px,11vw,72px);line-height:.99;letter-spacing:-.04em;margin:16px 0 16px}
+.lede{font-size:19px;line-height:1.48;max-width:35ch;margin:0}
+.card{position:relative;max-width:620px;margin:0 auto 18px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:26px 22px 28px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+@supports ((-webkit-backdrop-filter:blur(8px)) or (backdrop-filter:blur(8px))){.card{background:rgba(19,12,9,.8);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%)}}
+.card h3{font-size:30px;line-height:1.06;letter-spacing:-.03em;margin:0 0 12px}
+.card h4{font:600 18.5px/1.3 var(--sans);margin:0 0 4px}
+.card > :last-child{margin-bottom:0}
+.gap{min-height:44svh;display:flex;align-items:center;justify-content:center;padding:30px 6px}
+.gap.short{min-height:22svh}
+.botsay{display:inline-flex;align-items:center;gap:12px;background:rgba(15,9,7,.84);border:1px solid var(--line);border-radius:99px;padding:10px 20px 10px 12px;font-size:16.5px;line-height:1.35;max-width:440px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.botsay b{color:var(--bot);font-weight:600}
+.boticon{width:30px;height:30px;flex:none;fill:none;stroke:var(--bot);stroke-width:1.5;stroke-linecap:round}
+.boticon .f{fill:var(--bot);stroke:none}
+.boticon.big{width:56px;height:56px}
+.call{display:flex;align-items:center;gap:16px;width:100%;max-width:620px;margin:0 auto;text-align:left;background:rgba(15,9,7,.86);border:1px solid var(--brass);border-radius:4px;padding:16px 18px;cursor:pointer;color:var(--ink);text-decoration:none;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.call .knob{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f6dcab,#c39a56 60%,#8a6630);color:var(--pi);font-size:18px;box-shadow:0 0 0 4px rgba(227,191,130,.18)}
+.call small{display:block;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;color:var(--brass);margin-bottom:5px}
+.call span{font:400 25px/1.1 var(--serif);letter-spacing:-.025em}
+.call:hover .knob{box-shadow:0 0 0 7px rgba(227,191,130,.26)}
+.shaft{height:160svh}
+
+/* the lobby */
+.lobby .arrival{min-height:120svh}
+.botcard{display:flex;align-items:center;gap:16px;margin:0 0 6px}
+.botname{font:400 34px/1 var(--serif);letter-spacing:-.03em;margin:0 0 5px}
+.rintro{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.minircpt{width:112px;background:var(--paper);color:var(--pi);font:500 11.5px/1.5 var(--mono);padding:10px 9px 12px;position:relative;transform:rotate(-3deg);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.minircpt::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;background:linear-gradient(135deg,var(--paper) 33%,transparent 33%) 0 0/10px 10px,linear-gradient(225deg,var(--paper) 33%,transparent 33%) 0 0/10px 10px}
+.minircpt hr{border:0;border-top:1px dashed var(--pline);margin:6px 0}
+.minircpt b{display:block;text-align:center;font:400 13px/1.2 var(--serif)}
+.directory ol{list-style:none;margin:16px 0 22px;padding:0;border-top:1px solid var(--line2)}
+.directory li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line2)}
+.directory li b{font:400 26px/1 var(--serif);width:24px;color:var(--brass);flex:none}
+.directory li span{font-weight:500}
+.directory li small{display:block;font-weight:400;font-size:15px;color:var(--ink2)}
+
+/* floor 1: the security monitor */
+.monitor{background:#0b0d0c;border:1px solid rgba(246,239,226,.22);border-radius:4px;overflow:hidden;margin:18px 0 0}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;font:500 13.5px/1.2 var(--mono);color:#cfe0d6;border-bottom:1px solid rgba(246,239,226,.12)}
+.mhead .rec{display:inline-flex;align-items:center;gap:7px}
+.mhead .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media (prefers-reduced-motion:no-preference){.mhead .rec::before{animation:blink 1.4s steps(2) infinite}}
+@keyframes blink{50%{opacity:.25}}
+.planwrap{position:relative;background:radial-gradient(90% 90% at 50% 40%,rgba(190,220,205,.09),transparent 70%)}
+.planwrap::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);pointer-events:none}
+.plan{display:block;width:100%;height:auto}
+.plan .shelf{fill:rgba(246,239,226,.07);stroke:rgba(246,239,226,.22);stroke-width:1}
+.plan text{font:500 11px var(--mono);fill:#a9bcb1}
+.plan .trace{fill:none;stroke:#eef3ee;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.plan .stop,.plan .end{fill:#eef3ee;opacity:0}
+.monitor.draw .trace{animation:trace 1.9s ease-in-out forwards}
+.monitor.draw .stop{animation:fadein .3s ease 1.7s forwards}
+.monitor.draw .end{animation:fadein .2s ease 1.9s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.monitor.is-person .trace{stroke:var(--brass)}.monitor.is-person .stop,.monitor.is-person .end{fill:var(--brass)}
+.monitor.is-bot .trace{stroke:var(--bot)}.monitor.is-bot .stop,.monitor.is-bot .end{fill:var(--bot)}
+.stamp{position:absolute;right:14px;top:12px;z-index:2;font:700 22px/1 var(--sans);letter-spacing:.14em;padding:8px 12px 7px;border:2.5px solid currentColor;border-radius:4px;transform:rotate(7deg) scale(1.6);opacity:0;background:rgba(11,13,12,.7)}
+.monitor.is-person .stamp{color:var(--brass)}.monitor.is-bot .stamp{color:var(--bot)}
+.monitor.is-person .stamp,.monitor.is-bot .stamp{animation:stamp .28s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes stamp{to{transform:rotate(7deg) scale(1);opacity:1}}
+.mlog{list-style:none;margin:0;padding:12px 14px 4px;font:500 15px/1.45 var(--mono);color:#e3ece6}
+.mlog li{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(246,239,226,.14)}
+.mlog li::before{content:">";color:#8fa79a}
+.mlog li:last-child{border-bottom:0}
+.mfoot{padding:12px 14px 16px}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calls .btn{min-height:54px;font-size:18px}
+.btn.botb{background:none;color:var(--bot);border-color:var(--bot)}
+.btn.botb:hover{background:rgba(169,205,242,.12)}
+.verdict{font-size:17px;line-height:1.45;margin:0 0 14px}
+.verdict b{font-weight:600}
+.verdict b.ok{color:var(--brass)}.verdict b.no{color:var(--red)}
+.pips{display:flex;gap:6px;margin:14px 0 0}
+.pips i{flex:1;height:5px;background:rgba(246,239,226,.16);border-radius:1px}
+.pips i.ok{background:var(--brass)}.pips i.no{background:var(--red)}.pips i.cur{background:rgba(246,239,226,.5)}
+.score{text-align:center;padding:26px 16px 8px}
+.score b{display:block;font:400 76px/1 var(--serif);letter-spacing:-.04em;color:var(--brass)}
+.score span{font:600 13px/1.2 var(--sans);letter-spacing:.16em;color:var(--ink2)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.opt{border:1px solid rgba(246,239,226,.5);background:none;border-radius:2px;padding:16px 0 14px;font:400 27px/1 var(--serif);letter-spacing:-.03em;cursor:pointer}
+.opt:hover{border-color:var(--brass)}
+.opt.pick{background:rgba(246,239,226,.16)}
+.opt.right{background:var(--brass);border-color:var(--brass);color:var(--pi)}
+
+/* floor 2: the memory shelf */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 12px}
+.side{border:1px solid var(--line2);border-radius:3px;padding:12px 12px 11px;min-width:0}
+.side .who{display:flex;align-items:center;gap:8px;font:600 13px/1.2 var(--sans);letter-spacing:.14em;color:var(--ink2);min-width:0}
+.side .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side.bot .who{color:var(--bot)}
+.side .who .boticon{width:20px;height:20px}
+.side b{display:block;font:400 36px/1.1 var(--serif);letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.side small{display:block;font-size:14.5px;line-height:1.35;color:var(--ink2);min-height:39px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:9px 0 7px;max-width:120px}
+.mini i{aspect-ratio:1/1.1;background:rgba(246,239,226,.14);border-radius:1px;transition:background .2s}
+.mini.done i{background:var(--bot)}
+.mshelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;border-radius:4px;background:linear-gradient(180deg,#2b1a11,#170d08);border:1px solid var(--line);box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+.mcard{position:relative;aspect-ratio:1/1.24;border:0;padding:0;background:none;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent;min-width:0}
+.mface{position:absolute;inset:0;border-radius:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s cubic-bezier(.4,.1,.3,1);overflow:hidden}
+.mface.back{background:repeating-linear-gradient(45deg,rgba(227,191,130,.09) 0 6px,transparent 6px 12px),#3a2417;border:1px solid var(--brass2);display:grid;place-items:center}
+.mface.back span{font:italic 400 22px/1 var(--serif);color:var(--brass);width:40px;height:40px;border:1px solid var(--brass2);border-radius:50%;display:grid;place-items:center;background:#2a1a10}
+.mface.front{transform:rotateY(180deg);background:#230a0c;border:1px solid var(--brass2);display:flex;flex-direction:column}
+.mface.front img{width:100%;flex:1;min-height:0;object-fit:cover;display:block}
+.mcard.open .back{transform:rotateY(180deg)}
+.mcard.open .front{transform:rotateY(360deg)}
+.mcard.hit .front{box-shadow:0 0 0 2px var(--brass),0 0 22px rgba(227,191,130,.45)}
+.mcard.hit{cursor:default}
+.mcard.miss .front{animation:shake .35s ease .3s}
+@keyframes shake{25%{translate:-3px 0}75%{translate:3px 0}}
+.mfootrow{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px}
+
+/* paper receipts with real numbers */
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin:14px -2px 0;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.rcpt{flex:0 0 84%;scroll-snap-align:center;min-width:0;background:var(--paper);color:var(--pi);padding:20px 18px;font:500 14.5px/1.5 var(--mono);position:relative}
+.rcpt::after,.longrcpt::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:linear-gradient(135deg,var(--paper) 33%,transparent 33%) 0 0/12px 12px,linear-gradient(225deg,var(--paper) 33%,transparent 33%) 0 0/12px 12px}
+.rcpt .no{color:var(--pi2)}
+.rcpt .amt{font:400 50px/1 var(--serif);letter-spacing:-.04em;margin:12px 0 8px}
+.rcpt .what{font:400 16.5px/1.45 var(--sans)}
+.rcpt .who{margin-top:12px;color:var(--pi2);font:400 14.5px/1.4 var(--sans)}
+.rcpt hr{border:0;border-top:1px dashed var(--pline);margin:12px 0}
+.decknav{display:flex;gap:18px;align-items:center;margin-top:8px}
+.decknav span{font-size:15px;color:var(--ink2);margin-left:auto}
+
+/* floor 3: the wall of tvs */
+.tvwall{margin-top:16px}
+.tv{border-radius:8px;background:#050506;border:1px solid rgba(246,239,226,.26);padding:9px 9px 0;box-shadow:0 0 60px rgba(120,160,255,.14)}
+.tvscreen{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:16/12.6;display:flex;flex-direction:column;background:#0b1020}
+.tvscreen > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.6)}
+.tvscreen::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,10,24,.5),rgba(6,10,24,.2) 30%,rgba(6,10,24,.82) 100%),repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none}
+.tvhead{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:11px 13px 0;font:600 13px/1.3 var(--sans);letter-spacing:.1em;color:#e4ebf8}
+.tvhead .live{background:var(--redd);color:#fff;padding:2px 7px;border-radius:2px;margin-right:6px}
+.tvbody{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px 12px}
+.tvbody .big{font:500 19.5px/1.32 var(--sans);margin:0;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.tvbody .big span{opacity:0}
+.tvbody.play .big span{animation:fadein .01s linear calc(var(--i) * 42ms + 250ms) forwards}
+.chyron{position:relative;z-index:2;background:var(--paper);color:var(--pi);font:600 14.5px/1.25 var(--sans);padding:7px 13px;display:flex;gap:10px;align-items:center}
+.chyron::before{content:"";width:8px;height:8px;background:var(--redd);flex:none}
+.tvscreen.zap::after,.set.zap::after{content:"";position:absolute;inset:0;z-index:5;background:repeating-linear-gradient(0deg,rgba(255,255,255,.24) 0 2px,rgba(8,8,12,.92) 2px 5px);animation:static .32s steps(3) forwards}
+@keyframes static{0%{opacity:1;background-position:0 0}50%{opacity:.9;background-position:0 7px}100%{opacity:0;background-position:0 13px}}
+.tvstand{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 4px 9px;font:500 13px/1.2 var(--mono);color:#93a0b8}
+.tvstand i{width:7px;height:7px;border-radius:50%;background:#6fd08c;box-shadow:0 0 8px #6fd08c;flex:none}
+.tvsrc{margin:10px 2px 0}
+.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.set{position:relative;border:1px solid rgba(246,239,226,.2);border-radius:4px;background:#050506;padding:4px 4px 0;cursor:pointer;overflow:hidden;min-width:0;text-align:left}
+.set img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px;filter:brightness(.72)}
+.set small{display:block;font:500 12.5px/1.25 var(--sans);color:var(--ink2);padding:6px 2px 7px;min-height:52px}
+.set small b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em}
+.set[aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.set[aria-pressed="true"] img{filter:none}
+.remote{display:flex;align-items:center;gap:12px;margin:14px auto 0;padding:9px 12px;background:linear-gradient(180deg,#221a18,#110c0b);border:1px solid rgba(246,239,226,.18);border-radius:99px;width:fit-content;max-width:100%}
+.key{width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,239,226,.3);background:#2b2220;cursor:pointer;font:600 13px/1 var(--sans);color:var(--ink)}
+.key:hover{border-color:var(--brass)}
+.remote span{font:500 14px/1.2 var(--mono);color:var(--ink2);padding:0 6px;white-space:nowrap}
+
+/* floor 4: the mirror */
+.mirror{position:relative;margin:4px auto 22px;width:min(300px,84%);aspect-ratio:9/16;border-radius:160px 160px 6px 6px;border:8px solid #c9a25f;box-shadow:0 0 0 1px #7d5f2c,inset 0 0 0 1px #7d5f2c,0 30px 70px rgba(0,0,0,.6);background:linear-gradient(165deg,#3a2a26,#17100e);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--ink2);font-size:16px}
+.mirror video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vbtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;background:rgba(15,9,7,.78);border:1px solid var(--brass);color:var(--ink);border-radius:99px;padding:9px 16px;font:600 14.5px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.essaycard .t{font:400 28px/1.12 var(--serif);letter-spacing:-.03em;margin:6px 0 14px}
+
+/* floor 5: the gift list */
+.person{border:1px solid var(--line2);border-radius:3px;padding:16px 16px 18px;margin-top:14px}
+.person.done{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 16px}
+.person.done .sum{flex:1 1 200px;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.phead b,.person.done b{font:400 23px/1 var(--serif);letter-spacing:-.02em;color:var(--brass)}
+.step{margin-top:18px}
+.step h4 span{font:400 19px/1 var(--serif);color:var(--brass);margin-right:9px}
+.gifttag{margin-top:22px;padding:18px 40px 18px 18px;position:relative;overflow-wrap:anywhere;font-size:17px;line-height:1.5}
+.gifttag::before{content:"";position:absolute;top:14px;right:14px;width:14px;height:14px;border:1px solid var(--pi);border-radius:50%}
+.gifttag .lbl{font-size:14.5px;color:var(--pi2);display:block;margin-bottom:6px}
+.gifttag mark{background:#ecd9b0;color:#4a3410;padding:0 3px;border-radius:2px}
+.sendrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px}
+.habit{font-weight:600;margin-top:22px}
+
+/* floor 6: the office */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 14px}
+.stat{border:1px solid var(--line);padding:14px 14px 16px;min-width:0}
+.stat b{display:block;font:400 54px/1 var(--serif);letter-spacing:-.045em;color:var(--brass)}
+.stat small{display:block;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;color:var(--ink2);margin-bottom:8px}
+.stat p{font-size:15.5px;line-height:1.42;margin:8px 0 0}
+.gapbar{margin:16px 0 10px}
+.gapbar div{position:relative;height:14px;background:rgba(246,239,226,.08);margin:5px 0 12px}
+.gapbar i{position:absolute;left:0;top:0;bottom:0;background:var(--brass)}
+.gapbar .d i{background:rgba(246,239,226,.5)}
+.gapbar span{display:block;font:500 14px/1.2 var(--sans);color:var(--ink2)}
+.chat{background:#0d0b0b;border:1px solid var(--line2);border-radius:4px;padding:14px;margin-top:14px;font-size:16px;line-height:1.45}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;overflow-wrap:anywhere}
+.bub.q{margin-left:auto;background:#2f2622;border-bottom-right-radius:3px}
+.bub.a{margin-top:10px;background:rgba(246,239,226,.07);border-bottom-left-radius:3px}
+.bub.a ol{margin:8px 0 0;padding:0;list-style:none}
+.bub.a li{display:flex;align-items:center;gap:10px;padding:5px 0}
+.bub.a li b{font:400 17px/1 var(--serif);color:var(--ink3);width:14px}
+.bub.a li i{height:11px;border-radius:2px;background:rgba(246,239,226,.3);display:block}
+.bub.a li.you{border:1px dashed var(--brass);padding:7px 9px;margin-top:6px;color:var(--brass);font-weight:600}
+.bub mark{background:none;color:var(--brass);font-weight:600}
+.offer{border-color:var(--brass);padding-top:0;overflow:hidden}
+.offer .ribbon{display:flex;justify-content:space-between;gap:12px;background:var(--brass);color:var(--pi);font:600 12.5px/1.2 var(--sans);letter-spacing:.12em;padding:9px 22px;margin:0 -22px 24px;white-space:nowrap}
+.offer h3{font-size:38px;line-height:1}
+.checks{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 22px}
+.checks span{border:1px solid var(--line);padding:6px 11px;font:500 15px/1.2 var(--sans)}
+.gets{list-style:none;margin:10px 0 0;padding:0}
+.gets li{position:relative;padding:12px 0 12px 34px;border-top:1px solid var(--line2);font-size:17px;line-height:1.45}
+.gets li::before{content:"";position:absolute;left:4px;top:19px;width:15px;height:8px;border-left:2px solid var(--brass);border-bottom:2px solid var(--brass);transform:rotate(-45deg)}
+.gets b{font-weight:600}
+.pages{position:relative;height:214px;margin:26px 0 8px}
+.page{position:absolute;top:0;width:150px;height:196px;background:var(--paper);color:var(--pi);padding:14px 12px;box-shadow:0 16px 36px rgba(0,0,0,.55);font:600 11.5px/1.3 var(--sans)}
+.page.p1{left:calc(50% - 150px);transform:rotate(-6deg)}
+.page.p2{left:calc(50% - 60px);top:10px;transform:rotate(4deg)}
+.page b{display:block;font:400 17px/1.08 var(--serif);letter-spacing:-.02em;margin:6px 0 10px}
+.page small{display:block;letter-spacing:.12em;color:var(--pi2);font-size:10.5px}
+.page i{display:block;height:7px;border-radius:1px;background:#1e1612;opacity:.82;margin:7px 0}
+.page .n{display:flex;align-items:center;gap:7px;margin:8px 0}
+.page .n u{text-decoration:none;font:400 15px/1 var(--serif);width:10px}
+.page .n i{flex:1;margin:0}
+.page .tag{position:absolute;right:-8px;bottom:14px;background:var(--redd);color:#fff;font:600 10.5px/1 var(--sans);letter-spacing:.14em;padding:5px 8px;transform:rotate(-4deg)}
+.cta-note{font-size:15px;color:var(--ink2);margin:12px 0 0}
+
+/* checkout */
+.longrcpt{font:500 14.5px/1.6 var(--mono);padding:26px 20px 24px;max-width:420px;margin:18px auto 0;position:relative}
+.longrcpt .c{text-align:center}
+.longrcpt .name{font:400 28px/1.1 var(--serif);letter-spacing:-.03em;text-align:center;margin-bottom:4px}
+.longrcpt .name em{font-style:italic}
+.tagl{font:italic 400 17px/1.5 var(--serif);white-space:nowrap}
+.rf{font:600 12px/1.2 var(--sans);letter-spacing:.14em;color:var(--pi2);margin:14px 0 4px}
+.li{display:flex;align-items:baseline;gap:8px}
+.li span:first-child{min-width:0}
+.li i{flex:1;border-bottom:1px dotted #9d9080;transform:translateY(-4px);min-width:12px}
+.li span:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.longrcpt hr,.sheet hr{border:0;border-top:1px dashed var(--pline);margin:14px 0}
+.barcode{height:38px;margin:14px auto 6px;width:78%;background:repeating-linear-gradient(90deg,#1e1612 0 2px,transparent 2px 4px,#1e1612 4px 5px,transparent 5px 9px,#1e1612 9px 12px,transparent 12px 14px)}
+.skipped{font-size:15.5px;color:var(--ink2);margin:18px 0 0}
+.saverow{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.saved{display:block;margin:18px auto 0;max-width:260px;width:100%}
+.tile{border-top:1px solid var(--line2);padding-top:22px;margin-top:26px}
+.tile:first-child{border-top:0;padding-top:0;margin-top:0}
+.tile .t{font:400 29px/1.1 var(--serif);letter-spacing:-.03em;margin:0 0 10px}
+.socials{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;font-size:16.5px}
+
+@media (prefers-reduced-motion:reduce){
+  .layer,.sheet,.mface,.slip{transition:none}
+  .tvscreen.zap::after,.set.zap::after{animation:none;opacity:0}
+  .plan .trace{stroke-dashoffset:0}.plan .stop,.plan .end{opacity:1}
+  .monitor.draw .trace,.monitor.draw .stop,.monitor.draw .end{animation:none}
+  .tvbody .big span{opacity:1;animation:none}
+  .stamp{animation:none!important;opacity:1;transform:rotate(7deg)}
+}
+@media (min-width:760px){
+  :root{--gut:28px}
+  .hero-inner{padding-left:48px;padding-right:48px}
+  .card{padding:34px 34px 36px}
+  .offer .ribbon{margin:0 -34px 28px;padding-left:34px}
+  .tvscreen{aspect-ratio:16/9.6}
+  .tvbody .big{font-size:23px}
+  .mshelf{gap:12px;padding:16px}
+  .rcpt{flex-basis:62%}
+}
+</style>
+</head>
+<body>
+<div class="cinema" aria-hidden="true">
+  <div class="layer showing" data-layer="street"><img id="streetImg" src="assets/storefront.webp" alt=""></div>
+  <div class="layer" data-layer="atrium"><img data-src="assets/atrium.webp" alt=""></div>
+  <div class="layer" data-layer="aisles"><img data-src="assets/aisles.webp" alt=""></div>
+  <div class="layer" data-layer="shelves"><img data-src="assets/shelves.webp" alt=""></div>
+  <div class="layer" data-layer="electronics"><img data-src="assets/electronics.webp" alt=""></div>
+  <div class="layer" data-layer="giftwrap"><img data-src="assets/giftwrap.webp" alt=""></div>
+  <div class="layer" data-layer="office"><img data-src="assets/office.webp" alt=""></div>
+  <div class="layer" data-layer="checkout"><img id="checkoutImg" data-src="assets/checkout.webp" alt=""></div>
+  <div class="veil"></div>
+</div>
+<div class="bloom" id="bloom" aria-hidden="true"></div>
+
+<div class="liftov" id="liftov" aria-hidden="true">
+  <img class="door l" src="assets/doors.webp" alt=""><img class="door r" src="assets/doors.webp" alt="">
+  <div class="dest" id="dest"><div class="plate">
+    <div class="dial" id="dial"><span data-f="G">G</span><span data-f="1">1</span><span data-f="2">2</span><span data-f="3">3</span><span data-f="4">4</span><span data-f="5">5</span></div>
+    <small id="destDir">going up</small><b id="destFloor">floor 1</b><i id="destName">the aisles</i>
+  </div></div>
+</div>
+
+<header class="mast">
+  <div class="mast-in">
+    <span class="wordmark">ai, <em>in my opinion</em></span><span class="ed" id="floorNow">edition 07</span>
+    <span class="spacer"></span>
+    <button class="mbtn" id="snd" type="button" aria-pressed="false">turn sound on</button>
+    <button class="mbtn rc" id="rcBtn" type="button" aria-label="open your receipt">receipt · <b id="rcCount">0</b></button>
+  </div>
+  <div class="mast-rule" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<div class="slip" id="slip" role="status"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-label="your receipt"><div id="sheetBody"></div><p style="margin:16px 0 0"><button class="link" type="button" id="sheetClose">close</button></p></div>
+<div class="toast" id="toast" role="status"></div>
+
+<main>
+
+  <section class="hero" id="hero" data-scene="street" data-floor="G" aria-labelledby="headline">
+    <div class="hero-inner">
+      <div class="col" id="coverCopy">
+        <p class="sign"><span>edition 07</span><i aria-hidden="true"></i><span id="pubdate"></span></p>
+        <h1 id="headline">one in three shoppers was a <em>bot.</em></h1>
+        <p class="dek">cyber week broke records, and nearly a third of the visits to online stores weren't people. tonight the store is open late, and one of the bots is yours.</p>
+        <p class="essayline">my latest essay: <a href="https://aiimo.substack.com/p/will-ai-end-or-save-humanity" target="_blank" rel="noopener">everyone's scared ai will end humanity. what if it's what keeps us alive?</a></p>
+        <p class="cue"><i aria-hidden="true"></i>scroll to walk in</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lobby" id="lobby" data-scene="atrium" data-floor="G" aria-labelledby="lobbyTitle">
+    <div class="arrival"><div class="col">
+      <p class="sign"><span>ground floor</span><i aria-hidden="true"></i><span>the lobby</span></p>
+      <h2 id="lobbyTitle">welcome in. meet your <em>bot.</em></h2>
+      <p class="lede">every shopper gets one tonight. it rides up the store with you and shops next to you. give it a name.</p>
+    </div></div>
+
+    <div class="card">
+      <div class="botcard">
+        <svg class="boticon big" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="6"/><circle cx="12" cy="2.4" r="1" class="f"/><rect x="4" y="6" width="16" height="13" rx="3"/><circle cx="9" cy="12" r="1.4" class="f"/><circle cx="15" cy="12" r="1.4" class="f"/><line x1="9.5" y1="15.8" x2="14.5" y2="15.8"/></svg>
+        <div><p class="botname" data-bot>your bot</p><p class="src" style="margin:0" id="botLine">it doesn't have a name yet.</p></div>
+      </div>
+      <div class="chips" id="botChips"><button class="chip" type="button" aria-pressed="false" data-v="agent 07">agent 07</button><button class="chip" type="button" aria-pressed="false" data-v="the concierge">the concierge</button><button class="chip" type="button" aria-pressed="false" data-v="the valet">the valet</button></div>
+      <input class="field" id="botInput" maxlength="14" placeholder="or type a name" aria-label="name your bot" autocomplete="off">
+    </div>
+
+    <div class="card">
+      <div class="rintro">
+        <div class="minircpt" aria-hidden="true"><b>aiimo &amp; co.</b><hr>shopping with<br><span data-bot>your bot</span><hr>floor 1 ...<br>floor 2 ...</div>
+        <div>
+          <span class="eyebrow">your receipt</span>
+          <p style="margin-bottom:10px">everything you play and answer tonight prints on a receipt. it's your score for the night, and you take it home at checkout.</p>
+          <p class="src" style="margin:0">it lives at the top right of your screen. tap it any time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card directory">
+      <span class="eyebrow">store directory</span>
+      <h3>five floors, about <em>six minutes.</em></h3>
+      <ol>
+        <li><b>1</b><span>the aisles<small>person or bot? you make the call</small></span></li>
+        <li><b>2</b><span>the shelves<small>a memory game against your bot</small></span></li>
+        <li><b>3</b><span>electronics<small>every tv is on the same story</small></span></li>
+        <li><b>4</b><span>gift wrap<small>leave with your real gift list started</small></span></li>
+        <li><b>5</b><span>the business office<small>for owners: can ai shoppers find you?</small></span></li>
+      </ol>
+      <a class="call" href="#f1" data-ride="#f1"><span class="knob" aria-hidden="true">▲</span><span><small>call the elevator</small><span>floor 1, the aisles</span></span></a>
+    </div>
+  </section>
+
+  <div class="shaft" data-scene="aisles" data-floor="1" data-name="the aisles" data-dir="going up"></div>
+
+  <!-- floor 1 -->
+  <section class="floor" id="f1" data-scene="aisles" data-floor="1" aria-labelledby="f1t">
+    <div class="arrival"><div class="col">
+      <p class="sign"><span>floor 1</span><i aria-hidden="true"></i><span>the aisles</span></p>
+      <h2 id="f1t">nearly a third of the shoppers were <em>bots.</em></h2>
+      <p class="lede">the aisles are packed tonight, and some of the shoppers aren't people. security pulled six of them up on the monitor. you make the call.</p>
+    </div></div>
+
+    <div class="card" id="f1game">
+      <span class="eyebrow">the game</span>
+      <h3>person or <em>bot?</em></h3>
+      <p>six shoppers, one at a time. watch how each one moved through the store, read the log, then make the call.</p>
+      <div class="monitor" id="mon"></div>
+      <div class="pips" id="pips" aria-hidden="true"></div>
+      <p class="src" style="margin-top:14px">the six shoppers are made up for the game. the one in three is real.</p>
+    </div>
+
+    <div class="gap"><p class="botsay"><svg class="boticon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="6"/><circle cx="12" cy="2.4" r="1" class="f"/><rect x="4" y="6" width="16" height="13" rx="3"/><circle cx="9" cy="12" r="1.4" class="f"/><circle cx="15" cy="12" r="1.4" class="f"/><line x1="9.5" y1="15.8" x2="14.5" y2="15.8"/></svg><span><b data-bot>your bot</b>: <span id="bs1">i'd be good at this one.</span></span></p></div>
+
+    <div class="card" id="f1facts"></div>
+
+    <div class="gap short"></div>
+    <a class="call" href="#f2" data-ride="#f2"><span class="knob" aria-hidden="true">▲</span><span><small>call the elevator</small><span>floor 2, the shelves</span></span></a>
+  </section>
+
+  <div class="shaft" data-scene="shelves" data-floor="2" data-name="the shelves" data-dir="going up"></div>
+
+  <!-- floor 2 -->
+  <section class="floor" id="f2" data-scene="shelves" data-floor="2" aria-labelledby="f2t">
+    <div class="arrival"><div class="col">
+      <p class="sign"><span>floor 2</span><i aria-hidden="true"></i><span>the shelves</span></p>
+      <h2 id="f2t">match the gifts before your <em>bot</em> does.</h2>
+      <p class="lede">four gifts are on tonight's list, and each one is on this shelf twice. you find them the way people do, two cards at a time. <span data-bot>your bot</span> has another way.</p>
+    </div></div>
+
+    <div class="card" id="f2game"></div>
+
+    <div class="gap"><p class="botsay"><svg class="boticon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="6"/><circle cx="12" cy="2.4" r="1" class="f"/><rect x="4" y="6" width="16" height="13" rx="3"/><circle cx="9" cy="12" r="1.4" class="f"/><circle cx="15" cy="12" r="1.4" class="f"/><line x1="9.5" y1="15.8" x2="14.5" y2="15.8"/></svg><span><b data-bot>your bot</b>: i can only match what i can read. remember that on floor 5.</span></p></div>
+
+    <div class="card" id="f2facts"></div>
+    <div class="card" id="f2poll"></div>
+
+    <div class="gap short"></div>
+    <a class="call" href="#f3" data-ride="#f3"><span class="knob" aria-hidden="true">▲</span><span><small>call the elevator</small><span>floor 3, electronics</span></span></a>
+  </section>
+
+  <div class="shaft" data-scene="electronics" data-floor="3" data-name="electronics" data-dir="going up"></div>
+
+  <!-- floor 3 -->
+  <section class="floor" id="f3" data-scene="electronics" data-floor="3" aria-labelledby="f3t">
+    <div class="arrival"><div class="col">
+      <p class="sign"><span>floor 3</span><i aria-hidden="true"></i><span>electronics</span></p>
+      <h2 id="f3t">every tv is showing <em>jensen huang.</em></h2>
+      <p class="lede">nvidia's ceo went in front of congress twice this week to answer for where his ai chips ended up. the whole wall is tuned to it. pick up the remote.</p>
+    </div></div>
+
+    <div class="card" id="f3tv"></div>
+
+    <div class="gap"><p class="botsay"><svg class="boticon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="6"/><circle cx="12" cy="2.4" r="1" class="f"/><rect x="4" y="6" width="16" height="13" rx="3"/><circle cx="9" cy="12" r="1.4" class="f"/><circle cx="15" cy="12" r="1.4" class="f"/><line x1="9.5" y1="15.8" x2="14.5" y2="15.8"/></svg><span><b data-bot>your bot</b>: i run on chips like those. no comment.</span></p></div>
+
+    <div class="card" id="f3vote"></div>
+
+    <div class="gap short"></div>
+    <a class="call" href="#f5" data-ride="#f5"><span class="knob" aria-hidden="true">▲</span><span><small>call the elevator</small><span>floor 4, gift wrap</span></span></a>
+  </section>
+
+  <div class="shaft" data-scene="giftwrap" data-floor="4" data-name="gift wrap" data-dir="going up"></div>
+
+  <!-- floor 4: gift wrap (ids keep their old numbers) -->
+  <section class="floor" id="f5" data-scene="giftwrap" data-floor="4" aria-labelledby="f5t">
+    <div class="arrival"><div class="col">
+      <p class="sign"><span>floor 4</span><i aria-hidden="true"></i><span>gift wrap</span></p>
+      <h2 id="f5t">start your real gift list <em>right here.</em></h2>
+      <p class="lede">this is the part you take home. tell ai who you're shopping for and let it do the looking. you keep the buying.</p>
+    </div></div>
+
+    <div class="card" id="lesson">
+      <p>add the people on your list. three taps each, and your message writes itself underneath.</p>
+      <div id="people"></div>
+      <div class="gifttag paper"><span class="lbl">here's what you'll send. it changes as you go.</span><span id="giftmsg"></span></div>
+      <div class="sendrow"><a class="btn" id="toClaude" href="https://claude.ai/new" target="_blank" rel="noopener">send it to claude</a><a class="link" id="toGPT" href="https://chatgpt.com/" target="_blank" rel="noopener">send it to chatgpt</a><button class="link" type="button" id="copyGift">copy it</button></div>
+      <p class="src" style="margin-top:10px">each button opens a new chat with your message already typed in.</p>
+      <p class="habit">next time you shop, ask ai for ideas first, then pick one and buy it yourself.</p>
+    </div>
+
+    <div class="gap short"></div>
+
+    <div class="card" id="bridge">
+      <span class="eyebrow">for business owners</span>
+      <h3>shoppers are sending ai lists like this one. <em>does it name your store?</em></h3>
+      <p>the ai reads the list and decides which stores to bring up. one floor up, you can ask it about your own business and see what it says. my holiday audit is up there too.</p>
+    </div>
+
+    <div class="gap short"></div>
+    <a class="call" href="#f6" data-ride="#f6"><span class="knob" aria-hidden="true">▲</span><span><small>call the elevator</small><span>floor 5, the business office</span></span></a>
+  </section>
+
+  <div class="shaft" data-scene="office" data-floor="5" data-name="the business office" data-dir="going up"></div>
+
+  <!-- floor 5: the business office (ids keep their old numbers) -->
+  <section class="floor" id="f6" data-scene="office" data-floor="5" aria-labelledby="f6t">
+    <div class="arrival"><div class="col">
+      <p class="sign"><span>floor 5</span><i aria-hidden="true"></i><span>the business office</span></p>
+      <h2 id="f6t">can ai shoppers find <em>your store?</em></h2>
+      <p class="lede">this floor is for anyone who owns a business. shoppers have started asking ai where to buy. in the one industry that measured it, most sellers haven't caught up.</p>
+    </div></div>
+
+    <div class="card">
+      <span class="eyebrow">the gap</span>
+      <h3>shoppers are ready. most sellers <em>aren't yet.</em></h3>
+      <div class="pair">
+        <div class="stat"><small>car shoppers</small><b>63%</b><p>say they'll definitely or probably use ai on their next vehicle purchase.</p></div>
+        <div class="stat"><small>car dealers</small><b>29%</b><p>have started adjusting to ai-powered search.</p></div>
+      </div>
+      <div class="gapbar" aria-hidden="true"><span>shoppers planning to use ai</span><div><i style="width:63%"></i></div><span>dealers who've started adjusting</span><div class="d"><i style="width:29%"></i></div></div>
+      <p class="src"><a href="https://www.coxautoinc.com/press-releases/new-cox-automotive-ai-in-auto-retail-tracker/" target="_blank" rel="noopener">cox automotive, aug 11</a>, from surveys of about 1,500 car shoppers and 500 dealers each quarter. the shoppers are people planning to buy in the next year.</p>
+      <p>that's car buying. downstairs you saw the rest of retail: ai helped sell about one in four dollars spent online this cyber week.</p>
+    </div>
+
+    <div class="gap short"></div>
+
+    <div class="card" id="biz">
+      <span class="eyebrow">try it on your own business</span>
+      <h3>ask ai the question <em>your customers ask.</em></h3>
+      <input class="field" id="b-what" placeholder="what you sell, like coffee or used cars" aria-label="what you sell" autocomplete="off">
+      <input class="field" id="b-where" placeholder="your city" aria-label="your city" autocomplete="off">
+      <div class="chat" aria-label="an illustration of an ai answer">
+        <div class="bub q" id="bizmsg"></div>
+        <div class="bub a">here are a few i'd recommend:
+          <ol><li><b>1</b><i style="width:62%"></i></li><li><b>2</b><i style="width:48%"></i></li><li><b>3</b><i style="width:56%"></i></li><li class="you">is your name on this list?</li></ol>
+        </div>
+      </div>
+      <p class="src" style="margin-top:10px">that's a drawing. the buttons below ask the real thing, with your question already typed in.</p>
+      <div class="sendrow"><a class="btn" id="bToGPT" href="https://chatgpt.com/" target="_blank" rel="noopener">ask chatgpt</a><a class="btn ghost" id="bToClaude" href="https://claude.ai/new" target="_blank" rel="noopener">ask claude</a></div>
+      <hr class="rule">
+      <h4>were you in the answer?</h4>
+      <div class="chips" id="aiFound"><button class="chip" type="button" aria-pressed="false" data-v="near the top">yes, near the top</button><button class="chip" type="button" aria-pressed="false" data-v="buried">yes, but buried</button><button class="chip" type="button" aria-pressed="false" data-v="not there">no</button></div>
+      <p class="out" id="foundOut" aria-live="polite"></p>
+    </div>
+
+    <div class="gap short"></div>
+
+    <div class="card offer" id="offer">
+      <p class="ribbon"><span>for business owners</span><span>holiday season</span></p>
+      <h3>the ai visibility <em>audit.</em></h3>
+      <p style="font-size:19px;line-height:1.45;margin-top:14px">i go through your whole online presence the way an ai shopper sees it, and i tell you what to fix first.</p>
+      <div class="pages" aria-hidden="true">
+        <div class="page p1"><small>your audit</small><b>what ai says about you</b><i style="width:92%"></i><i style="width:78%"></i><i style="width:86%"></i><i style="width:54%"></i><i style="width:80%"></i></div>
+        <div class="page p2"><small>your audit</small><b>fix these first</b><div class="n"><u>1</u><i></i></div><div class="n"><u>2</u><i></i></div><div class="n"><u>3</u><i></i></div><div class="n"><u>4</u><i></i></div><span class="tag">sample</span></div>
+      </div>
+      <span class="eyebrow" style="margin-top:22px">what i check</span>
+      <div class="checks"><span>search</span><span>ai answers</span><span>reviews</span><span>competitors</span><span>broken links</span></div>
+      <span class="eyebrow">what you walk away with</span>
+      <ul class="gets">
+        <li><b>what ai says about you today.</b> the answers chatgpt and google's ai give when someone asks for what you sell.</li>
+        <li><b>a fix-first list.</b> everything i found, in the order i'd fix it.</li>
+      </ul>
+      <p style="margin-top:16px">if you want me to do the fixing, i rebuild the site after.</p>
+      <p style="margin:20px 0 0"><a class="btn wide" id="auditCta" href="https://ig.me/m/_simisim" target="_blank" rel="noopener">book your holiday audit</a></p>
+      <p class="cta-note" id="auditNote">the people asking ai where to buy gifts are asking this month.</p>
+      <p class="src" style="text-align:center;margin-top:8px">the button opens my instagram messages.</p>
+    </div>
+
+    <div class="gap short"></div>
+    <a class="call" href="#checkout" data-ride="#checkout"><span class="knob" aria-hidden="true">▼</span><span><small>call the elevator</small><span>ground floor, checkout</span></span></a>
+  </section>
+
+  <div class="shaft" data-scene="checkout" data-floor="G" data-name="checkout" data-dir="going down"></div>
+
+  <!-- checkout -->
+  <section class="floor" id="checkout" data-scene="checkout" data-floor="G" aria-labelledby="cot">
+    <div class="arrival"><div class="col">
+      <p class="sign"><span>ground floor</span><i aria-hidden="true"></i><span>checkout</span></p>
+      <h2 id="cot">your <em>receipt.</em></h2>
+      <p class="lede">this is your night at the store. every line is something you played or answered on the way up.</p>
+    </div></div>
+
+    <div class="card">
+      <div class="longrcpt paper" id="longrcpt"></div>
+      <p class="skipped" id="skipped" hidden></p>
+      <div class="saverow"><button class="btn" type="button" id="saveRcpt">save it as a picture</button><button class="btn ghost" type="button" id="shareEd">share this edition</button></div>
+      <img class="saved" id="savedImg" alt="your receipt as an image" hidden>
+      <p class="src" id="saveNote" style="text-align:center;margin-top:10px" hidden>press and hold the picture to save it to your phone.</p>
+    </div>
+
+    <div class="gap short"></div>
+
+    <div class="card">
+      <div class="tile">
+        <span class="eyebrow">for business owners</span>
+        <p class="t">what does ai say about <em style="font-style:italic;color:var(--brass)">your business?</em></p>
+        <p>when someone asks ai where to buy, does your business come up? i go through your online presence and tell you what to fix first.</p>
+        <a class="btn" href="https://ig.me/m/_simisim" target="_blank" rel="noopener">ask me to audit your business</a>
+      </div>
+      <div class="tile">
+        <span class="eyebrow">my work</span>
+        <p class="t">see what i've <em style="font-style:italic;color:var(--brass)">built.</em></p>
+        <p>live sites and ai agents i've designed and shipped, all in one place.</p>
+        <a class="btn ghost" href="https://simibharaj.me" target="_blank" rel="noopener">open my portfolio</a>
+      </div>
+      <div class="tile">
+        <span class="eyebrow">my latest essay</span>
+        <p class="t">everyone's scared ai will end humanity. what if it's what keeps us alive?</p>
+        <a class="link" href="https://aiimo.substack.com/p/will-ai-end-or-save-humanity" target="_blank" rel="noopener">read the essay</a>
+      </div>
+      <div class="tile">
+        <span class="eyebrow">next week</span>
+        <p class="t">a new world <em style="font-style:italic;color:var(--brass)">every week.</em></p>
+        <p>with the ai news worth bringing up.</p>
+        <a class="btn ghost" href="https://aiimo.substack.com/subscribe" target="_blank" rel="noopener">subscribe on substack</a>
+      </div>
+      <div class="tile">
+        <span class="eyebrow">missed last week?</span>
+        <p style="margin:0"><a class="link" href="https://simibharaj.me/aiimo/06/" target="_blank" rel="noopener">edition 06: the perfect thanksgiving. generated.</a></p>
+      </div>
+      <div class="tile">
+        <span class="wordmark">ai, <em>in my opinion</em></span>
+        <nav class="socials" aria-label="find me"><a href="https://simibharaj.me" target="_blank" rel="noopener">portfolio</a><a href="https://aiimo.substack.com" target="_blank" rel="noopener">substack</a><a href="https://www.linkedin.com/in/simibharaj" target="_blank" rel="noopener">linkedin</a><a href="https://www.instagram.com/_simisim/" target="_blank" rel="noopener">instagram</a><a href="https://github.com/simibharaj" target="_blank" rel="noopener">github</a></nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* every number and quote below links to where it came from. the six shoppers on floor 1 are made up for the game. */
+window.E07={
+ f1:{
+  shoppers:[
+   {kind:'person',time:'9:42 pm',alt:'a path that wanders past most of the shelves and stops three times',
+    d:'M16 146 C 24 120, 30 96, 34 78 S 70 70, 104 76 S 100 20, 130 12 S 168 30, 164 60 S 150 80, 190 76 S 226 110, 224 134 S 270 142, 290 120 S 296 90, 300 76',
+    stops:[[104,76],[164,60],[224,134]],end:[300,76],
+    log:['in the store 14 minutes','zoomed in on 3 photos','put a sweater in the cart, took it out, put it back'],
+    tell:'people wander and change their minds. the sweater going in and out of the cart gave this one away.'},
+   {kind:'bot',time:'9:42 pm',alt:'a path that sweeps up and down every aisle in straight lines without stopping',
+    d:'M16 146 L34 140 L34 12 L104 12 L104 140 L164 140 L164 12 L224 12 L224 140 L290 140 L290 12',
+    stops:[],end:[290,12],
+    log:['in the store 41 seconds','opened 3,900 product pages','loaded zero photos and never scrolled'],
+    tell:'a price-checking bot. it read every tag in the building and never looked at a picture.'},
+   {kind:'person',time:'10:05 pm',alt:'a path that loops around, leaves by the door, then comes back and goes to the register',
+    d:'M16 146 C 30 130, 34 100, 60 76 S 110 70, 104 40 S 120 10, 164 14 S 170 60, 150 76 S 60 80, 34 110 S 22 140, 16 146 M16 146 C 60 146, 120 142, 164 140 S 222 120, 224 76 L300 76',
+    stops:[[104,40],[150,76]],end:[300,76],
+    log:['typed "headphnes" and fixed it','read 22 reviews, starting with the one-star ones','left, then came back from a link a friend texted'],
+    tell:'a typo and a friend\'s opinion. that\'s a person.'},
+   {kind:'person',time:'11:30 pm',alt:'a short, slightly curved path from the door to one shelf and on to the register',
+    d:'M16 146 C 40 112, 84 82, 140 76 S 200 76, 224 76 L300 76',
+    stops:[[164,76]],end:[300,76],
+    log:['in the store 50 seconds','opened one saved link','paid with a thumbprint'],
+    tell:'fast doesn\'t mean bot. this is a person who decided days ago and saved the page.'},
+   {kind:'bot',time:'12:18 am',alt:'a path of two straight lines from the door to a single shelf, where it ends',
+    d:'M16 146 L34 146 L34 76 L164 76 L164 60',
+    stops:[],end:[164,60],
+    log:['arrived from an ai chat with a shopping list','went straight to one product','checked the price and the return policy in 2 seconds'],
+    tell:'an ai agent shopping for a real person. somebody asked their assistant for a gift idea, and this is the assistant doing the legwork.'},
+   {kind:'person',time:'1:12 am',alt:'a wandering path that reaches the register, loops away and comes back',
+    d:'M16 146 C 60 140, 90 142, 104 120 S 110 80, 150 76 S 200 60, 224 40 S 250 14, 290 20 S 300 50, 300 76 C 296 100, 270 136, 250 138 S 226 120, 240 92 S 280 78, 300 76',
+    stops:[[224,40],[250,138]],end:[300,76],
+    log:['on a phone, at 1:12 am','watched the same product video twice','got to the register, then left to hunt for a coupon code'],
+    tell:'nobody hunts for a coupon code like a person at 1 am.'}
+  ],
+  done:'two of the six were bots. that\'s one in three, the same share salesforce counted across cyber week: non-human traffic made up nearly one third of all visits to brand websites.',
+  botLine:'shopper 5 was me. hi.',
+  quote:'"this year, brands had ai agents greeting shoppers at every step."',
+  quoteBy:'nitin mangtani, who runs commerce cloud at salesforce, <a href="https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/" target="_blank" rel="noopener">dec 3</a>',
+  guessQ:'of every dollar people spent online during cyber week, how much did ai help sell?',
+  guessOpts:['1 in 10','1 in 4','1 in 2'],guessRight:'1 in 4',
+  guessYes:'right. ai or an ai agent touched about one in four dollars.',
+  guessNo:'it was about one in four dollars, $77.5 billion worldwide.',
+  after:`<p>salesforce tracked cyber week, november 24 to 30, across the stores that use its software. shoppers spent $352.4 billion online worldwide, up 4.7%, and $83.5 billion of it in the us. about $77.5 billion of that was influenced by ai or ai agents, meaning a chatbot helped someone find the product, compare prices or check out.</p>
+  <p>here's the other side. a visit from a bot isn't a bot buying something. bain and similarweb told fortune that ai assistants still send less than 1% of retailers' web traffic. most of the bots in the store were looking, and people still did most of the paying.</p>
+  <p class="src"><a href="https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/" target="_blank" rel="noopener">salesforce, dec 3</a> · fortune, nov 27</p>`
+ },
+ f2:{
+  gifts:[['headphones','headphones'],['candle','a candle'],['scarf','a scarf'],['chocolates','chocolates']],
+  quips:['is reading the return policies.','is checking which box ships by friday.','found the gift receipt option.','is still waiting. no rush.'],
+  cards:[
+   {amt:'72%',what:'more likely to buy. that\'s how much better shoppers sent by ai chatbots converted on cyber monday than everyone else. last year the gap was 17%.',src:'<a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record" target="_blank" rel="noopener">adobe, dec 1</a>'},
+   {amt:'$77.5B',what:'of cyber week sales worldwide were influenced by ai or ai agents. that\'s about one in four dollars spent online that week.',src:'<a href="https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/" target="_blank" rel="noopener">salesforce, dec 3</a>'},
+   {amt:'6.6x',what:'more orders reached shopify stores from ai channels than over the same weekend last year. shopify stores sold $18.1 billion in all, up 24%.',src:'<a href="https://www.sec.gov/Archives/edgar/data/0001594805/000159480526000075/a2026bfcmpressrelease.htm" target="_blank" rel="noopener">shopify filing, dec 1</a>'},
+   {amt:'53%',what:'of the orders that ai agents placed on their own from november 22 to 28 came from meta\'s agent, muse. grok had 19% and chatgpt 18%.',src:'forter\'s live data, <a href="https://fourweekmba.com/ai-forter-ai-agent-orders-hit-113x-in-cyber-week-224-vs-99/" target="_blank" rel="noopener">via fourweekmba, nov 29</a>'},
+   {amt:'blocked',what:'amazon shut muse out in september, less than two weeks after it launched. amazon said it never allowed muse to get into customer accounts, scrape its data or check out.',src:'<a href="https://www.axios.com/2026/09/21/amazon-meta-muse-ai-agentic-shopping" target="_blank" rel="noopener">axios, sept 21</a>'}
+  ],
+  pollOpts:['yes','only for small stuff','no way'],
+  pollReply:{'yes':'printed. check the order before it ships.','only for small stuff':'printed. that\'s where most people start.','no way':'printed. your card stays in your own pocket.'}
+ },
+ f3:{
+  channels:[
+   {label:'the hearing',live:true,img:'hearing',chyron:'senate banking · nvidia',
+    big:'"regretfully, i do believe that computers are being smuggled with our chips in it."',
+    small:'jensen huang, nvidia\'s ceo, to the senate banking committee on dec 3. chairman tim scott asked the first questions. via <a href="https://www.aljazeera.com/news/liveblog/2026/12/3/live-nvidia-ceo-jensen-huang-faces-us-senate-hearing-over-china-ties" target="_blank" rel="noopener">al jazeera</a>'},
+   {label:'two days earlier',img:'capitol',chyron:'close to 12 hours behind closed doors',
+    big:'on december 1, huang spent close to 12 hours behind closed doors answering two house committees about ai chips that ended up in china.',
+    small:'<a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/" target="_blank" rel="noopener">techcrunch, dec 2</a>'},
+   {label:'the president',img:'whitehouse',chyron:'trump on nvidia',
+    big:'"we stopped a market collapse with our actions on nvidia."',
+    small:'president trump, the same week. via <a href="https://247wallst.com/investing/2026/12/02/trump-says-he-stopped-a-market-collapse-by-stepping-in-for-jensen-huang-now-the-white-house-is-reportedly-serious-about-a-u-s-government-stake-in-nvidia/" target="_blank" rel="noopener">24/7 wall st, dec 2</a>'},
+   {label:'the stake',img:'chip',chyron:'a government stake in nvidia?',
+    big:'senior white house officials told semafor that trump\'s talk of the government taking a stake in nvidia "should be taken seriously."',
+    small:'the government took a stake of about 10% in intel in 2025. nothing has been offered to nvidia yet. via <a href="https://247wallst.com/investing/2026/12/02/trump-says-he-stopped-a-market-collapse-by-stepping-in-for-jensen-huang-now-the-white-house-is-reportedly-serious-about-a-u-s-government-stake-in-nvidia/" target="_blank" rel="noopener">24/7 wall st, dec 2</a>'}
+  ],
+  q:'should the government own part of nvidia?',opts:['yes','no','not sure'],
+  reply:{yes:'printed. you\'d make taxpayers part owners of the chip company.',no:'printed. you\'d keep the government out of it.','not sure':'printed. that\'s a fair answer for a question this big.'}}
+};
+</script>
+<script>
+(()=>{'use strict';
+const PUBLISH='december 4, 2026';
+const SHARE_URL='https://simibharaj.me/aiimo/07/';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const C=window.E07, T0=Date.now();
+const BOTSVG='<svg class="boticon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="6"/><circle cx="12" cy="2.4" r="1" class="f"/><rect x="4" y="6" width="16" height="13" rx="3"/><circle cx="9" cy="12" r="1.4" class="f"/><circle cx="15" cy="12" r="1.4" class="f"/><line x1="9.5" y1="15.8" x2="14.5" y2="15.8"/></svg>';
+$('#pubdate').textContent=PUBLISH;
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+
+/* ===== sound, off until asked for ===== */
+let SND=false,AC=null;
+function tone(f,dur,type,gain,when){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(gain||.05,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
+const ding=()=>{tone(1318.5,1.2,'sine',.07);tone(1046.5,1.5,'sine',.06,.3)};
+const tick=()=>tone(720,.05,'triangle',.03);
+const good=()=>{tone(784,.14,'sine',.05);tone(1174.7,.34,'sine',.05,.11)};
+const bad=()=>tone(180,.2,'triangle',.05);
+$('#snd').addEventListener('click',e=>{SND=!SND;e.currentTarget.textContent=SND?'turn sound off':'turn sound on';e.currentTarget.setAttribute('aria-pressed',SND);if(SND)ding()});
+
+/* ===== the receipt ===== */
+const R=[];
+const FL={G:'the lobby',1:'floor 1 · the aisles',2:'floor 2 · the shelves',3:'floor 3 · electronics',4:'floor 4 · gift wrap',5:'floor 5 · the business office'};
+const groups=()=>['G','1','2','3','4','5'].map(f=>({f,rows:R.filter(r=>r.floor===f)})).filter(g=>g.rows.length);
+const rowsHTML=()=>groups().map(g=>`<div class="rf">${FL[g.f]}</div>`+g.rows.map(r=>`<div class="li"><span>${esc(r.label)}</span><i></i><span>${esc(r.val)}</span></div>`).join('')).join('');
+const mins=()=>Math.max(1,Math.round((Date.now()-T0)/60000));
+function ring(key,floor,label,val,quiet){
+  const row={key,floor:String(floor),label,val},i=R.findIndex(x=>x.key===key);
+  if(i>=0)R[i]=row;else R.push(row);
+  $('#rcCount').textContent=R.length;
+  if(!quiet){
+    const s=$('#slip');s.innerHTML=`<small>printed on your receipt</small>${esc(label)} · ${esc(val)}`;s.classList.add('on');clearTimeout(ring.t);ring.t=setTimeout(()=>s.classList.remove('on'),2600);
+    const b=$('#rcBtn');b.classList.remove('print');void b.offsetWidth;b.classList.add('print');
+  }
+  renderLong();
+}
+const SKIPS=[['calls','#f1','person or bot on floor 1'],['memory','#f2','the memory game on floor 2'],['vote','#f3','the vote on floor 3'],['gift','#f5','your gift list on floor 4']];
+function renderLong(){
+  const head=`<div class="name">aiimo <em>&amp;</em> co.</div><div class="c">open all night · edition 07<br>${PUBLISH}</div><hr>`;
+  const foot=`<hr><div class="li"><span>paid by a bot</span><i></i><span>$0.00</span></div><div class="li"><span>time in the store</span><i></i><span>${mins()} min</span></div><div class="barcode"></div><div class="c"><span class="tagl">one in three shoppers was a bot.</span><br>simi · @_simisim</div>`;
+  $('#longrcpt').innerHTML=head+(rowsHTML()||'<div class="c">nothing printed yet.<br>ride up and play a floor.</div>')+foot;
+  const missing=SKIPS.filter(s=>!R.some(r=>r.key===s[0]));
+  const sk=$('#skipped');sk.hidden=!missing.length;
+  sk.innerHTML=missing.length?'still on the shelf: '+missing.map(s=>`<a href="${s[1]}" data-ride="${s[1]}">${s[2]}</a>`).join(', ')+'.':'';
+  if($('#sheet').classList.contains('open'))openSheet();
+}
+function openSheet(){$('#sheetBody').innerHTML=`<div class="name" style="font:400 26px/1.1 var(--serif);text-align:center">your receipt so far</div><p style="font:400 15px/1.45 var(--sans);color:var(--pi2);text-align:center;margin:8px 0 0">every game and answer prints a line. you take it home at checkout.</p><hr><div style="font:500 14.5px/1.6 var(--mono)">${rowsHTML()||'nothing printed yet.'}</div>`;$('#sheet').classList.add('open')}
+$('#rcBtn').addEventListener('click',()=>{$('#sheet').classList.contains('open')?$('#sheet').classList.remove('open'):openSheet()});
+$('#sheetClose').addEventListener('click',()=>$('#sheet').classList.remove('open'));
+
+/* ===== your bot ===== */
+let BOT='';
+const botName=()=>BOT||'your bot';
+function paintBot(){$$('[data-bot]').forEach(el=>el.textContent=botName())}
+function nameBot(v,fromChip){
+  BOT=v.trim().slice(0,14).toLowerCase();
+  $$('#botChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===BOT));
+  if(fromChip)$('#botInput').value=BOT;
+  $('#botLine').textContent=BOT?'yours for the night.':'it doesn\'t have a name yet.';
+  paintBot();if(BOT)ring('bot','G','shopping with',BOT,!fromChip);
+}
+$('#botChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)nameBot(b.dataset.v,true)});
+$('#botInput').addEventListener('input',e=>nameBot(e.target.value,false));
+
+/* ===== floor 1: person or bot ===== */
+const SH=C.f1.shoppers,mon=$('#mon');
+const SHELVES=[52,112,172,232].map(x=>[24,92].map(y=>`<rect class="shelf" x="${x}" y="${y}" width="44" height="34" rx="2"/>`).join('')).join('');
+const planSVG=s=>`<svg class="plan" viewBox="0 0 320 160" role="img" aria-label="${esc(s.alt)}"><rect x="6" y="4" width="308" height="152" rx="3" fill="none" stroke="rgba(246,239,226,.2)"/>${SHELVES}<rect class="shelf" x="304" y="64" width="8" height="24" rx="1"/><text x="26" y="153">door</text><text x="284" y="58">pay</text><path class="trace" pathLength="1" d="${s.d}"/>${s.stops.map(p=>`<circle class="stop" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}<circle class="end" cx="${s.end[0]}" cy="${s.end[1]}" r="5"/></svg>`;
+let si=0,right=0,over1=false,res=[];
+function pips(){$('#pips').innerHTML=SH.map((_,i)=>`<i class="${i<res.length?(res[i]?'ok':'no'):(i===si&&!over1?'cur':'')}"></i>`).join('')}
+function showShopper(){
+  const s=SH[si];mon.className='monitor';
+  mon.innerHTML=`<div class="mhead"><span class="rec">door cam · shopper ${si+1} of ${SH.length}</span><span>${s.time}</span></div><div class="planwrap"><span class="stamp" aria-hidden="true"></span>${planSVG(s)}</div><ul class="mlog">${s.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="mfoot" id="mfoot"><div class="calls"><button class="btn" type="button" data-call="person">a person</button><button class="btn botb" type="button" data-call="bot">a bot</button></div></div>`;
+  pips();void mon.offsetWidth;mon.classList.add('draw');
+}
+function callIt(v){
+  const s=SH[si],ok=v===s.kind;res.push(ok);if(ok)right++;
+  mon.classList.add('is-'+s.kind);$('.stamp',mon).textContent=s.kind;ok?good():bad();buzz();
+  $('#mfoot').innerHTML=`<p class="verdict" aria-live="polite"><b class="${ok?'ok':'no'}">${ok?'right.':'not this time.'}</b> it was a ${s.kind}. ${esc(s.tell)}</p><button class="btn wide" type="button" id="nextShopper">${si<SH.length-1?'next shopper':'see my score'}</button>`;
+  pips();ring('calls','1','shoppers read right',`${right} of ${res.length}`,true);
+}
+function finish1(){
+  over1=true;mon.className='monitor';
+  mon.innerHTML=`<div class="mhead"><span class="rec">door cam · all six logged</span><span>done</span></div><div class="score"><b>${right} of ${SH.length}</b><span>shoppers you read right</span></div><div class="mfoot"><p class="verdict" aria-live="polite">${esc(C.f1.done)}</p><button class="link" type="button" id="again1">play again</button></div>`;
+  pips();$('#bs1').textContent=C.f1.botLine;ring('calls','1','shoppers read right',`${right} of ${SH.length}`);
+}
+mon.addEventListener('click',e=>{
+  const b=e.target.closest('[data-call]');if(b)return callIt(b.dataset.call);
+  if(e.target.closest('#nextShopper')){si++;return si<SH.length?showShopper():finish1()}
+  if(e.target.closest('#again1')){si=0;right=0;res=[];over1=false;showShopper()}
+});
+showShopper();
+$('#f1facts').innerHTML=`
+  <div class="say"><p>${esc(C.f1.quote)}</p></div><p class="by">${C.f1.quoteBy}</p>
+  <hr class="rule">
+  <h4>${esc(C.f1.guessQ)}</h4>
+  <div class="opts" id="guess">${C.f1.guessOpts.map(o=>`<button class="opt" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+  <p class="out" id="guessOut" aria-live="polite"></p>
+  <div id="f1after" hidden style="margin-top:18px">${C.f1.after}</div>`;
+$('#guess').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.dataset.v===C.f1.guessRight;$$('#guess .opt').forEach(o=>{o.classList.toggle('right',o.dataset.v===C.f1.guessRight);o.classList.toggle('pick',o===b&&!ok)});$('#guessOut').textContent=ok?C.f1.guessYes:C.f1.guessNo;$('#f1after').hidden=false;ok?good():bad();ring('real','1','ai\'s share, for real',C.f1.guessRight,true);ring('guess','1','ai\'s share, my guess',b.dataset.v)});
+
+/* ===== floor 2: the memory shelf ===== */
+$('#f2game').innerHTML=`
+  <span class="eyebrow">the game</span>
+  <h3>find the <em>pairs.</em></h3>
+  <p>tap two cards. if they match, that gift is found. find all four.</p>
+  <div class="duel">
+    <div class="side you"><div class="who"><span>you</span></div><b id="youTries">0</b><small id="youStat">tries so far</small></div>
+    <div class="side bot"><div class="who">${BOTSVG}<span data-bot>your bot</span></div><div class="mini" id="mini">${'<i></i>'.repeat(8)}</div><small id="botStat">waiting for your first card</small></div>
+  </div>
+  <div class="mshelf" id="mshelf"></div>
+  <p class="src" id="foundList" style="margin:10px 0 0;min-height:23px"></p>
+  <div id="memResult" aria-live="polite"></div>
+  <div class="mfootrow"><button class="link" type="button" id="memAgain" hidden>play again</button><span class="src">the game is made up. reading every tag at once is the real part.</span></div>`;
+let mem,quipIv=0;
+function newMem(){
+  clearInterval(quipIv);if(mem)clearInterval(mem.iv);
+  const cards=shuffle(C.f2.gifts.flatMap(g=>[g,g]));
+  mem={cards,first:null,lock:false,tries:0,found:0,t0:0,iv:0,done:false,secs:0};
+  $('#mshelf').innerHTML=cards.map((g,i)=>`<button class="mcard" type="button" data-i="${i}" aria-label="card ${i+1}, face down"><span class="mface back"><span>a</span></span><span class="mface front"><img src="assets/g-${g[0]}.webp" alt=""></span></button>`).join('');
+  $('#youTries').textContent='0';$('#youStat').textContent='tries so far';
+  $('#mini').classList.remove('done');$('#botStat').textContent='waiting for your first card';
+  $('#memResult').innerHTML='';$('#memAgain').hidden=true;$('#foundList').textContent='found so far: nothing yet';
+}
+function startMem(){
+  mem.t0=performance.now();
+  mem.iv=setInterval(()=>{mem.secs=(performance.now()-mem.t0)/1000},200);
+  setTimeout(()=>{$('#mini').classList.add('done');$('#botStat').textContent='read all 8 cards at once. done in 0.4 seconds.'},400);
+  let q=0;quipIv=setInterval(()=>{if(mem.done)return;$('#botStat').textContent=botName()+' '+C.f2.quips[q%C.f2.quips.length];q++},5200);
+}
+function endMem(){
+  mem.done=true;clearInterval(mem.iv);clearInterval(quipIv);mem.secs=(performance.now()-mem.t0)/1000;
+  const bn=botName(),secs=Math.max(1,Math.round(mem.secs));
+  $('#youStat').textContent=`tries, in ${secs} seconds`;$('#botStat').textContent='done in 0.4 seconds. it waited for you.';
+  $('#memResult').innerHTML=`<p class="verdict" style="margin:18px 0 0"><b class="ok">all four found.</b> it took you ${mem.tries} tries and ${secs} seconds. ${esc(bn)} read all eight cards at once and was done in 0.4.</p><p style="margin:12px 0 0">${esc(bn)} never had to remember anything. a shopping agent reads the whole shelf at once, and it does the same with every store that sells the thing you want.</p>`;
+  $('#memAgain').hidden=false;
+  ring('memory','2','4 gifts matched in',`${mem.tries} tries`,true);ring('botmem','2',`${bn} took`,'0.4 sec');
+}
+$('#mshelf').addEventListener('click',e=>{
+  const b=e.target.closest('.mcard');if(!b||mem.lock||mem.done||b.classList.contains('open'))return;
+  if(!mem.t0)startMem();
+  const i=Number(b.dataset.i);b.classList.add('open');tick();buzz();b.setAttribute('aria-label',`card ${i+1}: ${mem.cards[i][1]}`);
+  if(mem.first===null){mem.first=i;return}
+  const a=mem.first,A=$(`#mshelf .mcard[data-i="${a}"]`);mem.first=null;mem.tries++;$('#youTries').textContent=mem.tries;
+  if(mem.cards[a][0]===mem.cards[i][0]){A.classList.add('hit');b.classList.add('hit');mem.found++;good();mem.names=(mem.names||[]).concat(mem.cards[i][1]);$('#foundList').textContent='found so far: '+mem.names.join(', ');if(mem.found===4)endMem()}
+  else{mem.lock=true;A.classList.add('miss');b.classList.add('miss');setTimeout(()=>{[[A,a],[b,i]].forEach(([el,k])=>{el.classList.remove('open','miss');el.setAttribute('aria-label',`card ${k+1}, face down`)});mem.lock=false},reduce?800:1000)}
+});
+$('#memAgain').addEventListener('click',newMem);
+newMem();
+$('#f2facts').innerHTML=`
+  <span class="eyebrow">the real numbers</span>
+  <h3>what the people who count the money <em>saw.</em></h3>
+  <p style="margin-bottom:0">swipe through the receipts. each one is a real number from the week, with where it came from.</p>
+  <div class="deck" id="deck" tabindex="0" aria-label="five receipts, swipe sideways">${C.f2.cards.map((c,i)=>`<article class="rcpt"><div class="no">receipt ${i+1} of ${C.f2.cards.length}</div><hr><div class="amt">${esc(c.amt)}</div><div class="what">${c.what}</div><div class="who">${c.src}</div></article>`).join('')}</div>
+  <div class="decknav"><button class="link" type="button" data-d="-1">previous</button><button class="link" type="button" data-d="1">next</button><span id="deckPos">1 of ${C.f2.cards.length}</span></div>`;
+const deck=$('#deck');
+const step=()=>deck.querySelector('.rcpt').offsetWidth+14;
+$$('.decknav [data-d]').forEach(b=>b.addEventListener('click',()=>deck.scrollBy({left:step()*Number(b.dataset.d),behavior:reduce?'auto':'smooth'})));
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){deck.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){deck.scrollBy({left:-step()});e.preventDefault()}});
+deck.addEventListener('scroll',()=>{const i=Math.round(deck.scrollLeft/step())+1;$('#deckPos').textContent=`${Math.min(i,C.f2.cards.length)} of ${C.f2.cards.length}`},{passive:true});
+$('#f2poll').innerHTML=`
+  <span class="eyebrow">your call</span>
+  <h3><span data-bot>your bot</span> is at the register with your card. <em>do you let it pay?</em></h3>
+  <div class="chips" id="poll">${C.f2.pollOpts.map(o=>`<button class="chip" type="button" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+  <p class="out" id="pollOut" aria-live="polite"></p>
+  <p class="src" style="margin:14px 0 0">own a store? the shopper at your register might be a bot like <span data-bot>your bot</span>. floor 5 is for you.</p>`;
+$('#poll').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#poll .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pollOut').textContent=C.f2.pollReply[b.dataset.v]||'';ring('poll','2','let my bot pay?',b.dataset.v==='only for small stuff'?'small stuff':b.dataset.v)});
+
+/* ===== floor 3: the wall of tvs ===== */
+const CH=C.f3.channels;
+$('#f3tv').innerHTML=`
+  <span class="eyebrow">the tv wall</span>
+  <h3>four sets, one <em>story.</em></h3>
+  <div class="tvwall">
+    <div class="tv"><div class="tvscreen" id="tvScreen"><img id="tvImg" alt=""><div class="tvhead"><span id="tvLabel"></span><span id="tvCh"></span></div><div class="tvbody" id="tvBody"><p class="big" id="tvBig" aria-hidden="true"></p></div><div class="chyron" id="tvChyron"></div></div><div class="tvstand"><span>display model · 65 inch</span><i></i></div></div>
+    <p class="sr" id="tvSay" aria-live="polite"></p>
+    <p class="src tvsrc" id="tvSmall"></p>
+    <div class="sets" id="sets">${CH.map((c,i)=>`<button class="set" type="button" data-ch="${i}" aria-pressed="false"><img src="assets/tv-${c.img}.webp" alt=""><small><b>ch ${i+1}</b>${esc(c.label)}</small></button>`).join('')}</div>
+    <div class="remote"><button class="key" type="button" id="chPrev" aria-label="previous channel">ch −</button><span id="chPos"></span><button class="key" type="button" id="chNext" aria-label="next channel">ch +</button></div>
+  </div>`;
+let ch=0;
+function showCh(flip){
+  const c=CH[ch];
+  $('#tvImg').src=`assets/tv-${c.img}.webp`;
+  $('#tvLabel').innerHTML=(c.live?'<span class="live">live</span>':'')+esc(c.label);$('#tvCh').textContent='ch '+(ch+1);
+  const body=$('#tvBody');body.classList.remove('play');
+  $('#tvBig').innerHTML=c.big.split(' ').map((w,i)=>`<span style="--i:${i}">${esc(w)}</span>`).join(' ');
+  $('#tvSay').textContent=c.big;$('#tvSmall').innerHTML=c.small;$('#tvChyron').textContent=c.chyron;
+  $('#chPos').textContent=`channel ${ch+1} of ${CH.length}`;
+  $$('#sets .set').forEach((s,i)=>s.setAttribute('aria-pressed',i===ch));
+  void body.offsetWidth;body.classList.add('play');
+  if(flip){tick();if(!reduce)[$('#tvScreen'),...$$('#sets .set')].forEach(s=>{s.classList.remove('zap');void s.offsetWidth;s.classList.add('zap')})}
+}
+$('#chNext').addEventListener('click',()=>{ch=(ch+1)%CH.length;showCh(true)});
+$('#chPrev').addEventListener('click',()=>{ch=(ch-1+CH.length)%CH.length;showCh(true)});
+$('#sets').addEventListener('click',e=>{const b=e.target.closest('.set');if(!b)return;ch=Number(b.dataset.ch);showCh(true)});
+showCh(false);
+$('#f3vote').innerHTML=`
+  <span class="eyebrow">your call</span>
+  <h3>${esc(C.f3.q.replace(' nvidia?',''))} <em>nvidia?</em></h3>
+  <div class="chips" id="vote">${C.f3.opts.map(o=>`<button class="chip" type="button" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+  <p class="out" id="voteOut" aria-live="polite"></p>`;
+$('#vote').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#vote .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#voteOut').textContent=C.f3.reply[b.dataset.v]||'';ring('vote','3','gov owns nvidia?',b.dataset.v)});
+
+/* ===== floor 4: the gift list ===== */
+const GC={who:['my mom','my dad','my partner','a coworker','a kid who has everything'],love:['cooking','golf','old movies','gardening','video games'],budget:['under $25','under $50','under $100']};
+const STEPS=[['who','who is it for','or type your own'],['love','what do they love','or type your own'],['budget','what do you want to spend','or type your own']];
+let people=[{who:'',love:'',budget:''}],active=0;
+function renderPeople(){
+  $('#people').innerHTML=people.map((p,i)=>i===active
+    ?`<div class="person" data-i="${i}"><div class="phead"><b>gift ${i+1}</b>${people.length>1?'<button class="link" type="button" data-rm style="font-size:16px">remove</button>':''}</div>${STEPS.map(([k,t,ph],n)=>`<div class="step"><h4><span>${n+1}</span>${t}</h4><div class="chips">${GC[k].map(v=>`<button class="chip" type="button" aria-pressed="${p[k]===v}" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div><input class="field" data-f="${k}" value="${esc(p[k])}" placeholder="${ph}" aria-label="${t}" autocomplete="off"></div>`).join('')}</div>`
+    :`<div class="person done" data-i="${i}"><b>gift ${i+1}</b><span class="sum">${esc([p.who,p.love,p.budget].filter(Boolean).join(' · ')||'nothing filled in yet')}</span><button class="link" type="button" data-edit style="font-size:16px">change</button></div>`).join('')
+    +(people.length<5?'<p style="margin:14px 0 0"><button class="link" type="button" id="addPerson">add another person</button></p>':'');
+}
+function giftMsg(hl){const m=(v,d)=>hl?`<mark>${esc(v||d)}</mark>`:(v||d),NL=hl?'<br>':'\n';
+  if(people.length===1){const p=people[0];return `help me find a gift for ${m(p.who,"[who it's for]")}. they love ${m(p.love,'[what they love]')}. i want to spend ${m(p.budget,'[your budget]')}. give me five ideas i can buy this week, with a reason for each, and don't buy anything for me.`}
+  return `help me with my holiday gift list.${NL}`+people.map((p,i)=>`${i+1}. ${m(p.who,"[who it's for]")}. they love ${m(p.love,'[what they love]')}. budget: ${m(p.budget,'[your budget]')}.`).join(NL)+`${NL}give me three ideas for each person that i can buy this week, with a reason for each, and don't buy anything for me.`}
+let giftN=0;
+function updGift(){$('#giftmsg').innerHTML=giftMsg(true);const p=giftMsg(false);$('#toClaude').href='https://claude.ai/new?q='+encodeURIComponent(p);$('#toGPT').href='https://chatgpt.com/?q='+encodeURIComponent(p);
+  const n=people.filter(x=>x.who).length;if(n){ring('gift','4','gift list started',n===1?'1 person':n+' people',n===giftN);giftN=n}}
+$('#people').addEventListener('click',e=>{
+  const chip=e.target.closest('.chip');
+  if(chip){const k=chip.dataset.k;people[active][k]=chip.dataset.v;const box=chip.closest('.step');box.querySelector('.field').value=chip.dataset.v;box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===chip));updGift();return}
+  if(e.target.closest('#addPerson')){people.push({who:'',love:'',budget:''});active=people.length-1;renderPeople();updGift();return}
+  if(e.target.closest('[data-rm]')){people.splice(active,1);active=Math.max(0,active-1);renderPeople();updGift();return}
+  const ed=e.target.closest('[data-edit]');if(ed){active=Number(ed.closest('.person').dataset.i);renderPeople()}
+});
+$('#people').addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;people[active][k]=e.target.value.trim();e.target.closest('.step').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===people[active][k]));updGift()});
+$('#copyGift').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(giftMsg(false));toast('copied')}catch(e){toast('press and hold the message to copy it')}});
+renderPeople();updGift();
+
+/* ===== floor 5: the business office ===== */
+const B={what:'',where:''};
+const FOUND={'near the top':['good. now check that what it says about you is right. that\'s the first page of the audit.','you came up. the audit checks whether what ai says about you is right.'],'buried':['you\'re in it, which is a start. the audit shows what\'s holding you down the list.','you came up, but low. the audit shows what\'s holding you down the list.'],'not there':['then a shopper asking ai this week won\'t find you. that\'s the first thing i look at.','ai didn\'t name you just now. that\'s the first thing i look at.']};
+function bizMsg(hl){const m=(v,d)=>hl?`<mark>${esc(v||d)}</mark>`:(v||d);return `what are the best places for ${m(B.what,'[what you sell]')} in ${m(B.where,'[your city]')}? name specific businesses and say why you picked each one.`}
+function updBiz(){$('#bizmsg').innerHTML=bizMsg(true);const p=bizMsg(false);$('#bToGPT').href='https://chatgpt.com/?q='+encodeURIComponent(p);$('#bToClaude').href='https://claude.ai/new?q='+encodeURIComponent(p)}
+$('#b-what').addEventListener('input',e=>{B.what=e.target.value.trim();updBiz()});
+$('#b-where').addEventListener('input',e=>{B.where=e.target.value.trim();updBiz()});
+$('#aiFound').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#aiFound .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#foundOut').textContent=FOUND[b.dataset.v][0];$('#auditNote').textContent=FOUND[b.dataset.v][1];ring('found','5','found by ai?',b.dataset.v)});
+updBiz();
+
+/* ===== the building: scenes, the walk in, the elevator ===== */
+const layers={},imgs={};$$('.layer').forEach(l=>{layers[l.dataset.layer]=l;imgs[l.dataset.layer]=l.querySelector('img')});
+const zones=$$('main [data-scene]'),hero=$('#hero'),lobby=$('#lobby'),cover=$('#coverCopy'),bloom=$('#bloom'),prog=$('#progress');
+const lift=$('#liftov'),doorL=$('.door.l'),doorR=$('.door.r'),dest=$('#dest');
+const loadLayer=n=>{const im=imgs[n];if(im&&im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}};
+let curScene='street',curFloor='',forced=false,destFor=null;
+function setScene(n){if(n===curScene)return;curScene=n;for(const k in layers)layers[k].classList.toggle('showing',k===n);loadLayer(n)}
+function setFloor(f,name){const key=f+name;if(key===curFloor)return;curFloor=key;$('#floorNow').textContent=name?(f==='G'?'ground floor':'floor '+f)+' · '+name:'edition 07'}
+function setDest(z){if(destFor===z)return;destFor=z;$('#destDir').textContent=z.dataset.dir;$('#destFloor').textContent=z.dataset.floor==='G'?'ground floor':'floor '+z.dataset.floor;$('#destName').textContent=z.dataset.name;$$('#dial span').forEach(s=>s.classList.toggle('cur',s.dataset.f===z.dataset.floor))}
+function setDoors(c){
+  if(c<=.002){lift.classList.remove('on');doorL.style.transform=doorR.style.transform='';dest.style.opacity=0;return}
+  lift.classList.add('on');
+  doorL.style.transform=`translateX(${(-(1-c)*51).toFixed(2)}%)`;doorR.style.transform=`translateX(${((1-c)*51).toFixed(2)}%)`;
+  dest.style.opacity=clamp((c-.8)/.2).toFixed(2);
+}
+function setOrigin(){const vw=innerWidth,vh=innerHeight,ia=900/1350;let iw,ih;if(vw/vh>ia){iw=vw;ih=vw/ia}else{ih=vh;iw=vh*ia}imgs.street.style.transformOrigin=`${(.583*iw-(iw-vw)/2).toFixed(0)}px ${(.535*ih-(ih-vh)/2).toFixed(0)}px`}
+let ticking=false;
+function frame(){ticking=false;
+  const y=scrollY,vh=innerHeight,travel=Math.max(1,hero.offsetHeight-vh),hp=clamp(y/travel),yA=.9*travel;
+  if(!reduce)imgs.street.style.transform=`scale(${(1+hp*hp*2.6).toFixed(3)})`;
+  cover.style.opacity=clamp(1-hp*2.4).toFixed(2);cover.style.pointerEvents=hp>.35?'none':'';
+  bloom.style.opacity=reduce?0:(y<yA?clamp((y-.66*travel)/(.24*travel)):1-clamp((y-yA)/(.6*vh))).toFixed(2);
+  prog.style.width=(y/Math.max(1,document.documentElement.scrollHeight-vh)*100).toFixed(2)+'%';
+  let scene='street',floor='G',name='',c=0,shaft=null,q=0,open=1;
+  for(const z of zones){
+    if(z===hero)continue;
+    const r=z.getBoundingClientRect();
+    if(z.classList.contains('shaft')){
+      const p=clamp((.3*vh-r.top)/Math.max(1,r.height-.7*vh));
+      if(p>0&&p<1){shaft=z;c=p<.38?ease(p/.38):p<.58?1:1-ease((p-.58)/.42)}
+      if(p>=.48){scene=z.dataset.scene;floor=z.dataset.floor;name=z.dataset.name;q=0;open=clamp((p-.58)/.42)}
+      if(!forced&&z._p!==undefined&&z._p<.48&&p>=.48)ding();
+      z._p=p;
+    }else if(z===lobby){
+      if(y>=yA){scene='atrium';floor='G';name='the lobby';q=clamp((vh-r.top)/(r.height+vh));open=1}
+    }else if(r.top<vh){scene=z.dataset.scene;floor=z.dataset.floor;name=z.id==='checkout'?'checkout':z.querySelector('.sign span:last-child').textContent;q=clamp((vh-r.top)/(r.height+vh));open=1}
+  }
+  setScene(scene);setFloor(floor,name);
+  if(!reduce&&scene!=='street'&&imgs[scene])imgs[scene].style.transform=`scale(${(1+.05*open+.2*q).toFixed(4)}) translateY(${(-1.6*q).toFixed(2)}%)`;
+  if(!forced){if(shaft)setDest(shaft);setDoors(reduce?0:c)}
+}
+const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{setOrigin();onScroll()});
+
+/* press an elevator button: doors close, the car moves, doors open on the next floor */
+let rideT=[],rideRaf=0;
+const topOf=el=>el.getBoundingClientRect().top+scrollY;
+function stopRide(){rideT.forEach(clearTimeout);rideT=[];cancelAnimationFrame(rideRaf);rideRaf=0;if(forced){forced=false;lift.classList.remove('auto');frame()}}
+function glide(to,ms){const from=scrollY,t0=performance.now();const stepFn=now=>{const t=clamp((now-t0)/ms);scrollTo(0,from+(to-from)*ease(t));rideRaf=t<1?requestAnimationFrame(stepFn):0};rideRaf=requestAnimationFrame(stepFn)}
+function ride(sel){
+  const sec=$(sel);if(!sec)return;
+  const prev=sec.previousElementSibling,shaft=prev&&prev.classList.contains('shaft')?prev:null,arr=$('.arrival',sec),vh=innerHeight;
+  const yEnd=Math.max(0,topOf(sec)+(arr?arr.offsetHeight:vh)-vh+36);
+  stopRide();$('#sheet').classList.remove('open');
+  if(reduce||!shaft){scrollTo(0,yEnd);return}
+  forced=true;setDest(shaft);lift.classList.add('on','auto');void lift.offsetWidth;setDoors(1);
+  rideT.push(setTimeout(()=>{
+    const yMid=topOf(shaft)-.3*vh+.6*(shaft.offsetHeight-.7*vh);
+    shaft._p=1;scrollTo(0,yMid);ding();
+    rideT.push(setTimeout(()=>{lift.classList.remove('auto');forced=false;frame();glide(yEnd,1700)},520));
+  },950));
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ride]');if(!a)return;e.preventDefault();ride(a.dataset.ride)});
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(rideRaf){cancelAnimationFrame(rideRaf);rideRaf=0}},{passive:true}));
+
+setOrigin();frame();renderLong();paintBot();
+loadLayer('atrium');
+addEventListener('load',()=>Object.keys(layers).forEach(loadLayer));
+
+/* ===== save the receipt as a picture ===== */
+async function drawReceipt(withPhoto){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#0f0907';g.fillRect(0,0,W,H);
+  if(withPhoto){const im=$('#checkoutImg');loadLayer('checkout');try{await im.decode()}catch(e){}
+    if(im.naturalWidth){const s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);g.fillStyle='rgba(15,9,7,.58)';g.fillRect(0,0,W,H)}}
+  const gs=groups(),nRows=gs.reduce((n,x)=>n+x.rows.length,0)+2;
+  const lh=Math.max(46,Math.min(64,Math.floor((1500-330-gs.length*74-250)/Math.max(1,nRows))));
+  const x=110,w=860,h=330+gs.length*74+nRows*lh+250,y0=Math.max(96,(H-h)/2-40);
+  g.fillStyle='#f6efe1';g.fillRect(x,y0,w,h);
+  for(let i=0;i<w;i+=24){g.beginPath();g.moveTo(x+i,y0+h);g.lineTo(x+i+12,y0+h+14);g.lineTo(x+i+24,y0+h);g.fill()}
+  g.fillStyle='#1e1612';g.textAlign='center';g.font='400 78px "Libre Caslon Text", Georgia, serif';g.fillText('aiimo & co.',W/2,y0+128);
+  g.font='500 30px ui-monospace, Menlo, monospace';g.fillStyle='#5e5146';g.fillText('open all night · edition 07',W/2,y0+188);g.fillText(PUBLISH,W/2,y0+230);
+  const dash=yy=>{g.strokeStyle='#c9bda9';g.lineWidth=3;g.setLineDash([10,10]);g.beginPath();g.moveTo(x+50,yy);g.lineTo(x+w-50,yy);g.stroke();g.setLineDash([])};
+  dash(y0+270);let y=y0+330;
+  const line=(l,v)=>{g.font='500 30px ui-monospace, Menlo, monospace';g.fillStyle='#1e1612';g.textAlign='left';g.fillText(l.slice(0,24),x+50,y);g.textAlign='right';g.font='700 30px ui-monospace, Menlo, monospace';g.fillText(v.slice(0,16),x+w-50,y);y+=lh};
+  gs.forEach(gr=>{g.font='600 24px "Schibsted Grotesk", sans-serif';g.fillStyle='#5e5146';g.textAlign='left';g.fillText(FL[gr.f].split('').join(' '),x+50,y);y+=lh*.9;gr.rows.forEach(r=>line(r.label,r.val));y+=74-lh*.9});
+  dash(y-20);y+=44;line('paid by a bot','$0.00');line('time in the store',mins()+' min');
+  g.textAlign='center';g.fillStyle='#1e1612';g.font='italic 400 40px "Libre Caslon Text", Georgia, serif';g.fillText('one in three shoppers was a bot.',W/2,y0+h-64);
+  g.fillStyle='#e3bf82';g.font='600 34px "Schibsted Grotesk", sans-serif';g.fillText('walk in yourself: aiimo.substack.com',W/2,Math.min(H-60,y0+h+110));
+  return c;
+}
+$('#saveRcpt').addEventListener('click',async()=>{
+  try{await Promise.all([document.fonts.load('400 60px "Libre Caslon Text"'),document.fonts.load('italic 400 40px "Libre Caslon Text"'),document.fonts.load('600 30px "Schibsted Grotesk"')])}catch(e){}
+  let url;try{url=(await drawReceipt(true)).toDataURL('image/png')}catch(e){url=(await drawReceipt(false)).toDataURL('image/png')}
+  const img=$('#savedImg');img.src=url;img.hidden=false;$('#saveNote').hidden=false;
+  if(navigator.canShare){try{const blob=await (await fetch(url)).blob();const file=new File([blob],'aiimo-07-receipt.png',{type:'image/png'});if(navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){}}
+  img.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+});
+$('#shareEd').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'ai, in my opinion · edition 07',text:'one in three shoppers was a bot. walk into the store and try to spot one. edition 07 of ai, in my opinion.',url:SHARE_URL});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(SHARE_URL);toast('link copied')}catch(e){toast(SHARE_URL)}});
+})();
+</script>
+</body>
+</html>
