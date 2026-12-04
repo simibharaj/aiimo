@@ -10,11 +10,11 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://simibharaj.me/aiimo/07/">
   <meta property="og:site_name" content="ai, in my opinion">
-  <meta property="og:image" content="https://simibharaj.me/aiimo/07/assets/storefront.jpg">
+  <meta property="og:image" content="https://simibharaj.me/aiimo/07/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image:alt" content="A department store entrance at night with its windows lit.">
+  <meta property="og:image:alt" content="Three holiday shoppers seen from behind in a golden department store. The one in the middle is a glass robot.">
   <link rel="canonical" href="https://simibharaj.me/aiimo/07/">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,6 +57,9 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--brass)}
 .layer{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
 .layer.showing{opacity:1;visibility:visible;transition:opacity .5s ease}
 .layer img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;transform-origin:50% 46%}
+.layer picture{display:contents}
+.layer[data-layer="street"] img{object-position:50% 30%}
+@media (min-aspect-ratio:11/10){.layer[data-layer="street"] img{object-position:50% 15%}}
 @media (prefers-reduced-motion:no-preference){.layer.showing{animation:breathe 16s ease-in-out infinite alternate}}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
 .cinema .veil{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 42%,rgba(15,9,7,0) 40%,rgba(15,9,7,.5) 100%),linear-gradient(180deg,rgba(15,9,7,.5) 0,rgba(15,9,7,0) 20%,rgba(15,9,7,0) 70%,rgba(15,9,7,.55) 100%)}
@@ -141,7 +144,7 @@ main{position:relative;z-index:1;padding-bottom:60px}
 .hero{height:230svh}
 .hero-inner{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(22px,var(--gut)) calc(env(safe-area-inset-bottom,0px) + 38px)}
 #coverCopy{position:relative;width:100%}
-#coverCopy::before{content:"";position:absolute;inset:-210px -22px -80px;background:linear-gradient(180deg,rgba(15,9,7,0),rgba(15,9,7,.72) 30%,rgba(15,9,7,.88) 46%,rgba(15,9,7,.94));z-index:-1;pointer-events:none}
+#coverCopy::before{content:"";position:absolute;inset:-90px -22px -80px;background:linear-gradient(180deg,rgba(15,9,7,0),rgba(15,9,7,.58) 15%,rgba(15,9,7,.8) 32%,rgba(15,9,7,.92));z-index:-1;pointer-events:none}
 h1{font-size:clamp(50px,14.6vw,112px);line-height:.95;letter-spacing:-.045em;margin:16px 0 18px}
 .dek{font-size:19.5px;line-height:1.45;max-width:33ch;margin:0 0 14px}
 .essayline{font-size:15.5px;color:var(--ink2);margin:0 0 24px;max-width:42ch}
@@ -414,11 +417,26 @@ h2{font-size:clamp(40px,11vw,72px);line-height:.99;letter-spacing:-.04em;margin:
   .mshelf{gap:12px;padding:16px}
   .rcpt{flex-basis:62%}
 }
+
+/* cover on wide screens: one centred line under the three shoppers */
+@media (min-aspect-ratio:11/10){
+  #coverCopy{max-width:none;text-align:center}
+  #coverCopy .sign{justify-content:center}
+  #coverCopy h1{font-size:clamp(38px,5.2vw,78px);white-space:nowrap;margin:10px 0 12px}
+  #coverCopy .dek{max-width:62ch;margin-left:auto;margin-right:auto}
+  #coverCopy .essayline{max-width:none;margin-bottom:16px}
+  #coverCopy .cue{justify-content:center}
+  #coverCopy::before{inset:-110px -48px -80px;background:linear-gradient(180deg,rgba(15,9,7,0),rgba(15,9,7,.6) 26%,rgba(15,9,7,.84) 48%,rgba(15,9,7,.94))}
+}
+@media (min-aspect-ratio:11/10) and (max-height:520px){
+  #coverCopy .dek{display:none}
+  #coverCopy::before{inset:-60px -48px -80px}
+}
 </style>
 </head>
 <body>
 <div class="cinema" aria-hidden="true">
-  <div class="layer showing" data-layer="street"><img id="streetImg" src="assets/storefront.webp" alt=""></div>
+  <div class="layer showing" data-layer="street"><picture><source media="(min-aspect-ratio: 11/10)" srcset="assets/cover-wide.webp"><img id="streetImg" src="assets/cover-tall.webp" alt=""></picture></div>
   <div class="layer" data-layer="atrium"><img data-src="assets/atrium.webp" alt=""></div>
   <div class="layer" data-layer="aisles"><img data-src="assets/aisles.webp" alt=""></div>
   <div class="layer" data-layer="shelves"><img data-src="assets/shelves.webp" alt=""></div>
@@ -1073,7 +1091,9 @@ function setDoors(c){
   doorL.style.transform=`translateX(${(-(1-c)*51).toFixed(2)}%)`;doorR.style.transform=`translateX(${((1-c)*51).toFixed(2)}%)`;
   dest.style.opacity=clamp((c-.8)/.2).toFixed(2);
 }
-function setOrigin(){const vw=innerWidth,vh=innerHeight,ia=900/1350;let iw,ih;if(vw/vh>ia){iw=vw;ih=vw/ia}else{ih=vh;iw=vh*ia}imgs.street.style.transformOrigin=`${(.583*iw-(iw-vw)/2).toFixed(0)}px ${(.535*ih-(ih-vh)/2).toFixed(0)}px`}
+/* the cover is a tall photo on phones and a wide one on wide screens. the zoom aims at the glass shopper in the middle. */
+const WIDE=matchMedia('(min-aspect-ratio: 11/10)');
+function setOrigin(){const vw=innerWidth,vh=innerHeight,w=WIDE.matches,ia=w?1536/1024:1024/1536,oy=w?.3:.27,py=w?.15:.3;let iw,ih;if(vw/vh>ia){iw=vw;ih=vw/ia}else{ih=vh;iw=vh*ia}imgs.street.style.transformOrigin=`${(.5*iw-(iw-vw)/2).toFixed(0)}px ${(oy*ih-(ih-vh)*py).toFixed(0)}px`}
 let ticking=false;
 function frame(){ticking=false;
   const y=scrollY,vh=innerHeight,travel=Math.max(1,hero.offsetHeight-vh),hp=clamp(y/travel),yA=.9*travel;
