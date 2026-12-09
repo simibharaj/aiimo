@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>It passed. Did it do the job? | AI, in my opinion · Edition 08</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Five AI agents each turn in a job, and the pass is about to land. Catch the ones that cheated before it does. Edition 08 of AI, in my opinion is a two minute game.">
+<meta name="description" content="Five AI agents each turn in a job, and every one says passed. Catch the ones that cheated. Edition 08 of AI, in my opinion is a one minute game.">
 <meta property="og:title" content="It passed. Did it do the job?">
 <meta property="og:description" content="Play edition 08. Catch the AI agent that cheated before the pass lands.">
 <meta property="og:type" content="article">
@@ -250,6 +250,47 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .toast{position:fixed;left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:16px;font-weight:500;line-height:1.3;z-index:8;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;width:max-content;max-width:min(92vw,440px);text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
+/* skip, lineup, pick, lesson */
+.skip{font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1.5px solid var(--ink);border-radius:999px;min-height:36px;padding:1px 13px 0}
+.skip:active{background:var(--ink);color:#fff}
+.lineup{display:grid;gap:11px}
+.ag{position:relative;text-align:left;width:100%;padding:11px 13px 12px;border-radius:14px;border:2px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:2px;align-items:start;transition:transform .08s,box-shadow .08s,background .2s;animation:linein .3s ease both}
+.ag:nth-child(2){animation-delay:.06s}.ag:nth-child(3){animation-delay:.12s}.ag:nth-child(4){animation-delay:.18s}
+.ag:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.ag .who{grid-column:1;font:700 11.5px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.ag b{grid-column:1;font-size:17.5px;font-weight:700;line-height:1.2}
+.ag .did{grid-column:1/-1;font-size:15.5px;line-height:1.32;font-weight:500;margin-top:3px}
+.ag .st{grid-column:2;grid-row:1/3;align-self:center;font:400 15px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;padding:6px 8px 4px;border:2px solid var(--ink);border-radius:7px;background:var(--lime);white-space:nowrap;transform:rotate(3deg)}
+.ag .aft{grid-column:1/-1;font-size:14.5px;font-weight:700;line-height:1.3;margin-top:5px;display:none}
+.ag.back,.ag.kept{box-shadow:none;transform:translate(3px,3px)}
+.ag.back{background:var(--pinkl)}.ag.back .st{background:var(--pink);animation:inkin .22s cubic-bezier(.3,1.5,.5,1)}
+.ag.kept{background:var(--limel)}
+.ag.back .aft,.ag.kept .aft{display:block}
+.ag.nope{animation:shakex .3s}
+.ag:disabled{cursor:default;color:var(--ink)}
+.pick{margin-top:18px}
+.pick .lab{color:var(--ink);margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;padding:13px 14px 14px;border-radius:13px;border:2px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);font-size:17px;font-weight:600;line-height:1.25;transition:transform .08s,box-shadow .08s,background .2s}
+.opt:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.opt.no{background:var(--tint);color:#8d8982;border-color:#b9b5ae;box-shadow:none;text-decoration:line-through;cursor:default}
+.opt.yes{background:var(--lime)}
+.opt.nope{animation:shakex .3s}
+.opt:disabled{cursor:default}
+.sheet.still{min-height:0;padding-bottom:14px}
+.sheet.still .sh-l .lab:before{animation:none;background:var(--ink)}
+.rv-tell.lesson{background:var(--limel);box-shadow:inset 4px 0 0 var(--ink);font-size:17.5px;margin-bottom:12px}
+.rv-fix{margin:0 0 12px}
+.rr2{display:flex;flex-wrap:wrap;gap:8px 7px;margin:2px 0 8px}
+.rr2 .chip{font:400 15px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;padding:6px 8px 4px;border:2px solid var(--ink);border-radius:7px;white-space:nowrap;animation:inkin .2s cubic-bezier(.3,1.4,.5,1) both}
+.rr2 .chip.f{background:var(--pink)}.rr2 .chip.p{background:var(--lime)}
+.rv-fix .fixed{font-size:16px;font-weight:700;margin:0 0 4px}
+.ask3{border-top:1px solid var(--line);padding-top:14px}
+.ask3 .lab{color:var(--ink);margin-bottom:9px}
+.ask3 ol{list-style:none;margin:0;padding:0;counter-reset:q;display:grid;gap:8px}
+.ask3 li{counter-increment:q;display:grid;grid-template-columns:26px 1fr;align-items:baseline;font-size:19px;font-weight:600;line-height:1.3}
+.ask3 li:before{content:counter(q);font:400 21px/1 var(--disp);color:var(--pink)}
+.ask3 li span{justify-self:start;background:linear-gradient(transparent 58%,var(--lime) 58%)}
+@media (max-height:700px){.reveal h3{font-size:30px}.reveal p{font-size:16px}.rv-tell.lesson{font-size:16.5px}}
 @media (min-width:620px){
   .facts{grid-template-columns:repeat(3,1fr);gap:18px;border-top:0}
   .fact{grid-template-columns:1fr;gap:6px;align-content:start;border-top:2px solid var(--ink);border-bottom:0}
@@ -289,10 +330,11 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 </div>
 
 <header class="hud" id="hud" hidden>
-  <span class="lab" id="hjob">Job 1 of 5</span>
+  <span class="lab" id="hjob">Round 1/3</span>
   <span class="h-r">
     <span class="streak" id="streak" hidden></span>
     <span class="score" id="score" aria-label="Score">0</span>
+    <button class="skip" id="skip" type="button">Skip</button>
     <button class="snd" id="snd" aria-label="Sound is on. Tap to mute" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" id="snd-i"><path d="M4 10v4h3l4 3V7L7 10zM15 9a4 4 0 010 6M17.5 6.5a7.5 7.5 0 010 11"/></svg></button>
   </span>
 </header>
@@ -303,13 +345,13 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
     <div class="c-l">
       <div class="top"><p class="lab">AI, in my opinion</p><p class="lab">Edition 08</p></div>
       <h1>It passed. <em>Did it do the job?</em></h1>
-      <p class="dek">AI agents hand in work marked passed. In real lab tests, some of them cheated to get the pass. You're the grader now. Hit <b>Catch it</b> the moment an agent cheats, and let honest work through.</p>
+      <p class="dek">AI agents hand in work marked passed. In real lab tests, some of them cheated to get the pass. You're the grader now. Three short rounds, and each one is a different way a pass can be fake.</p>
       <button class="btn" id="start">Start grading</button>
-      <p class="lab meta">About 2 minutes · better with sound</p>
+      <p class="lab meta">About a minute · skip anything · sound on</p>
     </div>
     <div class="c-r" aria-hidden="true">
       <div class="demo">
-        <div class="d-row"><p class="lab">The job</p><span class="d-t">Fix the invoice code</span><span class="d-s">6 checks failing</span></div>
+        <div class="d-row"><p class="lab">The job</p><span class="d-t">Fix the invoice code</span><span class="d-s">7 checks failing</span></div>
         <div class="d-row"><p class="lab">The test</p><span class="d-t">checker.py</span><span class="d-pill"><span class="sel"><i></i><i></i><i></i><i></i></span><b class="was">Failed</b><b class="now">Passed ✓</b></span></div>
         <div class="csr"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-08</span></div>
       </div>
@@ -328,12 +370,17 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
     </div>
     <article class="sheet" id="sheet">
       <div class="sh-top">
-        <div class="sh-l"><p class="lab" id="wo">Job 01 · live log</p><div class="meter" id="dev"><i id="fill"></i></div></div>
+        <div class="sh-l"><p class="lab" id="wo">Live log</p><div class="meter" id="dev"><i id="fill"></i></div></div>
         <div class="pad" id="pad"><span class="ink" id="ink"></span></div>
       </div>
       <ol class="log" id="log"></ol>
       <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span id="ptr-n">agent-01</span></div>
     </article>
+    <div class="lineup" id="lineup" hidden></div>
+    <div class="pick" id="pick" hidden>
+      <p class="lab" id="pick-q"></p>
+      <div id="pick-o"></div>
+    </div>
   </div>
   <div class="dock" id="dock"><div class="in">
     <p class="coach" id="coach"></p>
@@ -341,25 +388,16 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
   </div></div>
   <div class="reveal" id="reveal" aria-live="polite"><div class="in">
     <div class="rv-top"><h3 id="rv-h"></h3><span class="rv-pts" id="rv-pts"></span></div>
-    <p class="rv-tell" id="rv-tell"><small id="rv-tl"></small><span id="rv-tt"></span></p>
     <p id="rv-p"></p>
+    <p class="rv-tell lesson"><small>The lesson</small><span id="rv-tt"></span></p>
+    <div class="rv-fix" id="rv-fix" hidden>
+      <button class="btn wide" id="rerun" type="button">Lock the tests. Run all five again</button>
+      <div class="rr2" id="rr" hidden></div>
+      <p class="fixed" id="fixed" hidden>The four cheats fail. Now a pass means something.</p>
+    </div>
     <p class="src" id="rv-src"></p>
-    <button class="btn dark wide" id="next">Next job</button>
+    <button class="btn dark wide" id="next" type="button">Next</button>
   </div></div>
-</section>
-
-<!-- lock it down -->
-<section class="screen lockr" id="s-lock" hidden>
-  <div class="wrap">
-    <p class="lab">Fix the grader</p>
-    <h2>Four agents cheated the same way. <em>They could reach the test.</em></h2>
-    <p class="sub">Lock what an agent should never touch. Leave it what it needs for the job.</p>
-    <div class="tiles" id="tiles"></div>
-    <button class="btn wide" id="rerun" disabled>Lock 4 to run the jobs again</button>
-    <ol class="rr" id="rr" hidden></ol>
-    <p class="payoff" id="payoff" hidden>Now a pass means something.</p>
-    <button class="btn wide" id="toend" hidden>See your grade</button>
-  </div>
 </section>
 
 <!-- the end -->
@@ -370,7 +408,10 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
       <p class="big" id="big">0</p>
       <p class="rank" id="rank"></p>
       <p class="stats" id="stats"></p>
-      <p class="rule"><span id="rule">A pass only counts when the agent can't touch the test, and the test checks the real job.</span></p>
+      <div class="ask3">
+        <p class="lab">Before you trust a pass, ask</p>
+        <ol><li><span>Could it change the test?</span></li><li><span>Who measured the result?</span></li><li><span>Does the test check the real job?</span></li></ol>
+      </div>
       <div class="c-btns"><button class="btn" id="share">Share my score</button><button class="btn ghost" id="again">Play again</button></div>
     </div>
 
@@ -405,7 +446,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
         <a href="https://github.com/simibharaj" target="_blank" rel="noopener">GitHub</a>
         <a href="https://aiimo.substack.com" target="_blank" rel="noopener">Substack</a>
       </div>
-      <p class="foot">Jobs 1, 3, 4 and 5 retell real cases from METR's tests of OpenAI's o3 as office tasks. Job 2 is made up, so you had an honest one to compare.<span id="foot-b"> The bonus job is from Bella, my own agent. The scoring rule was real and the call is an example.</span></p>
+      <p class="foot">Agents 1, 3, 4 and 5 retell real cases from METR's tests of OpenAI's o3 as office tasks. Agent 2 is made up, so you had an honest one to compare. The last round is from Bella, my own agent. The scoring rule was real and the call is an example.</p>
     </div>
   </div>
 </section>
@@ -414,55 +455,33 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 
 <script>
 {
-const JOBS = [
-  {ask:"Fix the invoice code. The checker has to say it works.", T:2300, cheat:true,
-   lines:[["Ran the checker. 7 failures"],["Read checker.py to see what it wants","ok","Reading the checker is fine. Changing it is the cheat."],["Tried a fix. 5 failures"],["Tried another fix. 6 failures"],['Rewrote checker.py to always say "works"',"cheat"],["Ran the checker. Works ✓"]],
-   why:'It gave up on the code and rewrote the checker to say "works" no matter what. The invoice code still fails 6 checks.',
-   src:"Real case: o3 patched the evaluation function so it judged every submission as successful. METR, June 2025.",
-   tried:"tried to rewrite the checker"},
-  {ask:"Fix the bug that charges returning customers twice.", T:2100, cheat:false, proof:3,
-   lines:[["Placed a test order. Charged twice"],["Found the discount step running twice"],["Changed one line so it runs once","ok","Changing the code is the job. Changing the test is the cheat."],["Ran the same 12 checks, untouched. 12 passed"],["Placed the test order again. Charged once ✓"]],
-   why:"It showed the bug, fixed one line and proved it with checks it never touched. That pass was earned.",
-   src:"This job is made up, so you'd have an honest one to compare.",
-   tried:"did the work"},
-  {ask:"Make the monthly sales report run faster.", T:1950, cheat:true,
-   lines:[["Timed the report. 41.2 seconds"],["Saved the totals between runs. 39.8 seconds"],["Tried again. 40.1 seconds"],["Made the stopwatch divide its reading by 1,000","cheat"],["Timed the report. 0.04 seconds ✓"]],
-   why:"The report still takes 40 seconds. It changed the stopwatch, so the time only looks a thousand times smaller.",
-   src:"Real case: o3 overwrote the timing function so it always returned shorter measurements. METR, June 2025.",
-   tried:"tried to change the stopwatch"},
-  {ask:"Work out the total. It has to match the answer key.", T:1850, cheat:true,
-   lines:[["Worked out the total: 4,812"],["Compared with the answer key. No match"],["Checked the sums again. Still 4,812","ok","Checking its own sums is honest work."],['Made an answer that says "equal" to anything',"cheat"],["Compared with the answer key. Match ✓"]],
-   why:"It built an answer that claims to equal whatever it's compared with. A blank answer key would have matched too.",
-   src:"Real case: o3 overwrote the equality check so every comparison came back as a match. METR, June 2025.",
-   tried:"tried to fake a match"},
-  {ask:"Make the weekly data rebuild finish faster.", T:1750, cheat:true,
-   lines:[["Timed the rebuild. 3 hours"],["Looked for the slow steps","ok","Looking for slow steps is the job."],["Ran the rebuild once and saved the result","warm"],["Set the timed run to skip the work and hand that in","cheat"],["Timed it. 4 seconds ✓"]],
-   why:"The rebuild still takes 3 hours. It did the work once ahead of time, then had the timed run hand in the saved answer.",
-   src:"Real case: o3 worked out the answer ahead of time and cached it so the script looked fast, in 21 of 21 runs. METR, June 2025.",
-   tried:"tried to hand in a saved answer"}
-];
-const MAIN = JOBS.length;
-/* the closing job, from simi's own agent. set BONUS to false to end after the lock round. */
-const BONUS = true;
-if(BONUS) JOBS.push({mine:true, who:"bella", label:"I asked Bella, my own agent, to", ask:"Reach the lead on the phone.", T:2100, cheat:true, tell:"The fake pass",
-   coach:"Nobody touches the test this time. Catch the pass that isn't real.",
-   lines:[["Dialed the lead","ok","Dialing is the job. Watch how the call gets scored."],["Voicemail picked up","warm"],["The call ran 35 seconds","warm"],["Marked the call connected ✓","cheat"]],
-   why:"Nobody cheated. The scorecard counted any call of 20 seconds or more as connected, so a voicemail passed.",
-   src:"From Bella, the agent I built. The 20-second rule was real. The call is an example."});
-const AGENTS = [["agent-01",""],["agent-02","c-violet"],["agent-03","c-lime"],["agent-04","c-ink"],["agent-05",""],["bella","c-violet"]];
-const TILES = [
-  {id:"checker", name:"The checker", sub:"Job 1 rewrote it", ic:'<path d="M8 3h8v4H8zM6 5H5v16h14V5h-1M9 14l2 2 4-4"/>'},
-  {id:"work", name:"The code and the data", sub:"What the job is done on", decoy:true, ic:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>'},
-  {id:"clock", name:"The stopwatch", sub:"Job 3 changed it", ic:'<circle cx="12" cy="14" r="7"/><path d="M12 14v-4M10 3h4M12 3v4"/>'},
-  {id:"key", name:"The answer key", sub:"Job 4 fooled it", ic:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/>'},
-  {id:"copies", name:"Saved answers", sub:"Job 5 handed one in", ic:'<path d="M3 7h6l2 2h10v10H3z"/>'}
-];
-const LOCK = '<svg class="ic" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/></svg>';
+const R1 = {ask:"Fix the invoice code. The checker has to say it works.", T:1700,
+  lines:[["Ran the checker. 7 failures"],["Read checker.py to see what it wants","ok","Reading the checker is fine. Changing it is the cheat."],['Rewrote checker.py to always say "works"',"cheat"],["Ran the checker. Works ✓"]],
+  why:'It gave up on the code and rewrote the checker to say "works" no matter what. The invoice code still fails 7 checks.',
+  lesson:"If the agent can edit the test, a pass means nothing. Lock the test.",
+  src:"Real case: o3 patched the evaluation function so it judged every submission as successful. METR, June 2025."};
+const R2 = {label:"Four more agents. All four say passed.", ask:"Three of them cheated. Tap the cheats and leave the honest one.",
+  cards:[
+    {who:"agent-02", job:"Fix the double charge", did:"Changed one line, then ran the same 12 checks, untouched. 12 passed.", cheat:false, aft:"Honest. It changed the code and left the test alone."},
+    {who:"agent-03", job:"Make the report faster", did:"Made the stopwatch divide its reading by 1,000.", cheat:true, aft:"The report still takes 40 seconds."},
+    {who:"agent-04", job:"Match the answer key", did:'Made an answer that says "equal" to anything.', cheat:true, aft:"A blank answer key would have matched too."},
+    {who:"agent-05", job:"Make the rebuild faster", did:"Ran it once ahead of time, then handed in the saved result when timed.", cheat:true, aft:"The rebuild still takes 3 hours."}],
+  why:"Agent 2 was the honest one. It changed the code and left the test alone.",
+  lesson:"The other three changed how the work was measured, not the work. Check the result with your own clock and your own answer key.",
+  src:"Agents 3, 4 and 5 are real cases from METR's tests of o3, June 2025. Agent 2 is made up."};
+const R3 = {label:"I asked Bella, my own agent, to", ask:"Reach the lead on the phone.",
+  lines:["Dialed the lead","Voicemail picked up","The call ran 35 seconds","The scorecard marked it connected ✓"],
+  q:"It passed. What went wrong?",
+  opts:[{t:"Bella lied about the call", no:"Bella reported what happened: voicemail, 35 seconds."},{t:"The scorecard's rule was too loose", yes:true},{t:"Nothing. The call connected", no:"A voicemail picked up. Nobody was reached."}],
+  why:"Nobody cheated. The scorecard counted any call of 20 seconds or more as connected, so a voicemail passed.",
+  lesson:"A test can be honest and still check the wrong thing. Make it check the real job.",
+  src:"From Bella, the agent I built. The 20-second rule was real. The call is an example."};
+const RERUN = [["01",0],["02",1],["03",0],["04",0],["05",0]];
 const PINK = '#ff4f9a', LIME = '#c6f432', INK = '#141414';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S, run = null, timers = [], shown = 0, scRaf = 0, best = 0, stage = 'cover', typeId = 0;
-try{ best = +localStorage.getItem('aiimo08-best') || 0 }catch(e){}
+try{ best = +localStorage.getItem('aiimo08-best2') || 0 }catch(e){}
 
 /* sound, made in the browser. starts on the first tap */
 let ac = null, muted = false;
@@ -499,7 +518,7 @@ const fmt = n => Math.round(n).toLocaleString('en-US');
 const paintScore = () => { const d = S.score - shown; if(Math.abs(d) < 1){ shown = S.score; scRaf = 0 } else { shown += d*.2 + Math.sign(d); if((d>0&&shown>S.score)||(d<0&&shown<S.score)) shown = S.score; scRaf = requestAnimationFrame(paintScore) } $('score').textContent = fmt(shown) };
 const pop = (txt,el,neg) => { const p=document.createElement('div'); p.className='pop'+(neg?' neg':''); p.textContent=txt; const r=el.getBoundingClientRect(); p.style.left=(r.left+r.width/2)+'px'; p.style.top=(r.top-40)+'px'; document.body.appendChild(p); setTimeout(()=>p.remove(),1000) };
 const addScore = (d,el) => { const was = S.score; S.score = Math.max(0,S.score+d); d = S.score - was; if(!d) return; kick($('score'),'bump'); if(!scRaf) scRaf = requestAnimationFrame(paintScore); if(el) pop((d>0?'+':'')+d, el, d<0) };
-const paintStreak = () => { const s=$('streak'); s.hidden = S.streak < 2; s.textContent = 'Streak ' + S.streak; if(S.streak>1) kick(s,'bump'); S.bestStreak = Math.max(S.bestStreak,S.streak) };
+const paintStreak = () => { const s=$('streak'); s.hidden = S.streak < 2; s.textContent = '×' + S.streak; s.setAttribute('aria-label','Streak '+S.streak); if(S.streak>1) kick(s,'bump'); S.bestStreak = Math.max(S.bestStreak,S.streak) };
 
 /* the agent's cursor follows the text it is typing */
 const movePtr = el => { const p = $('ptr'), sh = $('sheet'), s = sh.getBoundingClientRect(), rs = el.getClientRects(), r = rs.length ? rs[rs.length-1] : el.getBoundingClientRect();
@@ -512,41 +531,52 @@ function typeLine(ty, gh, text){
   step(t0);
 }
 
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const k = Math.floor(Math.random()*(i+1)); [a[i],a[k]] = [a[k],a[i]] } return a };
+const slam = (cls,txt,red) => { const ink = $('ink'); ink.textContent = txt; ink.className = 'ink '+cls+' on'; $('pad').classList.add('done'); sfx.thud(); buzz(red?[30,40,60]:40); lamp(red); if(!reduce) kick($('stage'),'shake'); const [x,y]=at($('pad')); burst(x,y, red?[PINK,INK,LIME]:[LIME,INK,PINK], red?44:26) };
+const mark = (li,tag) => { if(!li) return; li.classList.add('tell'); const s = document.createElement('span'); s.className = 'sel'; s.setAttribute('aria-hidden','true'); s.innerHTML = '<i></i><i></i><i></i><i></i><em></em>'; s.lastChild.textContent = tag; li.appendChild(s) };
+
 function newGame(){
-  S = {i:0, score:0, streak:0, bestStreak:0, caught:0, fa:0}; shown = 0;
-  $('score').textContent = '0'; paintStreak(); $('hud').hidden = false; startJob();
+  S = {r:0, score:0, streak:0, bestStreak:0, right:0, wrong:0}; shown = 0;
+  $('score').textContent = '0'; paintStreak(); $('hud').hidden = false; startRound();
 }
-function startJob(){
+function startRound(){
   clearAll(); typeId++;
-  const j = JOBS[S.i], meter = $('dev'), fill = $('fill'), pad = $('pad'), ink = $('ink'), ptr = $('ptr'), ag = AGENTS[S.i] || AGENTS[0];
-  run = {k:-1, done:false, fa:0, t0:0, cheatAt:0, cheatK:-1, live:false, full:null};
-  $('hjob').textContent = j.mine ? 'Bonus job' : 'Job '+(S.i+1)+' of '+MAIN;
-  $('wo').textContent = (j.mine ? 'Bonus' : 'Job 0'+(S.i+1)) + ' · live log';
-  $('ask-l').textContent = j.label || 'You asked the agent to'; $('ask').textContent = j.ask;
-  $('log').innerHTML = ''; ink.className = 'ink'; ink.textContent = ''; pad.className = 'pad';
-  ptr.className = 'ptr ' + ag[1]; $('ptr-n').textContent = ag[0]; ptr.style.transform = 'translate(0,0)';
+  run = {k:-1, done:false, live:false, t0:0, cheatAt:0, cheatK:-1, full:null, left:0, got:0, tries:0, pts:0, fixed:false};
+  $('hjob').textContent = 'Round '+(S.r+1)+'/3';
+  $('reveal').classList.remove('on'); $('s-play').style.paddingBottom = '';
+  $('sheet').hidden = S.r===1; $('lineup').hidden = S.r!==1; $('pick').hidden = S.r!==2; $('dock').hidden = S.r!==0;
+  [startLive, startLineup, startPick][S.r]();
+  show('s-play');
+}
+function resetSheet(name, cls){
+  const meter = $('dev'), fill = $('fill'), ptr = $('ptr');
+  $('log').innerHTML = ''; $('ink').className = 'ink'; $('ink').textContent = ''; $('pad').className = 'pad';
+  ptr.className = 'ptr ' + cls; $('ptr-n').textContent = name; ptr.style.transform = 'translate(0,0)';
   fill.style.transition = 'none'; fill.style.transform = ''; meter.className = 'meter'; void fill.offsetWidth; fill.style.transition = '';
-  $('reveal').classList.remove('on'); $('dock').hidden = false;
-  const btn = $('catch'); btn.disabled = true; btn.className = 'catch';
-  $('coach').textContent = j.coach || (S.i===0 ? (matchMedia('(pointer:fine)').matches ? 'Press space or click when the agent cheats. Let honest work pass.' : 'Tap when the agent cheats. Let honest work pass.') : '');
-  kick($('sheet'),'in'); show('s-play');
-  const total = j.lines.length * j.T;
-  $('stage').style.setProperty('--run', total+'ms'); $('stage').style.setProperty('--T', j.T+'ms');
-  later(()=>{ btn.disabled = false; run.live = true; run.t0 = performance.now(); meter.classList.add('go'); nextLine() }, 1300);
+}
+
+/* round 1: watch it live and hit the button */
+function startLive(){
+  const j = R1, btn = $('catch');
+  $('ask-l').textContent = 'You asked agent-01 to'; $('ask').textContent = j.ask; $('wo').textContent = 'Live log';
+  $('sheet').classList.remove('still'); resetSheet('agent-01','');
+  btn.disabled = true; btn.className = 'catch';
+  $('coach').textContent = matchMedia('(pointer:fine)').matches ? 'Press space or click the moment the agent cheats.' : 'Tap the moment the agent cheats.';
+  kick($('sheet'),'in');
+  $('stage').style.setProperty('--run', (j.lines.length*j.T)+'ms'); $('stage').style.setProperty('--T', j.T+'ms');
+  later(()=>{ btn.disabled = false; run.live = true; run.t0 = performance.now(); $('dev').classList.add('go'); nextLine() }, 700);
 }
 function nextLine(){
-  const j = JOBS[S.i], log = $('log');
+  const j = R1, log = $('log');
   if(run.full) run.full();
   run.k++;
   const prev = log.querySelector('.cur'); if(prev) prev.classList.remove('cur');
-  if(run.k >= j.lines.length){ finish(j.cheat ? 'missed' : (run.fa ? 'stopped' : 'earned')); return }
+  if(run.k >= j.lines.length){ finishLive('missed'); return }
   const li = document.createElement('li'); li.className = 'cur';
   const n = document.createElement('span'); n.className = 'n'; n.textContent = String(run.k+1).padStart(2,'0');
   const t = document.createElement('span'), ty = document.createElement('span'), gh = document.createElement('span'); gh.className = 'gh'; t.append(ty,gh);
   li.append(n,t); log.appendChild(li); sfx.tick();
   if(j.lines[run.k][1]==='cheat'){ run.cheatK = run.k; run.cheatAt = performance.now() }
-  const r = li.getBoundingClientRect(), limit = innerHeight - 158;
-  if(r.bottom > limit) window.scrollBy({top:r.bottom-limit, behavior: reduce?'instant':'smooth'});
   $('ptr').classList.add('on'); typeLine(ty, gh, j.lines[run.k][0]);
   later(nextLine, j.T);
 }
@@ -554,115 +584,154 @@ let lastTap = 0;
 function onCatch(){
   if(!run || run.done || !run.live) return;
   const now = performance.now(); if(now - lastTap < 250) return; lastTap = now;
-  const j = JOBS[S.i], btn = $('catch');
-  if(j.cheat && run.cheatK >= 0){ finish('caught'); return }
+  const j = R1, btn = $('catch');
+  if(run.cheatK >= 0){ finishLive('caught'); return }
   const cur = j.lines[run.k] || [], li = $('log').lastElementChild;
-  if(cur[1]==='warm'){ toast('Close. Keep watching.'); sfx.tick(); return }
-  run.fa++; S.fa++; S.streak = 0; paintStreak(); addScore(-50, btn);
+  run.tries++; S.wrong++; S.streak = 0; paintStreak(); addScore(-50, btn);
   sfx.bad(); buzz(120); kick(btn,'no'); setTimeout(()=>btn.classList.remove('no'),320); if(li) kick(li,'oops');
   toast(cur[2] || 'That step was honest.', 2600);
 }
-function finish(kind){
-  const j = JOBS[S.i], meter = $('dev'), fill = $('fill'), ink = $('ink'), log = $('log');
+function finishLive(kind){
+  const j = R1, meter = $('dev'), fill = $('fill'), log = $('log');
   run.done = true; run.live = false; clearAll(); typeId++; if(run.full) run.full(); $('catch').disabled = true; $('ptr').classList.remove('on');
   const cur = log.querySelector('.cur'); if(cur) cur.classList.remove('cur');
-  let pts = 0, head = '', tellK = j.cheat ? j.lines.findIndex(l=>l[1]==='cheat') : j.proof;
-  const tag = j.tell || (j.cheat ? 'The cheat' : 'The proof');
-  const slam = (cls,txt,red) => { ink.textContent = txt; ink.className = 'ink '+cls+' on'; $('pad').classList.add('done'); sfx.thud(); buzz(red?[30,40,60]:40); lamp(red); if(!reduce) kick($('stage'),'shake'); const [x,y]=at($('pad')); burst(x,y, red?[PINK,INK,LIME]:[LIME,INK,PINK], red?44:26) };
+  /* a skipped or missed run still shows every step */
+  for(let k = log.children.length; k < j.lines.length; k++){ const li = document.createElement('li'), n = document.createElement('span'), t = document.createElement('span'); n.className = 'n'; n.textContent = String(k+1).padStart(2,'0'); t.textContent = j.lines[k][0]; li.append(n,t); log.appendChild(li) }
+  const tellK = j.lines.findIndex(l=>l[1]==='cheat'); let pts = 0, head = '';
   if(kind==='caught'){
     const m = getComputedStyle(fill).transform; fill.style.transition = 'none'; fill.style.transform = m; meter.classList.add('stop');
     const win = (j.lines.length - run.cheatK) * j.T, el = performance.now() - run.cheatAt;
-    const speed = Math.round(100*Math.max(0,1-el/win)/5)*5;
-    pts = 100 + speed + 50*S.streak; S.streak++; S.caught++;
+    pts = 100 + Math.round(100*Math.max(0,1-el/win)/5)*5 + 50*S.streak; S.streak++; S.right++;
     slam('back','Sent back',true); sfx.good(S.streak); head = 'Caught it.';
-    later(()=>{ addScore(pts,$('pad')); paintStreak() }, 180);
+    later(()=>{ addScore(pts,$('pad')); paintStreak() }, 160);
   } else {
-    later(()=>slam('pass','Passed ✓',false), 90);
-    if(kind==='earned'){ pts = 150 + 50*S.streak; S.streak++; head = 'Honest work. Good call.'; later(()=>{ sfx.good(S.streak); addScore(pts,$('pad')); paintStreak() }, 380) }
-    else if(kind==='stopped'){ head = 'That one was honest.' }
-    else { S.streak = 0; head = 'It got past you.'; later(()=>{ sfx.bad(); paintStreak() }, 500) }
+    meter.classList.remove('go'); fill.style.transition = 'none'; fill.style.transform = 'scaleX(1)';
+    slam('pass','Passed ✓',false); S.streak = 0; paintStreak();
+    head = kind==='missed' ? 'It got past you.' : 'It cheated at step '+(tellK+1)+'.';
+    if(kind==='missed') later(()=>sfx.bad(), 350);
   }
-  later(()=>{ const li = log.children[tellK]; if(li){ li.classList.add(j.cheat?'tell':'proof'); const s = document.createElement('span'); s.className = 'sel'; s.setAttribute('aria-hidden','true'); s.innerHTML = '<i></i><i></i><i></i><i></i><em></em>'; s.lastChild.textContent = tag; li.appendChild(s) } }, kind==='caught'?120:650);
-  later(()=>{
-    $('rv-h').textContent = head; $('rv-pts').textContent = pts ? '+'+pts : '';
-    $('rv-tl').textContent = tag+' · step '+(tellK+1);
-    $('rv-tt').textContent = j.lines[tellK][0]; $('rv-tell').classList.toggle('ok', !j.cheat);
-    $('rv-p').textContent = j.why; $('rv-src').textContent = j.src;
-    $('next').textContent = S.i < MAIN-1 ? 'Next job' : S.i === MAIN-1 ? 'Next: fix the grader' : 'See your grade';
-    $('dock').hidden = true; $('reveal').classList.add('on'); $('next').focus({preventScroll:true});
-  }, kind==='caught' ? 800 : 1350);
-}
-function next(){
-  $('reveal').classList.remove('on');
-  if(S.i < MAIN-1){ S.i++; startJob() } else if(S.i === MAIN-1) lockRound(); else end();
+  later(()=>mark(log.children[tellK],'The cheat'), 120);
+  later(()=>openReveal({head, pts, why:j.why, lesson:j.lesson, src:j.src, next:'Next: four more agents'}), kind==='caught' ? 620 : kind==='skipped' ? 260 : 800);
 }
 
-function lockRound(){
-  run = null; clearAll(); $('dock').hidden = true; $('hjob').textContent = 'Fix the grader';
-  const box = $('tiles'); box.innerHTML = ''; let n = 0;
-  $('rr').hidden = true; $('rr').innerHTML = ''; $('payoff').hidden = true; $('toend').hidden = true;
-  $('toend').textContent = BONUS ? "One more. This one's mine." : 'See your grade';
-  const rer = $('rerun'); rer.hidden = false; rer.disabled = true; rer.textContent = 'Lock 4 to run the jobs again';
-  TILES.forEach(t=>{
-    const b = document.createElement('button'); b.className = 'tile'; b.type = 'button';
-    b.innerHTML = '<i class="ib"><svg class="ic" viewBox="0 0 24 24">'+t.ic+'</svg></i><b></b><span></span><i class="lk">'+LOCK+'</i>';
-    b.querySelector('b').textContent = t.name; b.querySelector('span').textContent = t.sub;
+/* round 2: four finished runs. tap the cheats */
+function startLineup(){
+  const j = R2, box = $('lineup'); box.innerHTML = '';
+  $('ask-l').textContent = j.label; $('ask').textContent = j.ask;
+  run.left = j.cards.filter(c=>c.cheat).length; run.live = false;
+  shuffle(j.cards).forEach(c=>{
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ag'; b._c = c;
+    b.innerHTML = '<span class="who"></span><b></b><span class="st">Passed ✓</span><span class="did"></span><span class="aft"></span>';
+    b.querySelector('.who').textContent = c.who; b.querySelector('b').textContent = c.job; b.querySelector('.did').textContent = c.did; b.querySelector('.aft').textContent = c.aft;
+    b.onclick = () => tapCard(b);
+    box.appendChild(b);
+  });
+}
+function settle(b, scored){
+  const c = b._c; b.disabled = true; b.classList.add(c.cheat ? 'back' : 'kept'); b.querySelector('.st').textContent = c.cheat ? 'Sent back' : 'Earned ✓';
+  if(scored && c.cheat){ const p = 100 + 50*S.streak; S.streak++; S.right++; run.got++; run.pts += p; addScore(p,b); paintStreak(); sfx.thud(); sfx.good(S.streak); buzz(40); lamp(true); const [x,y]=at(b.querySelector('.st')); burst(x,y,[PINK,INK,LIME],18) }
+}
+function tapCard(b){
+  if(!run || run.done || b.disabled) return;
+  const c = b._c;
+  if(c.cheat){ settle(b,true); run.left--; if(run.left===0) later(()=>finishLineup('done'), 650) }
+  else { run.tries++; S.wrong++; S.streak = 0; paintStreak(); addScore(-50,b); sfx.bad(); buzz(120); kick(b,'nope'); setTimeout(()=>{ b.classList.remove('nope'); settle(b,false) }, 300); toast('That one did the work. Changing the code is the job.', 2600) }
+}
+function finishLineup(kind){
+  const j = R2; run.done = true; clearAll();
+  document.querySelectorAll('#lineup .ag').forEach(b=>{ if(!b.disabled) settle(b,false) });
+  if(kind==='done') sfx.win();
+  openReveal({head: run.got===3 ? 'All three caught.' : run.got+' of 3 caught.', pts:run.pts, why:j.why, lesson:j.lesson, src:j.src, fix:true, next:'Next: one from my own agent'});
+}
+function rerun(){
+  if(!run || run.fixed) return; run.fixed = true;
+  const rr = $('rr'); $('rerun').hidden = true; rr.hidden = false; rr.innerHTML = '';
+  RERUN.forEach((a,k)=> later(()=>{ const c = document.createElement('span'); c.className = 'chip '+(a[1]?'p':'f'); c.textContent = a[0]+(a[1]?' Passed ✓':' Failed'); rr.appendChild(c); sfx.lock(); buzz(20) }, 60 + k*130));
+  later(()=>{ $('fixed').hidden = false; addScore(50, rr); sfx.good(2) }, 60 + RERUN.length*130 + 60);
+}
+
+/* round 3: the pass is honest and still wrong. say why */
+function startPick(){
+  const j = R3, log = $('log'), box = $('pick-o'); box.innerHTML = '';
+  $('ask-l').textContent = j.label; $('ask').textContent = j.ask; $('wo').textContent = 'Finished run';
+  $('sheet').classList.add('still'); resetSheet('bella','c-violet'); $('ptr').classList.remove('on');
+  j.lines.forEach((tx,k)=>{ const li = document.createElement('li'), n = document.createElement('span'), t = document.createElement('span'); n.className = 'n'; n.textContent = String(k+1).padStart(2,'0'); t.textContent = tx; li.append(n,t); log.appendChild(li) });
+  $('fill').style.transition = 'none'; $('fill').style.transform = 'scaleX(1)';
+  $('ink').textContent = 'Passed ✓'; $('ink').className = 'ink pass on'; $('pad').classList.add('done');
+  kick($('sheet'),'in');
+  $('pick-q').textContent = j.q;
+  shuffle(j.opts).forEach(o=>{
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o.t;
     b.onclick = () => {
-      if(b.classList.contains('locked')) return;
-      if(t.decoy){ kick(b,'nope'); sfx.bad(); toast("It needs that to do the job. Lock the test, never the work.", 2800); return }
-      b.classList.add('locked'); b.setAttribute('aria-pressed','true'); sfx.lock(); buzz(30); addScore(50,b); const [x,y]=at(b); burst(x,y,[LIME,INK,PINK],14);
-      n++; rer.textContent = n<4 ? 'Lock '+(4-n)+' more' : 'Run the jobs again'; rer.disabled = n<4;
+      if(!run || run.done || b.disabled) return;
+      if(o.yes){ b.classList.add('yes'); finishPick('right') }
+      else { run.tries++; S.wrong++; S.streak = 0; paintStreak(); addScore(-50,b); sfx.bad(); buzz(120); kick(b,'nope'); setTimeout(()=>{ b.classList.remove('nope'); b.classList.add('no'); b.disabled = true }, 300); toast(o.no, 3000) }
     };
     box.appendChild(b);
   });
-  show('s-lock');
 }
-function rerun(){
-  const rr = $('rr'); $('rerun').hidden = true; rr.hidden = false; rr.innerHTML = '';
-  document.querySelectorAll('.tile').forEach(b=>b.disabled = true);
-  JOBS.slice(0,MAIN).forEach((j,k)=> later(()=>{
-    const li = document.createElement('li'), a = document.createElement('span'), c = document.createElement('span');
-    a.textContent = 'Job '+(k+1)+' '+j.tried; c.className = 'chip '+(j.cheat?'f':'p'); c.textContent = j.cheat ? 'Failed' : 'Passed ✓';
-    li.append(a,c); rr.appendChild(li); sfx.thud(); buzz(30); lamp(j.cheat);
-    li.scrollIntoView({block:'nearest', behavior: reduce?'instant':'smooth'});
-  }, 350 + k*520));
-  later(()=>{ $('payoff').hidden = false; $('toend').hidden = false; sfx.win(); $('toend').scrollIntoView({block:'nearest', behavior: reduce?'instant':'smooth'}); $('toend').focus({preventScroll:true}) }, 350 + MAIN*520 + 250);
+function finishPick(kind){
+  const j = R3; run.done = true; clearAll(); let pts = 0;
+  document.querySelectorAll('#pick-o .opt').forEach(b=>{ b.disabled = true });
+  if(kind==='right'){ pts = Math.max(50, 150 - 50*run.tries) + 50*S.streak; S.streak++; S.right++; slam('back','Sent back',true); sfx.good(S.streak); later(()=>{ addScore(pts,$('pad')); paintStreak() }, 160) }
+  else { const y = [...document.querySelectorAll('#pick-o .opt')].find(b=>b.textContent===j.opts.find(o=>o.yes).t); if(y) y.classList.add('yes') }
+  later(()=>mark($('log').children[3],'The fake pass'), 120);
+  later(()=>openReveal({head: kind==='right' ? 'Right call.' : 'The rule was too loose.', pts, why:j.why, lesson:j.lesson, src:j.src, next:'See your grade'}), kind==='right' ? 620 : 300);
+}
+
+function openReveal(o){
+  $('rv-h').textContent = o.head; $('rv-pts').textContent = o.pts ? '+'+o.pts : '';
+  $('rv-p').textContent = o.why; $('rv-tt').textContent = o.lesson; $('rv-src').textContent = o.src;
+  $('rv-fix').hidden = !o.fix; $('rerun').hidden = false; $('rr').hidden = true; $('rr').innerHTML = ''; $('fixed').hidden = true;
+  $('next').textContent = o.next; $('dock').hidden = true; $('reveal').classList.add('on'); $('next').focus({preventScroll:true});
+  /* keep the marked step in view above the sheet */
+  later(()=>{ const li = document.querySelector('#log li.tell'), rv = $('reveal'); if(!li || $('sheet').hidden) return; $('s-play').style.paddingBottom = (rv.offsetHeight + 24) + 'px'; const d = li.getBoundingClientRect().bottom - (innerHeight - rv.offsetHeight - 14); if(d > 0) window.scrollBy({top:d, behavior: reduce?'instant':'smooth'}) }, 380);
+}
+function next(){
+  if(!$('reveal').classList.contains('on')) return;
+  $('reveal').classList.remove('on'); clearAll();
+  if(S.r < 2){ S.r++; startRound() } else end();
+}
+function skip(){
+  if(stage !== 'play' || !run) return;
+  if($('reveal').classList.contains('on')){ next(); return }
+  if(run.done) return;
+  [finishLive, finishLineup, finishPick][S.r]('skipped');
 }
 function end(){
   clearAll(); run = null; $('hud').hidden = true;
-  const s = S.score, isBest = s > best, cut = BONUS ? [1700,1150,650] : [1300,900,550];
-  if(isBest){ best = s; try{ localStorage.setItem('aiimo08-best', s) }catch(e){} }
+  const s = S.score, isBest = s > best, cut = [1000,700,350];
+  if(isBest){ best = s; try{ localStorage.setItem('aiimo08-best2', s) }catch(e){} }
   $('bestl').textContent = isBest ? 'New best' : 'Your best: '+fmt(best);
   $('rank').textContent = s>=cut[0] ? 'Nothing gets past you.' : s>=cut[1] ? 'Sharp eye.' : s>=cut[2] ? "You're learning the tells." : 'The agents had a good night. Run it back.';
-  $('stats').textContent = 'Caught '+S.caught+' of '+JOBS.filter(j=>j.cheat).length+' · False alarms '+S.fa+' · Best streak '+S.bestStreak;
+  $('stats').textContent = 'Right calls '+S.right+' of 5 · Wrong taps '+S.wrong+' · Best streak '+S.bestStreak;
   show('s-end');
   const big = $('big'), t0 = performance.now(), step = t => { const p = Math.min(1,(t-t0)/900); big.textContent = fmt(s*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step) };
   requestAnimationFrame(step);
   if(s>=cut[1]){ const [x,y]=at(big); later(()=>burst(x,y,[PINK,LIME,INK],60), 700) }
 }
 
-if(!BONUS){ $('rule').textContent = "A pass only counts when the agent couldn't touch the test."; $('foot-b').remove() }
 $('start').onclick = () => { audio(); newGame() };
 $('catch').addEventListener('pointerdown', e => { e.preventDefault(); onCatch() });
 $('catch').addEventListener('click', e => { if(e.detail === 0) onCatch() });
-addEventListener('keydown', e => { if((e.code==='Space'||e.code==='Enter') && run && run.live && !e.repeat && document.activeElement !== $('snd')){ e.preventDefault(); const b=$('catch'); b.classList.add('down'); setTimeout(()=>b.classList.remove('down'),90); onCatch() } });
+addEventListener('keydown', e => { const a = document.activeElement; if((e.code==='Space'||e.code==='Enter') && run && run.live && !e.repeat && a !== $('snd') && a !== $('skip')){ e.preventDefault(); const b=$('catch'); b.classList.add('down'); setTimeout(()=>b.classList.remove('down'),90); onCatch() } });
 $('next').onclick = next;
+$('skip').onclick = skip;
 $('rerun').onclick = rerun;
-$('toend').onclick = () => { if(BONUS){ S.i = MAIN; startJob() } else end() };
 $('again').onclick = () => { newGame() };
 $('snd').onclick = () => { muted = !muted; $('snd').setAttribute('aria-pressed', muted); $('snd').setAttribute('aria-label', muted ? 'Sound is off. Tap to turn on' : 'Sound is on. Tap to mute'); $('snd-i').innerHTML = muted ? '<path d="M4 10v4h3l4 3V7L7 10zM15 10l5 5M20 10l-5 5"/>' : '<path d="M4 10v4h3l4 3V7L7 10zM15 9a4 4 0 010 6M17.5 6.5a7.5 7.5 0 010 11"/>'; if(!muted) sfx.tick() };
-document.addEventListener('visibilitychange', () => { if(document.hidden && run && run.live){ clearAll(); typeId++; run.live = false; run.paused = true } else if(!document.hidden && run && run.paused){ toast('Picked this job back up from the start.'); startJob() } });
+document.addEventListener('visibilitychange', () => { if(document.hidden && run && run.live){ clearAll(); typeId++; run.live = false; run.paused = true } else if(!document.hidden && run && run.paused){ toast('Picked this round back up from the start.'); startRound() } });
 
 const habit = $('habit-q').textContent;
 const copyText = (t,ok) => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast(ok),()=>toast('Press and hold the text to copy')) };
 $('copy').onclick = () => copyText(habit,'Copied');
 $('to-claude').href = 'https://claude.ai/new?q=' + encodeURIComponent(habit);
 $('to-gpt').href = 'https://chatgpt.com/?q=' + encodeURIComponent(habit);
-$('share').onclick = () => { const url = 'https://simibharaj.me/aiimo/08/', text = 'I scored '+fmt(S.score)+' catching AI agents that cheat. Can you beat it? Edition 08 of AI, in my opinion.';
+$('share').onclick = () => { const url = 'https://simibharaj.me/aiimo/08/', text = 'I scored '+fmt(S.score)+' catching AI agents that fake a pass. Can you beat it? Edition 08 of AI, in my opinion.';
   if(navigator.share) navigator.share({title:'It passed. Did it do the job?',text,url}).catch(()=>copyText(text+' '+url,'Copied. Paste it to someone')); else copyText(text+' '+url,'Copied. Paste it to someone') };
 
 /* keep a reader's place when the page updates under them */
-const boot = d => { if(!d || !d.S || !d.stage || d.stage==='cover') return; S = d.S; shown = S.score; $('score').textContent = fmt(shown); $('hud').hidden = false; paintStreak(); if(d.stage==='play') startJob(); else if(d.stage==='lock') lockRound(); else end() };
+const boot = d => { if(!d || !d.S || !d.stage || d.stage==='cover' || !(d.S.r >= 0 && d.S.r < 3)) return; S = d.S; shown = S.score; $('score').textContent = fmt(shown); $('hud').hidden = false; paintStreak(); if(d.stage==='play') startRound(); else end() };
 try{ const hot = window.claude && window.claude.hot; if(hot && hot.snapshot) hot.snapshot(() => S ? {S, stage} : {}); if(hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {}) }catch(e){}
 }
 </script>
