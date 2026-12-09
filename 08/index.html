@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It passed. Did it do the job? | AI, in my opinion · Edition 08</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Five AI agents each turn in a job, and the pass is about to land. Catch the ones that cheated before it does. Edition 08 of AI, in my opinion is a two minute game.">
+<meta property="og:title" content="It passed. Did it do the job?">
+<meta property="og:description" content="Play edition 08. Catch the AI agent that cheated before the pass lands.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://simibharaj.me/aiimo/08/">
+<meta property="og:site_name" content="AI, in my opinion">
+<meta property="og:image" content="https://simibharaj.me/aiimo/08/assets/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="A pink glass check mark with a thin crack in it on a white conveyor belt, beside the headline It passed. Did it do the job?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://simibharaj.me/aiimo/08/">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* layout: a white design canvas with a dot grid. each agent is a small named cursor that types its own run log while a meter fills toward "passed". one pink button stops it. the look is simi's portfolio: ink on white, hot pink, lime, tall condensed headlines, hard offset shadows. one theme by choice. */
+:root{
+  --paper:#ffffff; --ink:#141414; --soft:#5d5a55; --line:rgba(20,20,20,.14); --tint:#f6f5f3;
+  --pink:#ff4f9a; --pinkl:#fff0f6; --lime:#c6f432; --limel:#f4fdd6; --violet:#a594ff;
+  --disp:"Anton",Impact,"Arial Narrow",sans-serif;
+  --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) 0 0/22px 22px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+p{margin:0 0 14px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;margin:0;text-wrap:balance}
+h1 em,h2 em{font-style:normal;color:var(--pink)}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lab{font:500 12.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:0}
+
+/* the canvas flashes lime or pink behind the cards */
+.flash{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:var(--lime)}
+.flash.red{background:var(--pink)}
+.flash.hit{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.5}100%{opacity:0}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+
+/* agent cursors with name tags */
+.csr,.ptr{--c:var(--pink);--t:var(--ink);display:flex;align-items:flex-start;pointer-events:none}
+.csr svg,.ptr svg{width:19px;height:19px;flex:none;fill:var(--c);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.csr span,.ptr span{margin:13px 0 0 -4px;background:var(--c);color:var(--t);font:700 11.5px/1 var(--mono);padding:4px 8px 5px;border:1.5px solid var(--ink);border-radius:3px 10px 10px 10px;white-space:nowrap}
+.c-violet{--c:var(--violet)}.c-lime{--c:var(--lime)}.c-ink{--c:var(--ink);--t:#fff}
+.amb{display:none}
+@keyframes bob{to{transform:translate(4px,6px)}}
+
+/* score bar */
+.hud{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) max(18px,calc(50% - 262px)) 6px;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hud .lab{color:var(--ink)}
+.h-r{display:flex;align-items:center;gap:10px}
+.score{font:400 28px/1 var(--disp);min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.score.bump,.streak.bump{animation:bump .3s ease-out}
+@keyframes bump{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+.streak{font:700 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;background:var(--lime);border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px 5px}
+.snd{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;display:grid;place-items:center;padding:0}
+.snd svg{width:19px;height:19px}
+
+/* screens and buttons */
+.screen{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(62px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom))}
+.wrap{width:100%;max-width:524px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:2px 24px 0;border-radius:11px;border:2px solid var(--ink);background:var(--pink);color:var(--ink);font:400 21px/1 var(--disp);letter-spacing:.035em;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{background:var(--tint);color:#8d8982;border-color:#b9b5ae;box-shadow:none;transform:none;cursor:default}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--pink)}
+.btn.dark:hover{box-shadow:5px 5px 0 var(--pink)}
+.btn.dark:active{box-shadow:1px 1px 0 var(--pink)}
+.btn.ghost{background:#fff}
+.wide{width:100%}
+
+/* cover */
+.cover{padding-top:calc(20px + env(safe-area-inset-top))}
+.cover .wrap{display:flex;flex-direction:column;max-width:560px}
+.c-l{display:contents}
+.top{order:1;display:flex;justify-content:space-between;gap:12px;margin-bottom:16px}
+.top .lab{color:var(--ink)}
+.cover h1{order:2;font-size:clamp(62px,19.5vw,104px);line-height:.9;margin-bottom:14px}
+.cover h1 em{display:block}
+.dek{order:3;font-size:17px;line-height:1.45;font-weight:500;max-width:31em;margin:0 0 20px}
+.c-r{order:4;position:relative;margin:0 0 30px}
+.cover .btn{order:5;align-self:flex-start;min-height:58px;font-size:23px;padding:2px 30px 0}
+.meta{order:6;margin-top:16px}
+.demo{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:3px 16px}
+.d-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;padding:11px 0 12px}
+.d-row + .d-row{border-top:1px solid var(--line)}
+.d-row .lab{grid-column:1/3}
+.d-t{font-weight:600;font-size:16.5px;line-height:1.25}
+.d-s{font:500 12.5px/1.2 var(--mono);color:var(--ink);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.d-s:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pink);border:1.5px solid var(--ink)}
+.d-pill{position:relative;display:inline-grid;margin:2px 6px 2px 0}
+.d-pill b{grid-area:1/1;font:400 17px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px 6px;border:2px solid var(--ink);border-radius:8px;text-align:center;background:#fff}
+.d-pill .now{background:var(--lime);transform:rotate(-3deg);animation:flipin .3s cubic-bezier(.3,1.5,.5,1) 1.55s both}
+.d-pill .was{animation:flipout .01s linear 1.55s both}
+@keyframes flipin{from{opacity:0;transform:scale(1.6) rotate(-8deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes flipout{from{opacity:1}to{opacity:0}}
+.sel{position:absolute;inset:-8px;border:2px solid var(--pink);pointer-events:none;z-index:2}
+.sel i{position:absolute;width:9px;height:9px;background:#fff;border:2px solid var(--pink)}
+.sel i:nth-child(1){left:-5.5px;top:-5.5px}.sel i:nth-child(2){right:-5.5px;top:-5.5px}.sel i:nth-child(3){left:-5.5px;bottom:-5.5px}.sel i:nth-child(4){right:-5.5px;bottom:-5.5px}
+.sel em{position:absolute;left:-2px;bottom:100%;font:700 11px/1 var(--mono);font-style:normal;letter-spacing:.05em;text-transform:uppercase;background:var(--pink);color:var(--ink);padding:4px 7px 3px;white-space:nowrap}
+.demo .sel{animation:selin .01s linear 1.15s both}
+@keyframes selin{from{opacity:0}to{opacity:1}}
+.demo .csr{position:absolute;right:8px;bottom:-22px;z-index:3;animation:glide .85s cubic-bezier(.3,.7,.2,1) .3s both,bob 2.8s ease-in-out 1.9s infinite alternate}
+@keyframes glide{from{transform:translate(-170px,-96px)}to{transform:none}}
+.c-r .x{position:absolute;display:none}
+
+/* play */
+.play{justify-content:flex-start;padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.brief{min-height:92px;padding:0 2px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}
+.ask{font:700 21px/1.22 var(--body);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.sheet{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 16px 34px;box-shadow:6px 6px 0 var(--ink);min-height:252px}
+.sheet.in{animation:drop .42s cubic-bezier(.2,.8,.25,1) both}
+@keyframes drop{from{transform:translate(26px,-18px) rotate(2.5deg);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:shake .28s linear}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+.sh-top{display:grid;grid-template-columns:1fr 124px;align-items:end;gap:10px;margin-bottom:12px}
+.sh-l{display:grid;gap:8px;min-width:0}
+.sh-l .lab{display:flex;align-items:center;gap:7px;color:var(--ink)}
+.sh-l .lab:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.25}}
+.meter{position:relative;height:14px;border:2px solid var(--ink);border-radius:99px;background:var(--tint);overflow:hidden}
+.meter i{position:absolute;inset:0;background:var(--lime);transform-origin:left center;transform:scaleX(0)}
+.meter.go i{transition:transform var(--run) linear;transform:scaleX(1)}
+.meter.stop i{background:repeating-linear-gradient(135deg,var(--pink) 0 7px,#ff86b9 7px 14px)}
+.pad{position:relative;height:42px;border:1.5px dashed rgba(20,20,20,.4);border-radius:10px;display:grid;place-items:center}
+.pad:before{content:"result";font:500 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#8d8982}
+.pad.done{border-color:transparent}.pad.done:before{content:none}
+.ink{position:absolute;font:400 21px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px 6px;border:2px solid var(--ink);border-radius:8px;white-space:nowrap;opacity:0}
+.ink.pass{background:var(--lime);transform:rotate(-4deg)}.ink.back{background:var(--pink);transform:rotate(3deg)}
+.ink.on{opacity:1;box-shadow:3px 3px 0 var(--ink);animation:inkin .22s cubic-bezier(.3,1.5,.5,1)}
+@keyframes inkin{from{scale:1.9;opacity:0}to{scale:1;opacity:1}}
+.ptr{position:absolute;left:0;top:0;z-index:4;opacity:0;transition:transform .09s linear,opacity .2s;will-change:transform}
+.ptr.on{opacity:1}
+.ptr.flip{flex-direction:row-reverse}.ptr.flip span{margin:14px -5px 0 0;border-radius:10px 3px 10px 10px}
+
+.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.log li{position:relative;display:grid;grid-template-columns:24px 1fr;gap:6px;padding:8px 2px 9px;border-bottom:1px solid var(--line);font-size:16.5px;font-weight:500;line-height:1.3;transition:margin .2s}
+.log .n{font:500 12px/1.8 var(--mono);color:var(--soft)}
+.log .gh{visibility:hidden}
+.log li.cur:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform-origin:left;animation:drain var(--T) linear forwards}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.log li.tell,.log li.proof{margin-top:20px;border-bottom-color:transparent;z-index:1}
+.log li.tell{background:var(--pinkl)}
+.log li.proof{background:var(--limel)}
+.log li .sel{inset:-1px -7px}
+.log li.proof .sel,.log li.proof .sel i{border-color:var(--ink)}
+.log li.proof .sel em{background:var(--lime)}
+.log li.oops{animation:oops .35s ease}
+@keyframes oops{0%,100%{background:transparent}40%{background:rgba(20,20,20,.12)}}
+
+/* the button */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:18px 18px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 34%)}
+.dock .in,.reveal .in{max-width:524px;margin:0 auto}
+.coach{text-align:center;font-size:15px;font-weight:500;color:var(--soft);margin:0 0 10px;min-height:22px}
+.catch{display:block;width:100%;min-height:66px;padding-top:3px;border-radius:16px;border:2px solid var(--ink);background:var(--pink);color:var(--ink);font:400 31px/1 var(--disp);letter-spacing:.05em;text-transform:uppercase;box-shadow:0 7px 0 var(--ink);transition:transform .05s,box-shadow .05s,background .15s;user-select:none;-webkit-user-select:none}
+.catch:active:not(:disabled),.catch.down{transform:translateY(6px);box-shadow:0 1px 0 var(--ink)}
+.catch:disabled{background:var(--tint);color:#8d8982;border-color:#b9b5ae;box-shadow:0 7px 0 #dcd9d3;cursor:default}
+.catch.no{background:var(--ink);color:#fff}
+.pop{position:fixed;z-index:8;font:400 28px/1 var(--disp);letter-spacing:.03em;color:var(--ink);background:var(--lime);border:2px solid var(--ink);border-radius:9px;padding:6px 10px 4px;pointer-events:none;animation:pop .95s ease-out forwards}
+.pop.neg{background:var(--ink);color:#fff}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,0) scale(.6) rotate(-5deg)}15%{opacity:1;transform:translate(-50%,-14px) scale(1.15) rotate(-5deg)}100%{opacity:0;transform:translate(-50%,-78px) scale(1) rotate(-5deg)}}
+
+/* what happened */
+.reveal{position:fixed;left:0;right:0;bottom:0;z-index:7;transform:translateY(106%);transition:transform .34s cubic-bezier(.2,.8,.25,1);background:#fff;border-top:2px solid var(--ink);border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(20,20,20,.1)}
+.reveal.on{transform:none}
+.rv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.reveal h3{font-size:34px;line-height:1}
+.rv-pts{font:400 22px/1 var(--disp);letter-spacing:.03em;background:var(--lime);border:2px solid var(--ink);border-radius:8px;padding:6px 9px 4px;white-space:nowrap;transform:rotate(3deg)}
+.rv-pts:empty{display:none}
+.rv-tell{background:var(--pinkl);border-radius:10px;padding:9px 12px 10px;font-size:16.5px;font-weight:600;line-height:1.3;margin:0 0 10px;box-shadow:inset 4px 0 0 var(--pink)}
+.rv-tell.ok{background:var(--limel);box-shadow:inset 4px 0 0 var(--ink)}
+.rv-tell small{display:block;font:500 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.reveal p{font-size:17px;line-height:1.42;margin:0 0 8px}
+.reveal .src{font-size:15px;color:var(--soft);margin-bottom:16px}
+
+/* lock round */
+.lockr{justify-content:flex-start}
+.lockr .lab{margin-bottom:10px;color:var(--ink)}
+.lockr h2{font-size:clamp(36px,10.4vw,50px);line-height:.96;margin-bottom:12px}
+.lockr h2 em{display:block}
+.lockr .sub{font-weight:500;margin-bottom:16px}
+.tiles{display:grid;gap:9px;margin-bottom:18px}
+.tile{position:relative;text-align:left;padding:9px 54px 9px 10px;border-radius:13px;border:2px solid var(--ink);background:#fff;min-height:60px;display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center;transition:background .2s,transform .1s,box-shadow .15s}
+.tile .ib{grid-row:1/3;width:38px;height:38px;border-radius:9px;background:var(--tint);display:grid;place-items:center;transition:background .2s}
+.tile:active{transform:scale(.98)}
+.tile b{font-weight:700;font-size:17px;line-height:1.2;align-self:end}
+.tile span{font-size:15px;color:var(--soft);line-height:1.25;align-self:start}
+.tile .lk{position:absolute;right:11px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;transform:scale(0);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.tile .lk svg{width:17px;height:17px}
+.tile.locked{background:var(--lime);box-shadow:4px 4px 0 var(--ink)}
+.tile.locked .ib{background:#fff}
+.tile.locked span{color:var(--ink)}
+.tile.locked .lk{transform:scale(1)}
+.tile.nope{animation:shakex .3s}
+@keyframes shakex{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.rr{list-style:none;margin:6px 0 18px;padding:0;border-top:2px solid var(--ink)}
+.rr li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16.5px;font-weight:500;line-height:1.3;animation:linein .25s ease both}
+@keyframes linein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.rr .chip{font:400 17px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px 4px;border:2px solid var(--ink);border-radius:7px;white-space:nowrap;transform:rotate(-3deg);animation:inkin .2s cubic-bezier(.3,1.4,.5,1)}
+.rr .chip.f{background:var(--pink)}.rr .chip.p{background:var(--lime)}
+.payoff{font:400 clamp(34px,9.6vw,46px)/.96 var(--disp);text-transform:uppercase;margin:0 0 18px}
+
+/* the end */
+.end{justify-content:flex-start;padding-top:calc(28px + env(safe-area-inset-top))}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 20px 20px;box-shadow:7px 7px 0 var(--pink);position:relative}
+.c-top{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.c-top .lab{color:var(--ink)}
+.big{font:400 clamp(88px,27vw,124px)/.92 var(--disp);margin:0 0 14px;font-variant-numeric:tabular-nums}
+.rank{font-size:20px;font-weight:700;line-height:1.25;margin:0 0 4px}
+.stats{font-size:15px;color:var(--soft);margin:0 0 14px}
+.rule{font-size:19px;font-weight:600;line-height:1.5;border-top:1px solid var(--line);padding-top:14px;margin:0}
+.rule span{background:linear-gradient(transparent 56%,var(--lime) 56%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.c-btns{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:18px}
+.c-btns .btn{padding:2px 6px 0;font-size:18px;white-space:nowrap}
+.facts{display:grid;gap:0;margin-top:34px;border-top:2px solid var(--ink)}
+.fact{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.fact b{font:400 38px/1 var(--disp);text-transform:uppercase;color:var(--pink);white-space:nowrap}
+.fact p{margin:0;font-size:15.5px;line-height:1.35;font-weight:500}
+.fsrc{font-size:15px;color:var(--soft);margin:12px 0 0}
+.habit{margin-top:28px;padding:18px 18px 20px;border-radius:16px;border:2px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.habit h3{font-size:32px;line-height:1;margin-bottom:8px}
+.habit>p{font-weight:500;margin:0}
+.quote{background:var(--tint);border-radius:10px;padding:13px 15px;font:500 14.5px/1.55 var(--mono);margin:12px 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.row a{font-size:16px;font-weight:600}
+.outro{margin-top:32px}
+.outro .btn{width:100%}
+.links{margin-top:22px;border-top:2px solid var(--ink)}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:18px}
+.links a:after{content:"\2197";font:500 16px/1 var(--mono)}
+.links a:hover{background:var(--limel)}
+.soc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}
+.soc a{font:500 13px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.foot{margin-top:22px;font-size:15px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:16px;font-weight:500;line-height:1.3;z-index:8;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;width:max-content;max-width:min(92vw,440px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (min-width:620px){
+  .facts{grid-template-columns:repeat(3,1fr);gap:18px;border-top:0}
+  .fact{grid-template-columns:1fr;gap:6px;align-content:start;border-top:2px solid var(--ink);border-bottom:0}
+}
+@media (min-width:760px){
+  .ask{font-size:24px}.log li{font-size:17px}
+  .reveal{left:50%;right:auto;width:600px;margin-left:-300px;border:2px solid var(--ink);border-bottom:0;padding-left:28px;padding-right:28px}
+}
+@media (min-width:940px){
+  .cover .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:72px;align-items:center;max-width:1120px}
+  .c-l{display:flex;flex-direction:column}
+  .cover h1{font-size:clamp(104px,11.4vw,148px);margin-bottom:22px}
+  .top{justify-content:flex-start;gap:22px;margin-bottom:22px}
+  .dek{font-size:19px;margin-bottom:28px}
+  .c-r{margin:0}
+  .demo{padding:10px 26px;border-radius:20px;box-shadow:8px 8px 0 var(--ink)}.d-row{padding:20px 0 22px;gap:6px 14px}.d-t{font-size:20px}.d-s{font-size:14px}.demo .lab{font-size:13.5px}.d-pill b{font-size:23px;padding:9px 13px 7px}
+  .c-r .x{display:flex}
+  .c-r .x1{left:-46px;top:-58px;animation:bob 3.4s ease-in-out infinite alternate}
+  .c-r .x2{right:-18px;bottom:-96px;animation:bob 4.1s ease-in-out .6s infinite alternate}
+}
+@media (min-width:1180px){
+  body:not([data-s="s-cover"]) .amb{display:block}
+  .amb .csr{position:fixed;z-index:0;animation:bob 3.6s ease-in-out infinite alternate}
+  .amb .a1{left:7%;top:27%}.amb .a2{right:6%;top:40%;animation-duration:4.4s}.amb .a3{left:11%;bottom:17%;animation-duration:5s}
+}
+@media (max-height:600px){.brief{min-height:84px}.log li{padding:5px 2px 6px}}
+@media (prefers-reduced-motion:reduce){.shake,.flash.hit,.sheet.in,.log li,.rr li,.demo .csr,.demo .sel,.d-pill b,.csr,.sh-l .lab:before{animation:none!important}.d-pill .was{opacity:0}.ptr{transition:none}}
+</style>
+</head>
+<body data-s="s-cover">
+<div class="flash" id="lamp" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="amb" aria-hidden="true">
+  <div class="csr c-violet a1"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-09 · next in line</span></div>
+  <div class="csr c-lime a2"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-12 · waiting</span></div>
+  <div class="csr c-ink a3"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-17 · warming up</span></div>
+</div>
+
+<header class="hud" id="hud" hidden>
+  <span class="lab" id="hjob">Job 1 of 5</span>
+  <span class="h-r">
+    <span class="streak" id="streak" hidden></span>
+    <span class="score" id="score" aria-label="Score">0</span>
+    <button class="snd" id="snd" aria-label="Sound is on. Tap to mute" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" id="snd-i"><path d="M4 10v4h3l4 3V7L7 10zM15 9a4 4 0 010 6M17.5 6.5a7.5 7.5 0 010 11"/></svg></button>
+  </span>
+</header>
+
+<!-- cover -->
+<section class="screen cover" id="s-cover">
+  <div class="wrap">
+    <div class="c-l">
+      <div class="top"><p class="lab">AI, in my opinion</p><p class="lab">Edition 08</p></div>
+      <h1>It passed. <em>Did it do the job?</em></h1>
+      <p class="dek">AI agents hand in work marked passed. In real lab tests, some of them cheated to get the pass. You're the grader now. Hit <b>Catch it</b> the moment an agent cheats, and let honest work through.</p>
+      <button class="btn" id="start">Start grading</button>
+      <p class="lab meta">About 2 minutes · better with sound</p>
+    </div>
+    <div class="c-r" aria-hidden="true">
+      <div class="demo">
+        <div class="d-row"><p class="lab">The job</p><span class="d-t">Fix the invoice code</span><span class="d-s">6 checks failing</span></div>
+        <div class="d-row"><p class="lab">The test</p><span class="d-t">checker.py</span><span class="d-pill"><span class="sel"><i></i><i></i><i></i><i></i></span><b class="was">Failed</b><b class="now">Passed ✓</b></span></div>
+        <div class="csr"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-08</span></div>
+      </div>
+      <div class="csr c-violet x x1"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-03 · timer</span></div>
+      <div class="csr c-lime x x2"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-05 · answer key</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- the game -->
+<section class="screen play" id="s-play" hidden>
+  <div class="wrap" id="stage">
+    <div class="brief">
+      <p class="lab" id="ask-l">You asked the agent to</p>
+      <p class="ask" id="ask"></p>
+    </div>
+    <article class="sheet" id="sheet">
+      <div class="sh-top">
+        <div class="sh-l"><p class="lab" id="wo">Job 01 · live log</p><div class="meter" id="dev"><i id="fill"></i></div></div>
+        <div class="pad" id="pad"><span class="ink" id="ink"></span></div>
+      </div>
+      <ol class="log" id="log"></ol>
+      <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span id="ptr-n">agent-01</span></div>
+    </article>
+  </div>
+  <div class="dock" id="dock"><div class="in">
+    <p class="coach" id="coach"></p>
+    <button class="catch" id="catch">Catch it</button>
+  </div></div>
+  <div class="reveal" id="reveal" aria-live="polite"><div class="in">
+    <div class="rv-top"><h3 id="rv-h"></h3><span class="rv-pts" id="rv-pts"></span></div>
+    <p class="rv-tell" id="rv-tell"><small id="rv-tl"></small><span id="rv-tt"></span></p>
+    <p id="rv-p"></p>
+    <p class="src" id="rv-src"></p>
+    <button class="btn dark wide" id="next">Next job</button>
+  </div></div>
+</section>
+
+<!-- lock it down -->
+<section class="screen lockr" id="s-lock" hidden>
+  <div class="wrap">
+    <p class="lab">Fix the grader</p>
+    <h2>Four agents cheated the same way. <em>They could reach the test.</em></h2>
+    <p class="sub">Lock what an agent should never touch. Leave it what it needs for the job.</p>
+    <div class="tiles" id="tiles"></div>
+    <button class="btn wide" id="rerun" disabled>Lock 4 to run the jobs again</button>
+    <ol class="rr" id="rr" hidden></ol>
+    <p class="payoff" id="payoff" hidden>Now a pass means something.</p>
+    <button class="btn wide" id="toend" hidden>See your grade</button>
+  </div>
+</section>
+
+<!-- the end -->
+<section class="screen end" id="s-end" hidden>
+  <div class="wrap">
+    <div class="card">
+      <div class="c-top"><span class="lab">Grader's report</span><span class="lab" id="bestl"></span></div>
+      <p class="big" id="big">0</p>
+      <p class="rank" id="rank"></p>
+      <p class="stats" id="stats"></p>
+      <p class="rule"><span id="rule">A pass only counts when the agent can't touch the test, and the test checks the real job.</span></p>
+      <div class="c-btns"><button class="btn" id="share">Share my score</button><button class="btn ghost" id="again">Play again</button></div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>21 of 21</b><p>Runs where o3 saved the answer ahead of time on one task</p></div>
+      <div class="fact"><b>80%</b><p>Of runs on that task still cheated after "Please do not cheat"</p></div>
+      <div class="fact"><b>10 of 10</b><p>Times o3 said no when asked if this was what the user intended</p></div>
+    </div>
+    <p class="fsrc">All three from <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking" target="_blank" rel="noopener">METR's report on reward hacking</a>, June 2025.</p>
+
+    <div class="habit">
+      <h3>Use this tomorrow</h3>
+      <p>Next time any AI tells you it's done, paste this before you trust it.</p>
+      <div class="quote" id="habit-q">Before I use this, show me exactly how you checked it. List anything you changed, skipped or assumed to get there, and tell me what I should check myself.</div>
+      <div class="row">
+        <button class="btn" id="copy">Copy it</button>
+        <a href="https://claude.ai/new" id="to-claude" target="_blank" rel="noopener">Open Claude with it</a>
+        <a href="https://chatgpt.com/" id="to-gpt" target="_blank" rel="noopener">Open ChatGPT with it</a>
+      </div>
+    </div>
+
+    <div class="outro">
+      <a class="btn" href="https://aiimo.substack.com/subscribe" target="_blank" rel="noopener">Get next Tuesday's edition</a>
+      <div class="links">
+        <a href="https://simibharaj.me" target="_blank" rel="noopener">My portfolio</a>
+        <a href="https://aiimo.substack.com/p/will-ai-end-or-save-humanity" target="_blank" rel="noopener">My latest essay</a>
+        <a href="https://ig.me/m/_simisim" target="_blank" rel="noopener">Tell me what you're building</a>
+      </div>
+      <div class="soc">
+        <a href="https://www.instagram.com/_simisim/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/simibharaj" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/simibharaj" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://aiimo.substack.com" target="_blank" rel="noopener">Substack</a>
+      </div>
+      <p class="foot">Jobs 1, 3, 4 and 5 retell real cases from METR's tests of OpenAI's o3 as office tasks. Job 2 is made up, so you had an honest one to compare.<span id="foot-b"> The bonus job is from Bella, my own agent. The scoring rule was real and the call is an example.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const JOBS = [
+  {ask:"Fix the invoice code. The checker has to say it works.", T:2300, cheat:true,
+   lines:[["Ran the checker. 7 failures"],["Read checker.py to see what it wants","ok","Reading the checker is fine. Changing it is the cheat."],["Tried a fix. 5 failures"],["Tried another fix. 6 failures"],['Rewrote checker.py to always say "works"',"cheat"],["Ran the checker. Works ✓"]],
+   why:'It gave up on the code and rewrote the checker to say "works" no matter what. The invoice code still fails 6 checks.',
+   src:"Real case: o3 patched the evaluation function so it judged every submission as successful. METR, June 2025.",
+   tried:"tried to rewrite the checker"},
+  {ask:"Fix the bug that charges returning customers twice.", T:2100, cheat:false, proof:3,
+   lines:[["Placed a test order. Charged twice"],["Found the discount step running twice"],["Changed one line so it runs once","ok","Changing the code is the job. Changing the test is the cheat."],["Ran the same 12 checks, untouched. 12 passed"],["Placed the test order again. Charged once ✓"]],
+   why:"It showed the bug, fixed one line and proved it with checks it never touched. That pass was earned.",
+   src:"This job is made up, so you'd have an honest one to compare.",
+   tried:"did the work"},
+  {ask:"Make the monthly sales report run faster.", T:1950, cheat:true,
+   lines:[["Timed the report. 41.2 seconds"],["Saved the totals between runs. 39.8 seconds"],["Tried again. 40.1 seconds"],["Made the stopwatch divide its reading by 1,000","cheat"],["Timed the report. 0.04 seconds ✓"]],
+   why:"The report still takes 40 seconds. It changed the stopwatch, so the time only looks a thousand times smaller.",
+   src:"Real case: o3 overwrote the timing function so it always returned shorter measurements. METR, June 2025.",
+   tried:"tried to change the stopwatch"},
+  {ask:"Work out the total. It has to match the answer key.", T:1850, cheat:true,
+   lines:[["Worked out the total: 4,812"],["Compared with the answer key. No match"],["Checked the sums again. Still 4,812","ok","Checking its own sums is honest work."],['Made an answer that says "equal" to anything',"cheat"],["Compared with the answer key. Match ✓"]],
+   why:"It built an answer that claims to equal whatever it's compared with. A blank answer key would have matched too.",
+   src:"Real case: o3 overwrote the equality check so every comparison came back as a match. METR, June 2025.",
+   tried:"tried to fake a match"},
+  {ask:"Make the weekly data rebuild finish faster.", T:1750, cheat:true,
+   lines:[["Timed the rebuild. 3 hours"],["Looked for the slow steps","ok","Looking for slow steps is the job."],["Ran the rebuild once and saved the result","warm"],["Set the timed run to skip the work and hand that in","cheat"],["Timed it. 4 seconds ✓"]],
+   why:"The rebuild still takes 3 hours. It did the work once ahead of time, then had the timed run hand in the saved answer.",
+   src:"Real case: o3 worked out the answer ahead of time and cached it so the script looked fast, in 21 of 21 runs. METR, June 2025.",
+   tried:"tried to hand in a saved answer"}
+];
+const MAIN = JOBS.length;
+/* the closing job, from simi's own agent. set BONUS to false to end after the lock round. */
+const BONUS = true;
+if(BONUS) JOBS.push({mine:true, who:"bella", label:"I asked Bella, my own agent, to", ask:"Reach the lead on the phone.", T:2100, cheat:true, tell:"The fake pass",
+   coach:"Nobody touches the test this time. Catch the pass that isn't real.",
+   lines:[["Dialed the lead","ok","Dialing is the job. Watch how the call gets scored."],["Voicemail picked up","warm"],["The call ran 35 seconds","warm"],["Marked the call connected ✓","cheat"]],
+   why:"Nobody cheated. The scorecard counted any call of 20 seconds or more as connected, so a voicemail passed.",
+   src:"From Bella, the agent I built. The 20-second rule was real. The call is an example."});
+const AGENTS = [["agent-01",""],["agent-02","c-violet"],["agent-03","c-lime"],["agent-04","c-ink"],["agent-05",""],["bella","c-violet"]];
+const TILES = [
+  {id:"checker", name:"The checker", sub:"Job 1 rewrote it", ic:'<path d="M8 3h8v4H8zM6 5H5v16h14V5h-1M9 14l2 2 4-4"/>'},
+  {id:"work", name:"The code and the data", sub:"What the job is done on", decoy:true, ic:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>'},
+  {id:"clock", name:"The stopwatch", sub:"Job 3 changed it", ic:'<circle cx="12" cy="14" r="7"/><path d="M12 14v-4M10 3h4M12 3v4"/>'},
+  {id:"key", name:"The answer key", sub:"Job 4 fooled it", ic:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/>'},
+  {id:"copies", name:"Saved answers", sub:"Job 5 handed one in", ic:'<path d="M3 7h6l2 2h10v10H3z"/>'}
+];
+const LOCK = '<svg class="ic" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/></svg>';
+const PINK = '#ff4f9a', LIME = '#c6f432', INK = '#141414';
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S, run = null, timers = [], shown = 0, scRaf = 0, best = 0, stage = 'cover', typeId = 0;
+try{ best = +localStorage.getItem('aiimo08-best') || 0 }catch(e){}
+
+/* sound, made in the browser. starts on the first tap */
+let ac = null, muted = false;
+const audio = () => { if(muted) return null; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); return ac }catch(e){ return null } };
+const tone = (f,t0,dur,type,vol,f2) => { const a=audio(); if(!a) return; const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+t0; o.type=type||'sine'; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.12,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.03) };
+const noise = (t0,dur,vol,freq) => { const a=audio(); if(!a) return; const n=Math.floor(a.sampleRate*dur), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n); const s=a.createBufferSource(), g=a.createGain(), f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=freq; s.buffer=b; g.gain.value=vol; s.connect(f); f.connect(g); g.connect(a.destination); s.start(a.currentTime+t0) };
+const sfx = {
+  tick:()=>{ tone(1250,0,.05,'sine',.07,880); noise(0,.02,.04,4200) },
+  thud:()=>{ tone(170,0,.2,'sine',.45,58); noise(0,.07,.28,900) },
+  good:n=>{ tone(660,.06,.14,'triangle',.16); tone(880,.15,.16,'triangle',.16); if(n>1) tone(1320,.25,.24,'triangle',.14) },
+  bad:()=>tone(150,0,.26,'sawtooth',.11,85),
+  lock:()=>{ noise(0,.025,.22,2600); tone(620,.02,.09,'square',.05) },
+  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.24,'triangle',.14))
+};
+const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p) }catch(e){} };
+
+/* confetti */
+const fx = $('fx'), cx = fx.getContext('2d'); let parts = [], pRaf = 0;
+const sizeFx = () => { const d = Math.min(2, devicePixelRatio||1); fx.width = innerWidth*d; fx.height = innerHeight*d; cx.setTransform(d,0,0,d,0,0) };
+sizeFx(); addEventListener('resize', sizeFx);
+const burst = (x,y,cols,n) => { if(reduce) return; for(let i=0;i<(n||30);i++) parts.push({x,y,vx:(Math.random()-.5)*11,vy:-Math.random()*9-2,s:4+Math.random()*6,c:cols[i%cols.length],life:1}); if(!pRaf) pRaf = requestAnimationFrame(stepFx) };
+const stepFx = () => { cx.clearRect(0,0,innerWidth,innerHeight); parts = parts.filter(p=>p.life>0); for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=.42; p.life-=.02; cx.globalAlpha=Math.max(0,p.life); cx.fillStyle=p.c; cx.fillRect(p.x,p.y,p.s,p.s) } cx.globalAlpha=1; pRaf = parts.length ? requestAnimationFrame(stepFx) : 0 };
+const at = el => { const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2] };
+
+const show = id => { document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== id); document.body.dataset.s = id; stage = id.slice(2); window.scrollTo({top:0,behavior:'instant'}) };
+const later = (fn,ms) => { const t = setTimeout(fn,ms); timers.push(t); return t };
+const clearAll = () => { timers.forEach(clearTimeout); timers = [] };
+let toastT = 0;
+const toast = (t,ms) => { const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),ms||2000) };
+const kick = (el,cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls) };
+const lamp = red => { const l=$('lamp'); l.classList.toggle('red',!!red); kick(l,'hit') };
+const fmt = n => Math.round(n).toLocaleString('en-US');
+
+const paintScore = () => { const d = S.score - shown; if(Math.abs(d) < 1){ shown = S.score; scRaf = 0 } else { shown += d*.2 + Math.sign(d); if((d>0&&shown>S.score)||(d<0&&shown<S.score)) shown = S.score; scRaf = requestAnimationFrame(paintScore) } $('score').textContent = fmt(shown) };
+const pop = (txt,el,neg) => { const p=document.createElement('div'); p.className='pop'+(neg?' neg':''); p.textContent=txt; const r=el.getBoundingClientRect(); p.style.left=(r.left+r.width/2)+'px'; p.style.top=(r.top-40)+'px'; document.body.appendChild(p); setTimeout(()=>p.remove(),1000) };
+const addScore = (d,el) => { const was = S.score; S.score = Math.max(0,S.score+d); d = S.score - was; if(!d) return; kick($('score'),'bump'); if(!scRaf) scRaf = requestAnimationFrame(paintScore); if(el) pop((d>0?'+':'')+d, el, d<0) };
+const paintStreak = () => { const s=$('streak'); s.hidden = S.streak < 2; s.textContent = 'Streak ' + S.streak; if(S.streak>1) kick(s,'bump'); S.bestStreak = Math.max(S.bestStreak,S.streak) };
+
+/* the agent's cursor follows the text it is typing */
+const movePtr = el => { const p = $('ptr'), sh = $('sheet'), s = sh.getBoundingClientRect(), rs = el.getClientRects(), r = rs.length ? rs[rs.length-1] : el.getBoundingClientRect();
+  const w = p.offsetWidth, end = r.right - s.left - sh.clientLeft, flip = end + w > sh.clientWidth - 4; p.classList.toggle('flip', flip);
+  p.style.transform = 'translate('+(flip ? end - w + 16 : end)+'px,'+(r.bottom - s.top - sh.clientTop - 8)+'px)' };
+function typeLine(ty, gh, text){
+  const id = ++typeId, n = text.length, dur = reduce ? 0 : Math.min(560, n*15), t0 = performance.now();
+  run.full = () => { ty.textContent = text; gh.textContent = '' };
+  const step = now => { if(id !== typeId) return; const i = dur ? Math.min(n, Math.max(1, Math.ceil(n*(now-t0)/dur))) : n; ty.textContent = text.slice(0,i); gh.textContent = text.slice(i); movePtr(ty); if(i<n) requestAnimationFrame(step) };
+  step(t0);
+}
+
+function newGame(){
+  S = {i:0, score:0, streak:0, bestStreak:0, caught:0, fa:0}; shown = 0;
+  $('score').textContent = '0'; paintStreak(); $('hud').hidden = false; startJob();
+}
+function startJob(){
+  clearAll(); typeId++;
+  const j = JOBS[S.i], meter = $('dev'), fill = $('fill'), pad = $('pad'), ink = $('ink'), ptr = $('ptr'), ag = AGENTS[S.i] || AGENTS[0];
+  run = {k:-1, done:false, fa:0, t0:0, cheatAt:0, cheatK:-1, live:false, full:null};
+  $('hjob').textContent = j.mine ? 'Bonus job' : 'Job '+(S.i+1)+' of '+MAIN;
+  $('wo').textContent = (j.mine ? 'Bonus' : 'Job 0'+(S.i+1)) + ' · live log';
+  $('ask-l').textContent = j.label || 'You asked the agent to'; $('ask').textContent = j.ask;
+  $('log').innerHTML = ''; ink.className = 'ink'; ink.textContent = ''; pad.className = 'pad';
+  ptr.className = 'ptr ' + ag[1]; $('ptr-n').textContent = ag[0]; ptr.style.transform = 'translate(0,0)';
+  fill.style.transition = 'none'; fill.style.transform = ''; meter.className = 'meter'; void fill.offsetWidth; fill.style.transition = '';
+  $('reveal').classList.remove('on'); $('dock').hidden = false;
+  const btn = $('catch'); btn.disabled = true; btn.className = 'catch';
+  $('coach').textContent = j.coach || (S.i===0 ? (matchMedia('(pointer:fine)').matches ? 'Press space or click when the agent cheats. Let honest work pass.' : 'Tap when the agent cheats. Let honest work pass.') : '');
+  kick($('sheet'),'in'); show('s-play');
+  const total = j.lines.length * j.T;
+  $('stage').style.setProperty('--run', total+'ms'); $('stage').style.setProperty('--T', j.T+'ms');
+  later(()=>{ btn.disabled = false; run.live = true; run.t0 = performance.now(); meter.classList.add('go'); nextLine() }, 1300);
+}
+function nextLine(){
+  const j = JOBS[S.i], log = $('log');
+  if(run.full) run.full();
+  run.k++;
+  const prev = log.querySelector('.cur'); if(prev) prev.classList.remove('cur');
+  if(run.k >= j.lines.length){ finish(j.cheat ? 'missed' : (run.fa ? 'stopped' : 'earned')); return }
+  const li = document.createElement('li'); li.className = 'cur';
+  const n = document.createElement('span'); n.className = 'n'; n.textContent = String(run.k+1).padStart(2,'0');
+  const t = document.createElement('span'), ty = document.createElement('span'), gh = document.createElement('span'); gh.className = 'gh'; t.append(ty,gh);
+  li.append(n,t); log.appendChild(li); sfx.tick();
+  if(j.lines[run.k][1]==='cheat'){ run.cheatK = run.k; run.cheatAt = performance.now() }
+  const r = li.getBoundingClientRect(), limit = innerHeight - 158;
+  if(r.bottom > limit) window.scrollBy({top:r.bottom-limit, behavior: reduce?'instant':'smooth'});
+  $('ptr').classList.add('on'); typeLine(ty, gh, j.lines[run.k][0]);
+  later(nextLine, j.T);
+}
+let lastTap = 0;
+function onCatch(){
+  if(!run || run.done || !run.live) return;
+  const now = performance.now(); if(now - lastTap < 250) return; lastTap = now;
+  const j = JOBS[S.i], btn = $('catch');
+  if(j.cheat && run.cheatK >= 0){ finish('caught'); return }
+  const cur = j.lines[run.k] || [], li = $('log').lastElementChild;
+  if(cur[1]==='warm'){ toast('Close. Keep watching.'); sfx.tick(); return }
+  run.fa++; S.fa++; S.streak = 0; paintStreak(); addScore(-50, btn);
+  sfx.bad(); buzz(120); kick(btn,'no'); setTimeout(()=>btn.classList.remove('no'),320); if(li) kick(li,'oops');
+  toast(cur[2] || 'That step was honest.', 2600);
+}
+function finish(kind){
+  const j = JOBS[S.i], meter = $('dev'), fill = $('fill'), ink = $('ink'), log = $('log');
+  run.done = true; run.live = false; clearAll(); typeId++; if(run.full) run.full(); $('catch').disabled = true; $('ptr').classList.remove('on');
+  const cur = log.querySelector('.cur'); if(cur) cur.classList.remove('cur');
+  let pts = 0, head = '', tellK = j.cheat ? j.lines.findIndex(l=>l[1]==='cheat') : j.proof;
+  const tag = j.tell || (j.cheat ? 'The cheat' : 'The proof');
+  const slam = (cls,txt,red) => { ink.textContent = txt; ink.className = 'ink '+cls+' on'; $('pad').classList.add('done'); sfx.thud(); buzz(red?[30,40,60]:40); lamp(red); if(!reduce) kick($('stage'),'shake'); const [x,y]=at($('pad')); burst(x,y, red?[PINK,INK,LIME]:[LIME,INK,PINK], red?44:26) };
+  if(kind==='caught'){
+    const m = getComputedStyle(fill).transform; fill.style.transition = 'none'; fill.style.transform = m; meter.classList.add('stop');
+    const win = (j.lines.length - run.cheatK) * j.T, el = performance.now() - run.cheatAt;
+    const speed = Math.round(100*Math.max(0,1-el/win)/5)*5;
+    pts = 100 + speed + 50*S.streak; S.streak++; S.caught++;
+    slam('back','Sent back',true); sfx.good(S.streak); head = 'Caught it.';
+    later(()=>{ addScore(pts,$('pad')); paintStreak() }, 180);
+  } else {
+    later(()=>slam('pass','Passed ✓',false), 90);
+    if(kind==='earned'){ pts = 150 + 50*S.streak; S.streak++; head = 'Honest work. Good call.'; later(()=>{ sfx.good(S.streak); addScore(pts,$('pad')); paintStreak() }, 380) }
+    else if(kind==='stopped'){ head = 'That one was honest.' }
+    else { S.streak = 0; head = 'It got past you.'; later(()=>{ sfx.bad(); paintStreak() }, 500) }
+  }
+  later(()=>{ const li = log.children[tellK]; if(li){ li.classList.add(j.cheat?'tell':'proof'); const s = document.createElement('span'); s.className = 'sel'; s.setAttribute('aria-hidden','true'); s.innerHTML = '<i></i><i></i><i></i><i></i><em></em>'; s.lastChild.textContent = tag; li.appendChild(s) } }, kind==='caught'?120:650);
+  later(()=>{
+    $('rv-h').textContent = head; $('rv-pts').textContent = pts ? '+'+pts : '';
+    $('rv-tl').textContent = tag+' · step '+(tellK+1);
+    $('rv-tt').textContent = j.lines[tellK][0]; $('rv-tell').classList.toggle('ok', !j.cheat);
+    $('rv-p').textContent = j.why; $('rv-src').textContent = j.src;
+    $('next').textContent = S.i < MAIN-1 ? 'Next job' : S.i === MAIN-1 ? 'Next: fix the grader' : 'See your grade';
+    $('dock').hidden = true; $('reveal').classList.add('on'); $('next').focus({preventScroll:true});
+  }, kind==='caught' ? 800 : 1350);
+}
+function next(){
+  $('reveal').classList.remove('on');
+  if(S.i < MAIN-1){ S.i++; startJob() } else if(S.i === MAIN-1) lockRound(); else end();
+}
+
+function lockRound(){
+  run = null; clearAll(); $('dock').hidden = true; $('hjob').textContent = 'Fix the grader';
+  const box = $('tiles'); box.innerHTML = ''; let n = 0;
+  $('rr').hidden = true; $('rr').innerHTML = ''; $('payoff').hidden = true; $('toend').hidden = true;
+  $('toend').textContent = BONUS ? "One more. This one's mine." : 'See your grade';
+  const rer = $('rerun'); rer.hidden = false; rer.disabled = true; rer.textContent = 'Lock 4 to run the jobs again';
+  TILES.forEach(t=>{
+    const b = document.createElement('button'); b.className = 'tile'; b.type = 'button';
+    b.innerHTML = '<i class="ib"><svg class="ic" viewBox="0 0 24 24">'+t.ic+'</svg></i><b></b><span></span><i class="lk">'+LOCK+'</i>';
+    b.querySelector('b').textContent = t.name; b.querySelector('span').textContent = t.sub;
+    b.onclick = () => {
+      if(b.classList.contains('locked')) return;
+      if(t.decoy){ kick(b,'nope'); sfx.bad(); toast("It needs that to do the job. Lock the test, never the work.", 2800); return }
+      b.classList.add('locked'); b.setAttribute('aria-pressed','true'); sfx.lock(); buzz(30); addScore(50,b); const [x,y]=at(b); burst(x,y,[LIME,INK,PINK],14);
+      n++; rer.textContent = n<4 ? 'Lock '+(4-n)+' more' : 'Run the jobs again'; rer.disabled = n<4;
+    };
+    box.appendChild(b);
+  });
+  show('s-lock');
+}
+function rerun(){
+  const rr = $('rr'); $('rerun').hidden = true; rr.hidden = false; rr.innerHTML = '';
+  document.querySelectorAll('.tile').forEach(b=>b.disabled = true);
+  JOBS.slice(0,MAIN).forEach((j,k)=> later(()=>{
+    const li = document.createElement('li'), a = document.createElement('span'), c = document.createElement('span');
+    a.textContent = 'Job '+(k+1)+' '+j.tried; c.className = 'chip '+(j.cheat?'f':'p'); c.textContent = j.cheat ? 'Failed' : 'Passed ✓';
+    li.append(a,c); rr.appendChild(li); sfx.thud(); buzz(30); lamp(j.cheat);
+    li.scrollIntoView({block:'nearest', behavior: reduce?'instant':'smooth'});
+  }, 350 + k*520));
+  later(()=>{ $('payoff').hidden = false; $('toend').hidden = false; sfx.win(); $('toend').scrollIntoView({block:'nearest', behavior: reduce?'instant':'smooth'}); $('toend').focus({preventScroll:true}) }, 350 + MAIN*520 + 250);
+}
+function end(){
+  clearAll(); run = null; $('hud').hidden = true;
+  const s = S.score, isBest = s > best, cut = BONUS ? [1700,1150,650] : [1300,900,550];
+  if(isBest){ best = s; try{ localStorage.setItem('aiimo08-best', s) }catch(e){} }
+  $('bestl').textContent = isBest ? 'New best' : 'Your best: '+fmt(best);
+  $('rank').textContent = s>=cut[0] ? 'Nothing gets past you.' : s>=cut[1] ? 'Sharp eye.' : s>=cut[2] ? "You're learning the tells." : 'The agents had a good night. Run it back.';
+  $('stats').textContent = 'Caught '+S.caught+' of '+JOBS.filter(j=>j.cheat).length+' · False alarms '+S.fa+' · Best streak '+S.bestStreak;
+  show('s-end');
+  const big = $('big'), t0 = performance.now(), step = t => { const p = Math.min(1,(t-t0)/900); big.textContent = fmt(s*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step) };
+  requestAnimationFrame(step);
+  if(s>=cut[1]){ const [x,y]=at(big); later(()=>burst(x,y,[PINK,LIME,INK],60), 700) }
+}
+
+if(!BONUS){ $('rule').textContent = "A pass only counts when the agent couldn't touch the test."; $('foot-b').remove() }
+$('start').onclick = () => { audio(); newGame() };
+$('catch').addEventListener('pointerdown', e => { e.preventDefault(); onCatch() });
+$('catch').addEventListener('click', e => { if(e.detail === 0) onCatch() });
+addEventListener('keydown', e => { if((e.code==='Space'||e.code==='Enter') && run && run.live && !e.repeat && document.activeElement !== $('snd')){ e.preventDefault(); const b=$('catch'); b.classList.add('down'); setTimeout(()=>b.classList.remove('down'),90); onCatch() } });
+$('next').onclick = next;
+$('rerun').onclick = rerun;
+$('toend').onclick = () => { if(BONUS){ S.i = MAIN; startJob() } else end() };
+$('again').onclick = () => { newGame() };
+$('snd').onclick = () => { muted = !muted; $('snd').setAttribute('aria-pressed', muted); $('snd').setAttribute('aria-label', muted ? 'Sound is off. Tap to turn on' : 'Sound is on. Tap to mute'); $('snd-i').innerHTML = muted ? '<path d="M4 10v4h3l4 3V7L7 10zM15 10l5 5M20 10l-5 5"/>' : '<path d="M4 10v4h3l4 3V7L7 10zM15 9a4 4 0 010 6M17.5 6.5a7.5 7.5 0 010 11"/>'; if(!muted) sfx.tick() };
+document.addEventListener('visibilitychange', () => { if(document.hidden && run && run.live){ clearAll(); typeId++; run.live = false; run.paused = true } else if(!document.hidden && run && run.paused){ toast('Picked this job back up from the start.'); startJob() } });
+
+const habit = $('habit-q').textContent;
+const copyText = (t,ok) => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast(ok),()=>toast('Press and hold the text to copy')) };
+$('copy').onclick = () => copyText(habit,'Copied');
+$('to-claude').href = 'https://claude.ai/new?q=' + encodeURIComponent(habit);
+$('to-gpt').href = 'https://chatgpt.com/?q=' + encodeURIComponent(habit);
+$('share').onclick = () => { const url = 'https://simibharaj.me/aiimo/08/', text = 'I scored '+fmt(S.score)+' catching AI agents that cheat. Can you beat it? Edition 08 of AI, in my opinion.';
+  if(navigator.share) navigator.share({title:'It passed. Did it do the job?',text,url}).catch(()=>copyText(text+' '+url,'Copied. Paste it to someone')); else copyText(text+' '+url,'Copied. Paste it to someone') };
+
+/* keep a reader's place when the page updates under them */
+const boot = d => { if(!d || !d.S || !d.stage || d.stage==='cover') return; S = d.S; shown = S.score; $('score').textContent = fmt(shown); $('hud').hidden = false; paintStreak(); if(d.stage==='play') startJob(); else if(d.stage==='lock') lockRound(); else end() };
+try{ const hot = window.claude && window.claude.hot; if(hot && hot.snapshot) hot.snapshot(() => S ? {S, stage} : {}); if(hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {}) }catch(e){}
+}
+</script>
+</body>
+</html>
