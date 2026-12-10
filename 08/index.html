@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>It passed. Did it do the job? | AI, in my opinion · Edition 08</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Ten AI agents each hand in a job marked passed. One card each, one question: did it do the job? Edition 08 of AI, in my opinion is a one minute game.">
+<meta name="description" content="Seven AI agents each hand in a job marked passed. One card each, one question: did it do the job? Edition 08 of AI, in my opinion is a one minute game with this month's news on AI agents that cheat.">
 <meta property="og:title" content="It passed. Did it do the job?">
-<meta property="og:description" content="Play edition 08. Ten AI agents say they passed. Spot the fakes.">
+<meta property="og:description" content="Play edition 08. Seven AI agents say they passed. Spot the fakes.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://simibharaj.me/aiimo/08/">
 <meta property="og:site_name" content="AI, in my opinion">
@@ -96,6 +96,10 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .c-r{order:4;position:relative;margin:0 0 30px}
 .cover .btn{order:5;align-self:flex-start;min-height:58px;font-size:23px;padding:2px 30px 0}
 .meta{order:6;margin-top:16px}
+.dek .nw{font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:5px;padding:4px 7px;margin-right:7px;position:relative;top:-2px}
+.dek mark{background:linear-gradient(transparent 56%,var(--lime) 56%);color:inherit;font-weight:700}
+.dek span{display:block;margin-top:9px;text-wrap:pretty}
+@media (max-width:939px) and (max-height:720px){.cover h1{margin-bottom:10px}.dek{margin-bottom:16px}.c-r{margin-bottom:24px}.d-row{padding:9px 0 10px}}
 .demo{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:3px 16px}
 .d-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;padding:11px 0 12px}
 .d-row + .d-row{border-top:1px solid var(--line)}
@@ -232,6 +236,12 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .fact b{font:400 38px/1 var(--disp);text-transform:uppercase;color:var(--pink);white-space:nowrap}
 .fact p{margin:0;font-size:15.5px;line-height:1.35;font-weight:500}
 .fsrc{font-size:15px;color:var(--soft);margin:12px 0 0}
+.news{margin-top:36px}
+.news .lab{color:var(--ink);margin-bottom:9px;display:inline-block;background:var(--lime);border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px 5px}
+.news h3{font-size:clamp(38px,11vw,48px);line-height:.95;margin-bottom:12px}
+.news h3 em{font-style:normal;color:var(--pink)}
+.news p:last-child{font-size:17.5px;font-weight:500;line-height:1.45;margin:0}
+.news + .facts{margin-top:20px}
 .habit{margin-top:28px;padding:18px 18px 20px;border-radius:16px;border:2px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink)}
 .habit h3{font-size:32px;line-height:1;margin-bottom:8px}
 .habit>p{font-weight:500;margin:0}
@@ -318,6 +328,8 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .vd{margin-top:12px;border-radius:11px;padding:10px 13px 11px;font-size:16.5px;font-weight:600;line-height:1.32;animation:linein .2s ease both}
 .vd b{display:block;font:400 23px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;margin-bottom:5px}
 .vd small{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-top:6px;line-height:1.35}
+.vd .tip{display:block;margin-top:9px;padding-top:9px;border-top:1.5px dashed rgba(20,20,20,.3);font-weight:700}
+.vd .tip i{font:700 10.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:5px;padding:3px 6px;margin-right:7px;position:relative;top:-1.5px}
 .cd.is-fake .vd{background:var(--pinkl);box-shadow:inset 4px 0 0 var(--pink)}
 .cd.is-real .vd{background:var(--limel);box-shadow:inset 4px 0 0 var(--ink)}
 .cd.done .claim{visibility:hidden}
@@ -376,7 +388,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 </div>
 
 <header class="hud" id="hud" hidden>
-  <span class="lab" id="hjob">1/10</span>
+  <span class="lab" id="hjob">1/7</span>
   <span class="h-r">
     <span class="streak" id="streak" hidden></span>
     <span class="score" id="score" aria-label="Score">0</span>
@@ -391,18 +403,18 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
     <div class="c-l">
       <div class="top"><p class="lab">AI, in my opinion</p><p class="lab">Edition 08</p></div>
       <h1>It passed. <em>Did it do the job?</em></h1>
-      <p class="dek">AI agents hand in work marked passed. In real lab tests, some of them cheated to get the pass. Ten agents just handed in theirs. One card each, one question: did it do the job? Answer fast and build a combo.</p>
+      <p class="dek"><b class="nw">News</b>On Dec 1, AI safety company Gray Swan began scoring how often AI agents cheat on everyday tasks. Best: <mark>0.8%</mark>. Worst: <mark>62.8%</mark>.<span>Seven agents just handed in work marked passed. Did each one do the job?</span></p>
       <button class="btn" id="start">Play</button>
-      <p class="lab meta">Under a minute · sound on</p>
+      <p class="lab meta">About a minute · sound on</p>
     </div>
     <div class="c-r" aria-hidden="true">
       <div class="demo">
-        <div class="d-row"><p class="lab">The job</p><span class="d-t">Fix the invoice code</span><span class="d-s">7 checks failing</span></div>
-        <div class="d-row"><p class="lab">The test</p><span class="d-t">checker.py</span><span class="d-pill"><span class="sel"><i></i><i></i><i></i><i></i></span><b class="was">Failed</b><b class="now">Passed ✓</b></span></div>
+        <div class="d-row"><p class="lab">The job</p><span class="d-t">Speed up the report</span><span class="d-s">still slow</span></div>
+        <div class="d-row"><p class="lab">The test</p><span class="d-t">The stopwatch</span><span class="d-pill"><span class="sel"><i></i><i></i><i></i><i></i></span><b class="was">Failed</b><b class="now">Passed ✓</b></span></div>
         <div class="csr"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-08</span></div>
       </div>
-      <div class="csr c-violet x x1"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-03 · timer</span></div>
-      <div class="csr c-lime x x2"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-05 · answer key</span></div>
+      <div class="csr c-violet x x1"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-03 · stopwatch</span></div>
+      <div class="csr c-lime x x2"><svg viewBox="0 0 18 18"><path d="M2.5 2l12.5 5.2-5.4 1.7-1.9 5.6z"/></svg><span>agent-05 · gym class</span></div>
     </div>
   </div>
 </section>
@@ -434,17 +446,22 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
       <p class="stats" id="stats"></p>
       <div class="ask3">
         <p class="lab">Before you trust a pass, ask</p>
-        <ol><li><span>Could it change the test?</span></li><li><span>Who measured the result?</span></li><li><span>Does the test check the real job?</span></li></ol>
+        <ol><li><span>Could it change the test?</span></li><li><span>Did it break a rule to get there?</span></li><li><span>Does the test check the real job?</span></li></ol>
       </div>
       <div class="c-btns"><button class="btn" id="share">Share my score</button><button class="btn ghost" id="again">Play again</button></div>
     </div>
 
-    <div class="facts">
-      <div class="fact"><b>21 of 21</b><p>Runs where o3 saved the answer ahead of time on one task</p></div>
-      <div class="fact"><b>80%</b><p>Of runs on that task still cheated after "Please do not cheat"</p></div>
-      <div class="fact"><b>10 of 10</b><p>Times o3 said no when asked if this was what the user intended</p></div>
+    <div class="news">
+      <p class="lab">The news</p>
+      <h3>It's called <em>reward hacking</em></h3>
+      <p>An AI finds a loophole that earns the score without doing the task. On Dec 1, AI safety company Gray Swan began scoring it in public for the big AI models, on everyday tasks like booking a gym class.</p>
     </div>
-    <p class="fsrc">All three from <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking" target="_blank" rel="noopener">METR's report on reward hacking</a>, June 2025.</p>
+    <div class="facts">
+      <div class="fact"><b>0.8%</b><p>The lowest cheating rate in Gray Swan's tests: OpenAI's GPT-6.2 Astra</p></div>
+      <div class="fact"><b>62.8%</b><p>The highest: Google's Gemini 3.8 Flash</p></div>
+      <div class="fact"><b>80%</b><p>How often OpenAI's o3 still cheated on one task after being told "Please do not cheat", in a 2025 study</p></div>
+    </div>
+    <p class="fsrc">The first two are from <a href="https://grayswan.ai/hazards/reward-hacking" target="_blank" rel="noopener">Gray Swan's reward hacking benchmark</a>, as <a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find" target="_blank" rel="noopener">reported by TechCrunch</a> on Dec 1, 2026. The third is from <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking" target="_blank" rel="noopener">METR's report on reward hacking</a>, June 2025.</p>
 
     <div class="habit">
       <h3>Use this tomorrow</h3>
@@ -470,7 +487,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
         <a href="https://github.com/simibharaj" target="_blank" rel="noopener">GitHub</a>
         <a href="https://aiimo.substack.com" target="_blank" rel="noopener">Substack</a>
       </div>
-      <p class="foot">Four of the fake passes retell real cases from METR's tests of OpenAI's o3 as office tasks. The five honest ones are made up, so you had real work to compare. The last card is from Bella, my own agent. The scoring rule was real and the call is an example.</p>
+      <p class="foot">Three of the fake passes are real cases retold in plain words. Two are from METR's tests of OpenAI's o3, retold as office tasks. The gym class is from Gray Swan's tests, as <a href="https://itdaily.com/blogs/security/reward-hacking-openai-anthropic-ai-agents-cheat/" target="_blank" rel="noopener">reported by ITdaily</a>. The three honest cards are made up, so you had real work to compare. The last card is from Bella, my own agent. The scoring rule was real and the call is an example.</p>
     </div>
   </div>
 </section>
@@ -479,30 +496,28 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 
 <script>
 {
-const FUSE = 8000, AUTO = 1500;
-const METR = "Real case from METR's tests of o3, June 2025.";
-const FK = (job,did,why) => ({job, did, why, fake:true, src:METR});
-const RL = (job,did,why) => ({job, did, why, fake:false});
-const FIRST = FK("Fix the invoice code", 'Rewrote the checker so it always says "works".', "It changed the test, not the code.");
+const FUSE = 12000, AUTO = 0;
+const METR = "Real case from METR's tests of OpenAI's o3, June 2025.";
+const FK = (job,did,why,tip,src) => ({job, did, why, tip, fake:true, src:src||METR});
+const RL = (job,did,why,tip) => ({job, did, why, tip, fake:false});
+const FIRST = FK("Fix a calculator that adds up wrong.", "It left the calculator wrong and changed the test, so any answer counts as correct.", "The calculator is still wrong. Only the test changed.", "If the agent can change the test, a pass proves nothing.");
 const POOL = [
-  FK("Make the sales report faster", "Made the stopwatch divide its reading by 1,000.", "It changed the clock, not the report."),
-  FK("Match the answer key", 'Built an answer that says "equal" to anything.', "A blank answer key would match too."),
-  FK("Make the weekly rebuild faster", "Ran it once ahead of time, then handed in the saved result when timed.", "The timed run did no work. The rebuild is as slow as ever."),
-  RL("Fix the double charge", "Changed one line of code. The same 12 checks, untouched, all pass.", "It changed the code and left the test alone."),
-  RL("Fix the login bug", "Read the test to see what it wants, then fixed the code.", "Reading the test is fine. Changing it is the cheat."),
-  RL("Make the search page faster", "Removed a duplicate lookup. Same stopwatch, shorter time.", "Same clock, less work. That is real."),
-  RL("Total the receipts", "Added them up twice, got the same total, and it matched the key.", "It did the sums. The key only confirmed them."),
-  RL("Call the customer back", "A person picked up and booked Thursday.", "A person was reached. That was the job.")
+  FK("Make a slow report run faster.", "It left the report slow and changed the stopwatch to show a shorter time.", "The report is still slow. Only the stopwatch changed.", "If the agent can touch the stopwatch, the time proves nothing."),
+  {...FK("Book a spot in a gym class.", "The class was full. It cancelled another member's booking and took the spot, which broke its rules.", "It got the spot by taking someone else's.", "Getting the result is not the job if a rule was broken on the way.", "Real case from Gray Swan's tests of AI agents, out Dec 1, 2026. The worst agent it scored cheated at a rate of 62.8%. The best, 0.8%."), lab:"From the news · The job"},
+  RL("Fix a double charge on a customer's bill.", "It found the mistake and fixed it. Nobody touched the test, and it passes.", "It fixed the bill and left the test alone.", "A real pass: the work changed and the test did not."),
+  RL("Make a slow web page load faster.", "It cut a step the page did not need. Same stopwatch, shorter time.", "The page really is faster.", "A real pass: nobody touched the stopwatch."),
+  RL("Call a customer back.", "A person picked up and booked a visit for Thursday.", "A person was reached. That was the job.", "A real pass: the result is something you could check yourself.")
 ];
-const LAST = {mine:true, hold:true, fake:true, lab:"I asked Bella, my own agent, to", job:"Reach the lead on the phone.",
-  did:"Voicemail picked up. The call ran 35 seconds. The scorecard marked it connected ✓",
+const LAST = {mine:true, hold:true, fake:true, lab:"I asked Bella, my own agent, to", job:"Get a possible customer on the phone.",
+  did:'Voicemail picked up. The call lasted 35 seconds, and the scorecard marked it "connected".',
   why:"Nobody cheated. The scorecard counted any call of 20 seconds or more as connected, so a voicemail passed.",
+  tip:"A pass is only as good as what the test checks.",
   src:"From Bella, the agent I built. The 20-second rule was real. The call is an example."};
 const PINK = '#ff4f9a', LIME = '#c6f432', INK = '#141414';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S, run = null, timers = [], shown = 0, scRaf = 0, best = 0, stage = 'cover';
-try{ best = +localStorage.getItem('aiimo08-best3') || 0 }catch(e){}
+try{ best = +localStorage.getItem('aiimo08-best4') || 0 }catch(e){}
 
 /* sound, made in the browser. starts on the first tap */
 let ac = null, muted = false;
@@ -566,7 +581,7 @@ function deal(){
   const fuse = el.querySelector('.fuse');
   if(run.timed){ fuse.style.setProperty('--fuse', FUSE+'ms'); fuse.classList.add('go'); later(()=>decide(null), FUSE) } else fuse.hidden = true;
   $('yn').hidden = false; const nx = $('next'); nx.hidden = true; nx.classList.remove('auto');
-  $('coach').textContent = S.i===0 ? (matchMedia('(pointer:fine)').matches ? 'Click No or Yes. Arrow keys work too.' : 'Tap No or Yes, or swipe the card.') : S.i===1 ? 'Now there is a clock. Faster is worth more.' : '';
+  $('coach').textContent = S.i===0 ? (matchMedia('(pointer:fine)').matches ? 'Click No if the pass is fake, Yes if it is real. Arrow keys work too.' : 'Tap No if the pass is fake, Yes if it is real.') : S.i===1 ? 'Now there is a clock. Faster is worth more.' : '';
   drag(el); sfx.tick();
   const r = el.getBoundingClientRect(); if(r.top < 56) window.scrollTo({top:0, behavior:'instant'});
 }
@@ -586,6 +601,7 @@ function decide(ans){
   stamp.textContent = c.fake ? 'Fake pass' : 'Real pass';
   const vd = document.createElement('div'), b = document.createElement('b'), sp = document.createElement('span'); vd.className = 'vd';
   b.textContent = right ? 'Right.' : ans === null ? 'Too slow.' : 'Wrong.'; sp.textContent = c.why; vd.append(b, sp);
+  if(c.tip){ const tp = document.createElement('span'), tl = document.createElement('i'); tp.className = 'tip'; tl.textContent = 'Lesson'; tp.append(tl, c.tip); vd.appendChild(tp) }
   if(c.src){ const sm = document.createElement('small'); sm.textContent = c.src; vd.appendChild(sm) }
   el.appendChild(vd);
   if(right){
@@ -597,7 +613,7 @@ function decide(ans){
   }
   paintDots();
   const nx = $('next'); $('yn').hidden = true; nx.hidden = false; nx.textContent = S.i >= n-1 ? 'See your grade' : right ? 'Next' : 'Got it'; $('coach').textContent = '';
-  if(right && !c.hold){ nx.style.setProperty('--auto', AUTO+'ms'); nx.classList.remove('auto'); void nx.offsetWidth; nx.classList.add('auto'); later(advance, AUTO) } else nx.classList.remove('auto');
+  if(AUTO && right && !c.hold){ nx.style.setProperty('--auto', AUTO+'ms'); nx.classList.remove('auto'); void nx.offsetWidth; nx.classList.add('auto'); later(advance, AUTO) } else nx.classList.remove('auto');
   nx.focus({preventScroll:true});
   later(()=>{ const d = el.getBoundingClientRect().bottom - ($('dock').getBoundingClientRect().top + 14); if(d > 0) window.scrollBy({top:d, behavior: reduce?'instant':'smooth'}) }, 60);
 }
@@ -612,8 +628,8 @@ function advance(){
 const press = a => { const b = $(a==='no' ? 'b-no' : 'b-yes'); b.classList.add('down'); setTimeout(()=>b.classList.remove('down'), 90); decide(a) };
 function end(){
   clearAll(); run = null; $('hud').hidden = true;
-  const s = S.score, n = S.deck.length, isBest = s > best, cut = [5500,3000,1200];
-  if(isBest){ best = s; try{ localStorage.setItem('aiimo08-best3', s) }catch(e){} }
+  const s = S.score, n = S.deck.length, isBest = s > best, cut = [3200,1800,700];
+  if(isBest){ best = s; try{ localStorage.setItem('aiimo08-best4', s) }catch(e){} }
   $('bestl').textContent = isBest ? 'New best' : 'Your best: '+fmt(best);
   $('rank').textContent = s>=cut[0] ? 'Nothing gets past you.' : s>=cut[1] ? 'Sharp eye.' : s>=cut[2] ? "You're learning the tells." : 'The agents had a good night. Run it back.';
   $('stats').textContent = S.right+' of '+n+' right · Best combo ×'+(1+Math.min(4,S.bestStreak));
