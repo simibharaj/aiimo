@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desk buddy timer | AI, in my opinion</title>
+<meta name="description" content="A tiny focus timer with a face. Pick a tomato, cat, bear, frog or robot, tap his face to focus, and he tells you when to take a break.">
+<meta name="theme-color" content="#f2efe8" id="theme">
+<meta property="og:title" content="Desk buddy timer">
+<meta property="og:description" content="A tiny focus timer with a face. Tap him to focus. He tells you when to take a break.">
+<meta property="og:image" content="https://simibharaj.me/aiimo/09/assets/cover-desk-buddy.jpg">
+<link rel="manifest" href="timer.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buddy">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fredoka;font-weight:300 700;src:url(assets/fonts/fredoka.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter Tight';font-weight:100 900;src:url(assets/fonts/inter-tight.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'JetBrains Mono';font-weight:100 800;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');font-display:swap}
+:root{--bg:#f2efe8;--ink:#1d1c21;--soft:#6b6873;--acc:#2f6bff;--yel:#ffd23f;--lime:#c6f432;--mint:#8fe3bf;--sky:#cfe3ff;--paper:#f7f5f0;--paper2:#ebe7df;
+  --round:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;--body:"Inter Tight",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{min-height:100svh;transition:background .5s;background:radial-gradient(circle,rgba(29,28,33,.12) 1.1px,transparent 1.6px) 0 0/22px 22px,var(--bg)}
+body.focus{--bg:#ffe1cf}
+body.break{--bg:#d3f3e4}
+body.paused{--bg:#e9e5dc}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.back{font:600 14px var(--round);text-decoration:none;display:flex;align-items:center;gap:6px}
+body.standalone .back{visibility:hidden}
+.snd{display:flex;align-items:center;gap:6px;border:2px solid var(--ink);background:#fff;border-radius:999px;height:36px;padding:0 12px 0 9px;font:600 13.5px/1 var(--round);box-shadow:2px 2px 0 var(--ink)}
+.snd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snd.off{background:var(--ink);color:#fff}
+main{max-width:460px;margin:0 auto;padding:0 18px calc(30px + env(safe-area-inset-bottom))}
+.fig{position:relative;width:min(62vw,250px);margin:4px auto 8px;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;border:0;background:none;padding:0;display:block}
+.fig svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 0 rgba(29,28,33,.12))}
+.fig canvas{position:absolute;left:24.667%;top:27.717%;width:50.667%;height:34.783%;border-radius:12% / 14%}
+.fig.sq{animation:sq .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes sq{30%{transform:scale(1.07,.9)}60%{transform:scale(.97,1.04)}}
+.fig.hop{animation:hop .5s ease-out 2}
+@keyframes hop{40%{transform:translateY(-14px)}}
+.panel{background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px 16px;margin:0 0 16px;position:relative;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;font:600 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;background:var(--paper)}
+body.focus .pill{background:#ffb38a}
+body.break .pill{background:var(--mint)}
+.dots{display:flex;gap:5px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.dots i.on{background:var(--lime)}
+.clock{display:block;text-align:center;font:600 clamp(64px,22vw,92px)/1 var(--round);font-variant-numeric:tabular-nums;margin:10px 0 6px}
+.sub{text-align:center;margin:0 0 14px;color:var(--soft);font:500 15px var(--round)}
+.bar{height:10px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper);margin:0 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s linear}
+.ctl{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:13px 10px;font:600 17px/1.15 var(--round)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;transform:none}
+.btn.go{background:var(--yel);font-size:19px}
+.btn.go.pause{background:var(--sky)}
+.btn.sm{font-size:15px;padding:10px;border-radius:13px;box-shadow:0 3px 0 var(--ink)}
+h2{font:600 22px/1.1 var(--round);margin:0 0 10px}
+.lab{display:block;font:600 14px/1.2 var(--round);margin:12px 0 7px}
+.kinds{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.kind{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px/1 var(--round);box-shadow:0 3px 0 var(--ink);min-width:0}
+.kind svg{width:100%;max-width:48px;height:auto;display:block}
+.kind[aria-pressed="true"]{background:var(--yel)}
+.sws{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);background:var(--c);padding:0;box-shadow:0 2px 0 var(--ink);position:relative}
+.sw[aria-pressed="true"]:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid var(--acc)}
+.nm{display:block;width:100%;border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;font:600 19px/1 var(--round);background:#fff}
+.step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:14px;padding:4px;background:var(--paper)}
+.step button{height:40px;border:2px solid var(--ink);border-radius:11px;background:#fff;font:700 22px/1 var(--round);box-shadow:0 2px 0 var(--ink);padding:0}
+.step span{text-align:center;font:600 18px var(--round)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;border-top:1.5px dashed rgba(29,28,33,.22);background:none;padding:12px 0;text-align:left}
+.tog:first-of-type{border-top:0}
+.tog b{display:block;font:600 16.5px/1.2 var(--round)}
+.tog small{display:block;font-size:13.5px;color:var(--soft);line-height:1.35;margin-top:2px}
+.sw2{flex:none;width:50px;height:30px;border-radius:999px;border:2.5px solid var(--ink);background:var(--paper2);position:relative;transition:background .2s}
+.sw2:after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:left .2s}
+.tog[aria-checked="true"] .sw2{background:var(--lime)}
+.tog[aria-checked="true"] .sw2:after{left:21px}
+.how{display:grid;gap:10px}
+.how div{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:var(--paper)}
+.how b{display:block;font:600 15.5px var(--round);margin:0 0 4px}
+.how ol{margin:0;padding-left:20px;font-size:14.5px}
+.how li{margin:0 0 3px}
+.note{font-size:13.5px;color:var(--soft);margin:10px 0 0}
+.foot{text-align:center;font:500 13px/1.6 var(--body);color:var(--soft);margin:18px 0 0}
+.foot a{font-weight:600;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:20;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;font:600 15px var(--round);transition:.3s;pointer-events:none;box-shadow:4px 4px 0 var(--ink);max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* the floating mini timer */
+.mini{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;height:100%}
+.mini canvas{width:100%;max-width:200px;aspect-ratio:280/240;border-radius:14px;border:4px solid var(--ink);cursor:pointer;background:#fbf6ee}
+.mini b{font:600 32px/1 var(--round);font-variant-numeric:tabular-nums}
+.mini .btn{width:100%;max-width:200px;padding:8px;font-size:15px}
+body.pip{margin:0;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.fig.sq,.fig.hop{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./" id="back">← Edition 09</a>
+  <button class="snd" id="snd" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" id="snd-i" aria-hidden="true"></svg><span id="sndt">Sound on</span></button>
+</header>
+<main>
+  <button class="fig" id="fig" type="button" aria-label="Tap his face to start or pause the timer"><span id="pic"></span><canvas id="face" width="560" height="480" aria-hidden="true"></canvas></button>
+
+  <section class="panel" aria-label="Timer">
+    <div class="row"><span class="pill" id="mode">Ready</span><span class="dots" id="dots" aria-label="Rounds done"></span></div>
+    <span class="clock" id="clock" role="timer" aria-live="off">25:00</span>
+    <p class="sub" id="sub">Tap his face to focus</p>
+    <div class="bar"><i id="barf"></i></div>
+    <div class="ctl">
+      <button class="btn" id="reset" type="button">Reset</button>
+      <button class="btn go" id="go" type="button">Start</button>
+      <button class="btn" id="skip" type="button">Skip</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Make him yours">
+    <h2>Make him yours</h2>
+    <span class="lab">What is he?</span>
+    <div class="kinds" id="kinds"></div>
+    <span class="lab">His color</span>
+    <div class="sws" id="sws"></div>
+    <label class="lab" for="nm">His name</label>
+    <input class="nm" id="nm" type="text" maxlength="12" autocomplete="off" spellcheck="false">
+    <div class="two">
+      <div><span class="lab">Focus</span><div class="step"><button type="button" id="fm" aria-label="Less focus time">−</button><span id="fv">25 min</span><button type="button" id="fp" aria-label="More focus time">+</button></div></div>
+      <div><span class="lab">Break</span><div class="step"><button type="button" id="bm" aria-label="Shorter break">−</button><span id="bv">5 min</span><button type="button" id="bp" aria-label="Longer break">+</button></div></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Keep him handy" id="handy">
+    <h2>Keep him handy</h2>
+    <button class="tog" type="button" role="switch" aria-checked="false" id="t-wake"><span><b>Keep my screen on</b><small>Your phone won't fall asleep while he counts down.</small></span><span class="sw2"></span></button>
+    <button class="tog" type="button" role="switch" aria-checked="false" id="t-pip"><span><b>Float on top</b><small>A mini timer that stays on top of your other windows.</small></span><span class="sw2"></span></button>
+    <button class="tog" type="button" role="switch" aria-checked="false" id="t-note"><span><b>Alert me</b><small>A notification when it's break time, if this tab is still open.</small></span><span class="sw2"></span></button>
+    <p class="note">He keeps time even if you switch tabs. Close this page and he picks up where he left off next time.</p>
+  </section>
+
+  <section class="panel" aria-label="Put him on your home screen" id="install">
+    <h2>Put him on your home screen</h2>
+    <div class="how">
+      <div><b>iPhone or iPad</b><ol><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Tap <b style="display:inline;font-size:inherit">Add to Home Screen</b>.</li></ol></div>
+      <div><b>Android</b><ol><li>Open this page in Chrome.</li><li>Tap the ⋮ menu.</li><li>Tap <b style="display:inline;font-size:inherit">Add to home screen</b> or <b style="display:inline;font-size:inherit">Install app</b>.</li></ol></div>
+    </div>
+    <p class="note">He opens like an app, full screen, and remembers your buddy.</p>
+  </section>
+
+  <p class="foot">Made for Edition 09 of <a href="https://aiimo.substack.com/subscribe" target="_blank" rel="noopener">AI, in my opinion</a>.<br><a href="./" id="build">Build a real one with an ESP32 ↗</a></p>
+</main>
+<div id="minihome" hidden><div class="mini" id="mini"><canvas id="mface" width="560" height="480" aria-label="Tap to start or pause"></canvas><b id="mclock">25:00</b><button class="btn go" id="mgo" type="button">Start</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import {KINDS, COLORS, mmss, cleanName, okKind, okColor, drawFace, faceText, Timer, buddySVG} from './assets/buddy.js';
+const $ = id => document.getElementById(id);
+const store = {get:k => { try{ return localStorage.getItem(k) }catch(e){ return null } }, set:(k,v) => { try{ localStorage.setItem(k,v) }catch(e){} }};
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if(standalone) document.body.classList.add('standalone');
+$('install').hidden = standalone;
+
+/* who he is: saved, unless this link carries new settings */
+let saved = {}; try{ saved = JSON.parse(store.get('aiimo-buddy') || '{}') || {} }catch(e){}
+const Q = new URLSearchParams(location.search);
+const L = {name: cleanName(saved.name) || 'Tomo', kind: okKind(saved.kind), color: okColor(saved.color), min: +saved.min || 25, brk: +saved.brk || 5};
+if(location.search && location.search !== store.get('aiimo-buddy-link')){
+  if(Q.get('n')) L.name = cleanName(Q.get('n')) || L.name;
+  if(Q.get('a')) L.kind = okKind(Q.get('a'));
+  L.color = okColor('#' + (Q.get('c') || '')) || (Q.get('a') ? null : L.color);
+  const f = +Q.get('f'), b = +Q.get('b');
+  if(f >= 1 && f <= 120) L.min = Math.round(f);
+  if(b >= 1 && b <= 60) L.brk = Math.round(b);
+  store.set('aiimo-buddy-link', location.search);
+}
+if(!L.color) L.color = KINDS[L.kind].c;
+L.min = Math.min(120, Math.max(1, L.min)); L.brk = Math.min(60, Math.max(1, L.brk));
+const saveLook = () => store.set('aiimo-buddy', JSON.stringify(L));
+saveLook();
+
+/* sound */
+let ac = null, muted = store.get('aiimo-sound') === 'off';
+const audio = () => { if(muted) return null; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state === 'suspended') ac.resume(); return ac }catch(e){ return null } };
+const tone = (f,t0,dur,type,vol,f2) => { const a = audio(); if(!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0; o.type = type||'sine'; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime((vol||.1)*.5,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.03) };
+const sfx = {
+  beep: (a,b) => { tone(a,0,.09,'square',.035); tone(b,.11,.14,'square',.035) },
+  squish: () => { tone(420,0,.12,'sine',.14,240); tone(700,.08,.1,'triangle',.06,1100) },
+  chime: () => [523,659,784,1047].forEach((f,i) => tone(f,.04+i*.09,.55,'sine',.08)),
+  tick: () => tone(1800,0,.03,'triangle',.05),
+  pop: () => tone(300,0,.1,'sine',.16,700)
+};
+const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p) }catch(e){} };
+const SND_ON = '<path d="M4 10v4h3l4 3V7L7 10zM15 9a4 4 0 010 6M17.5 6.5a7.5 7.5 0 010 11"/>', SND_OFF = '<path d="M4 10v4h3l4 3V7L7 10zM15 10l5 5M20 10l-5 5"/>';
+const paintSnd = () => { $('snd').setAttribute('aria-pressed', String(!muted)); $('snd').classList.toggle('off', muted); $('sndt').textContent = muted ? 'Sound off' : 'Sound on'; $('snd-i').innerHTML = muted ? SND_OFF : SND_ON };
+$('snd').onclick = () => { muted = !muted; store.set('aiimo-sound', muted ? 'off' : 'on'); paintSnd(); if(!muted) sfx.pop(); toast(muted ? 'Sound off' : 'Sound on') };
+paintSnd();
+let toastT = 0;
+const toast = (t,ms) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), ms||2200) };
+
+/* the timer */
+const T = new Timer({f:L.min, b:L.brk, on: ev => onT(ev)});
+try{ T.restore(JSON.parse(store.get('aiimo-timer') || 'null')) }catch(e){}
+T.setTimes(L.min, L.brk);
+const saveT = () => store.set('aiimo-timer', JSON.stringify(T.toJSON()));
+let happyT = 0;
+const fig = $('fig');
+const anim = c => { fig.classList.remove('sq','hop'); void fig.offsetWidth; fig.classList.add(c) };
+const notify = (title, body) => {
+  if(!noteOn || !('Notification' in window) || Notification.permission !== 'granted') return;
+  try{ new Notification(title, {body, icon:'assets/icon-192.png', tag:'buddy'}) }
+  catch(e){ if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.showNotification(title, {body, icon:'assets/icon-192.png', tag:'buddy'})).catch(() => {}) }
+};
+const onT = ev => {
+  if(ev === 'start' || ev === 'resume'){ sfx.beep(880,1319); buzz(10); happyT = performance.now() + 450 }
+  if(ev === 'pause') sfx.beep(1319,880);
+  if(ev === 'break'){ sfx.chime(); buzz([200,100,200]); happyT = performance.now() + 2500; anim('hop'); notify(L.name + ' says: break time!', 'Stretch and drink water. Your ' + T.b + ' minute break has started.') }
+  if(ev === 'done'){ sfx.chime(); buzz([200,100,200]); anim('hop'); notify("Break's over", 'Tap ' + L.name + ' to start another round.') }
+  if(ev === 'reset') sfx.pop();
+  saveT(); paint(); wake();
+};
+
+/* his picture and face */
+const paintPic = () => { $('pic').innerHTML = buddySVG(L.kind, L.color, L.name); $('nm').value = L.name; $('fv').textContent = L.min + ' min'; $('bv').textContent = L.brk + ' min'; document.title = L.name + ' timer | AI, in my opinion' };
+const fctx = $('face').getContext('2d'), mctx = $('mface').getContext('2d');
+let blinkT = 0, nextBlink = 2500, lastKey = '';
+const drawNow = () => {
+  const now = performance.now(), t = faceText(T, L.name);
+  if(now > nextBlink){ blinkT = now + 120; nextBlink = now + 2500 + Math.random()*3500 }
+  let look = t.look;
+  if(now < happyT) look = 2; else if(look === 0 && now < blinkT) look = 1;
+  const key = L.kind + look + t.big + t.small;
+  if(key === lastKey) return; lastKey = key;
+  const s = {kind:L.kind, look, big:t.big, small:t.small};
+  drawFace(fctx, s); if(pip) drawFace(mctx, s);
+};
+
+const paint = () => {
+  const left = T.remaining(), mode = T.mode === 'rest' ? 'rest' : !T.running ? 'paused' : T.mode;
+  document.body.className = mode + (standalone ? ' standalone' : '');
+  $('mode').textContent = {rest:'Ready', paused:'Paused', focus:'Focus', break:'Break'}[mode];
+  $('clock').textContent = mmss(left); $('mclock').textContent = mmss(left);
+  $('sub').textContent = {rest:'Tap his face to focus', paused:'Tap his face to keep going', focus:"You've got this", break:'Stretch and drink water'}[mode];
+  $('barf').style.width = (T.mode === 'rest' ? 0 : Math.min(100, (1 - left/T.total())*100)) + '%';
+  const go = T.running ? 'Pause' : T.mode === 'rest' ? 'Start' : 'Resume';
+  $('go').textContent = go; $('mgo').textContent = go;
+  $('go').classList.toggle('pause', T.running); $('mgo').classList.toggle('pause', T.running);
+  $('reset').disabled = T.mode === 'rest'; $('skip').disabled = T.mode === 'rest';
+  const filled = T.rounds ? (T.rounds - 1) % 4 + 1 : 0;
+  $('dots').innerHTML = [0,1,2,3].map(i => '<i class="' + (i < filled ? 'on' : '') + '"></i>').join('');
+  $('dots').setAttribute('aria-label', T.rounds + (T.rounds === 1 ? ' round' : ' rounds') + ' done');
+  document.title = T.running ? mmss(left) + ' ' + T.mode + ' · ' + L.name : L.name + ' timer | AI, in my opinion';
+  $('theme').content = {rest:'#f2efe8', paused:'#e9e5dc', focus:'#ffe1cf', break:'#d3f3e4'}[mode];
+  lastKey = ''; drawNow();
+};
+const toggle = () => { audio(); T.toggle(); anim('sq'); sfx.squish() };
+fig.onclick = toggle;
+$('mface').onclick = toggle;
+$('go').onclick = () => { audio(); T.toggle() };
+$('mgo').onclick = () => { audio(); T.toggle() };
+$('reset').onclick = () => { audio(); T.reset() };
+$('skip').onclick = () => { audio(); T.skip() };
+addEventListener('keydown', e => { if(e.code === 'Space' && !/INPUT|BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); toggle() } });
+setInterval(() => { T.tick(); paint() }, 250);
+setInterval(drawNow, 60);
+setInterval(saveT, 5000);
+addEventListener('pagehide', saveT);
+
+/* make him yours */
+const paintKinds = () => { $('kinds').innerHTML = Object.entries(KINDS).map(([k,v]) => '<button class="kind" type="button" data-k="' + k + '" aria-pressed="' + (k === L.kind) + '">' + buddySVG(k, k === L.kind ? L.color : v.c, '', {crop:true, face:true}) + '<span>' + v.n + '</span></button>').join('') };
+const paintSws = () => { $('sws').innerHTML = COLORS.map(([n,c]) => '<button class="sw" type="button" style="--c:' + c + '" data-c="' + c + '" aria-label="' + n + '" aria-pressed="' + (c === L.color) + '"></button>').join('') };
+const changed = () => { saveLook(); paintPic(); paintKinds(); paintSws(); lastKey = ''; drawNow() };
+$('kinds').onclick = e => { const b = e.target.closest('button'); if(!b) return; audio(); L.kind = b.dataset.k; L.color = KINDS[L.kind].c; changed(); anim('sq'); sfx.squish(); happyT = performance.now() + 900 };
+$('sws').onclick = e => { const b = e.target.closest('button'); if(!b) return; audio(); L.color = b.dataset.c; changed(); sfx.tick() };
+$('nm').addEventListener('input', () => { L.name = cleanName($('nm').value) || 'Tomo'; saveLook(); $('pic').innerHTML = buddySVG(L.kind, L.color, L.name); lastKey = ''; drawNow() });
+const stepT = (key, d, lo, hi) => { audio(); L[key] = Math.min(hi, Math.max(lo, L[key] + d)); T.setTimes(L.min, L.brk); saveLook(); paintPic(); paint(); sfx.tick() };
+$('fm').onclick = () => stepT('min', L.min > 5 ? -5 : -1, 1, 120); $('fp').onclick = () => stepT('min', L.min < 5 ? 1 : 5, 1, 120);
+$('bm').onclick = () => stepT('brk', -1, 1, 60); $('bp').onclick = () => stepT('brk', 1, 1, 60);
+
+/* keep him handy */
+const setTog = (id, on) => $(id).setAttribute('aria-checked', String(!!on));
+// screen on
+let wakeOn = false, lock = null;
+const wake = async () => { if(!wakeOn || !T.running || document.visibilityState !== 'visible'){ if(lock && !(wakeOn && T.running)){ try{ await lock.release() }catch(e){} lock = null } return } if(lock) return; try{ lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => lock = null) }catch(e){} };
+if('wakeLock' in navigator){ $('t-wake').onclick = () => { wakeOn = !wakeOn; setTog('t-wake', wakeOn); wake(); toast(wakeOn ? 'Your screen stays on while he counts' : 'Screen can sleep again') }; document.addEventListener('visibilitychange', wake) } else $('t-wake').hidden = true;
+// float on top
+let pip = null;
+if('documentPictureInPicture' in window){
+  $('t-pip').onclick = async () => {
+    if(pip){ pip.close(); return }
+    try{
+      pip = await documentPictureInPicture.requestWindow({width:240, height:300});
+      [...document.styleSheets].forEach(ss => { try{ const st = pip.document.createElement('style'); st.textContent = [...ss.cssRules].map(r => r.cssText).join('\n'); pip.document.head.appendChild(st) }catch(e){} });
+      pip.document.body.classList.add('pip'); pip.document.body.append($('mini'));
+      lastKey = ''; drawNow(); setTog('t-pip', true);
+      pip.addEventListener('pagehide', () => { $('minihome').append($('mini')); pip = null; setTog('t-pip', false) });
+    }catch(e){ pip = null; toast("Your browser didn't let him float") }
+  };
+} else $('t-pip').hidden = true;
+// alerts
+let noteOn = false;
+if('Notification' in window){
+  noteOn = store.get('aiimo-notes') === 'on' && Notification.permission === 'granted'; setTog('t-note', noteOn);
+  $('t-note').onclick = async () => {
+    if(noteOn){ noteOn = false; store.set('aiimo-notes','off'); setTog('t-note', false); return }
+    let p = Notification.permission; if(p === 'default'){ try{ p = await Notification.requestPermission() }catch(e){} }
+    noteOn = p === 'granted'; store.set('aiimo-notes', noteOn ? 'on' : 'off'); setTog('t-note', noteOn);
+    toast(noteOn ? "He'll ping you when it's break time" : 'Notifications are blocked in your browser settings');
+  };
+  if(navigator.serviceWorker && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('timer-sw.js').catch(() => {});
+} else $('t-note').hidden = true;
+if($('t-wake').hidden && $('t-pip').hidden && $('t-note').hidden) $('handy').querySelector('h2').textContent = 'He keeps time';
+
+paintPic(); paintKinds(); paintSws(); paint();
+if(document.fonts) document.fonts.ready.then(() => { lastKey = ''; drawNow() });
+</script>
+</body>
+</html>
