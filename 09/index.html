@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Build a lil desk buddy | AI, in my opinion · Edition 09</title>
 <meta name="theme-color" content="#f2efe8">
-<meta name="description" content="Edition 09 of AI, in my opinion. Wire a tiny desk buddy in 3D, make him a tomato, cat, bear, frog or robot, then keep him on your phone as a real focus timer. Plus the last two weeks in AI.">
+<meta name="description" content="Edition 09 of AI, in my opinion. Wire a tiny desk buddy in 3D, make him a cat, bear, frog, robot or tomato, then keep him on your phone as a real focus timer. Plus the last two weeks in AI.">
 <meta property="og:title" content="Build a lil desk buddy">
-<meta property="og:description" content="Wire a tiny desk buddy in 3D, make him a tomato, cat, bear, frog or robot, then keep him on your phone as a real focus timer. Plus the last two weeks in AI.">
+<meta property="og:description" content="Wire a tiny desk buddy in 3D, make him a cat, bear, frog, robot or tomato, then keep him on your phone as a real focus timer. Plus the last two weeks in AI.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://simibharaj.me/aiimo/09/">
 <meta property="og:site_name" content="AI, in my opinion">
-<meta property="og:image" content="https://simibharaj.me/aiimo/09/assets/cover-desk-buddy.jpg">
+<meta property="og:image" content="https://simibharaj.me/aiimo/09/assets/cover-desk-critter.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Tomo, a little desk buddy with a round red tomato head and a screen for a face, next to the title Build a lil desk buddy">
+<meta property="og:image:alt" content="Tomo, a little orange cat desk buddy with a screen for a face, next to the title Build a lil desk buddy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Build a lil desk buddy">
-<meta name="twitter:description" content="Wire a tiny desk buddy in 3D, make him a tomato, cat, bear, frog or robot, then keep him on your phone as a real focus timer. Plus the last two weeks in AI.">
-<meta name="twitter:image" content="https://simibharaj.me/aiimo/09/assets/cover-desk-buddy.jpg">
-<meta name="twitter:image:alt" content="Tomo, a little desk buddy with a round red tomato head and a screen for a face">
+<meta name="twitter:description" content="Wire a tiny desk buddy in 3D, make him a cat, bear, frog, robot or tomato, then keep him on your phone as a real focus timer. Plus the last two weeks in AI.">
+<meta name="twitter:image" content="https://simibharaj.me/aiimo/09/assets/cover-desk-critter.jpg">
+<meta name="twitter:image:alt" content="Tomo, a little orange cat desk buddy with a screen for a face">
 <link rel="canonical" href="https://simibharaj.me/aiimo/09/">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
 @font-face{font-family:'Inter Tight';font-weight:100 900;src:url(assets/fonts/inter-tight.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'JetBrains Mono';font-weight:100 800;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');font-display:swap}
 :root{
-  --bg:#f2efe8; --ink:#1d1c21; --soft:#6b6873; --body2:#3b3a40;
-  --acc:#2f6bff; --yel:#ffd23f; --lime:#c6f432; --mint:#8fe3bf; --sky:#cfe3ff; --org:#ff7a30; --teal:#3cc8c8;
-  --paper:#f7f5f0; --paper2:#ebe7df;
+  --bg:#bfe6ff; --ink:#1d1c21; --soft:#56606e; --body2:#33363d;
+  --acc:#7646ff; --yel:#ffd23f; --lime:#b8f03a; --mint:#7ee8bd; --sky:#a8dcff; --org:#ff8a2a; --teal:#2fd0c8; --grape:#b9a2ff; --sun:#ffb21f;
+  --paper:#f2f8ff; --paper2:#dcebf8;
   --round:Fredoka,"Arial Rounded MT Bold","Nunito",system-ui,sans-serif;
   --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -43,7 +43,7 @@
 [hidden]{display:none!important}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:400 16.5px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;
-  background:radial-gradient(circle,rgba(29,28,33,.13) 1.1px,transparent 1.6px) 0 0/22px 22px,var(--bg)}
+  background:radial-gradient(circle,rgba(255,255,255,.75) 1.6px,transparent 2.2px) 0 0/24px 24px,linear-gradient(#9fd6ff,#c4e8ff 40%,#d6f0ff) fixed}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
@@ -54,11 +54,11 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--acc)}
 .lab{font:600 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:0}
 
 /* top bar */
-.hud{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(var(--hud) + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:env(safe-area-inset-top) 14px 0;background:rgba(242,239,232,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.hud{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(var(--hud) + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:env(safe-area-inset-top) 14px 0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
 .brand{font:600 14px/1.05 var(--round);white-space:nowrap}
 .brand b{display:block;font:600 10.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
 .prog{position:relative;flex:1;max-width:220px;height:28px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;box-shadow:2px 2px 0 var(--ink)}
-.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(-45deg,#c6f432 0 9px,#b2e01c 9px 18px);transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(-45deg,#ffd23f 0 9px,#ffb21f 9px 18px);transition:width .5s cubic-bezier(.3,1.4,.5,1)}
 .prog span{position:relative;display:block;text-align:center;font:600 13px/24px var(--round);white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .prog.bump{animation:bump .45s ease-out}
 @keyframes bump{35%{transform:scale(1.09)}}
@@ -70,7 +70,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--acc)}
 /* the build: stage + panel */
 #app{position:relative;height:100svh;padding-top:calc(var(--hud) + env(safe-area-inset-top));display:flex;flex-direction:column}
 .stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;
-  background:radial-gradient(ellipse 80% 70% at 50% 58%,#fff 0,#f4f2ed 52%,#e3e7ee 100%)}
+  background:radial-gradient(ellipse 60% 34% at 50% 104%,rgba(255,255,255,.75),transparent 70%),linear-gradient(#6cc4ff 0,#a7dcff 55%,#d9f2ff 100%)}
 .stage:active{cursor:grabbing}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .layer{position:absolute;inset:0;pointer-events:none}
@@ -94,7 +94,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--acc)}
 .pop.big{background:var(--yel);color:var(--ink)}
 @keyframes popup{0%{opacity:0;transform:translate(-50%,-10%) scale(.5)}20%{opacity:1;transform:translate(-50%,-90%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-280%) scale(1)}}
 
-.panel{flex:none;height:clamp(330px,48svh,470px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-top:2.5px solid var(--ink);border-radius:26px 26px 0 0;margin-top:-22px;position:relative;z-index:2;box-shadow:0 -4px 0 var(--paper2)}
+.panel{flex:none;height:clamp(330px,48svh,470px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-top:2.5px solid var(--ink);border-radius:26px 26px 0 0;margin-top:-22px;position:relative;z-index:2;box-shadow:0 -5px 0 rgba(29,28,33,.12)}
 .pin{max-width:540px;margin:0 auto;padding:14px 18px 0;min-height:100%;display:flex;flex-direction:column}
 .grow{flex:1}
 .kick{font:600 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin:4px 0 6px}
@@ -139,9 +139,9 @@ button.chip[aria-pressed="true"]{background:var(--yel)}
 .timer{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border:2.5px solid var(--ink);border-radius:18px;padding:12px 16px 16px;margin:0 0 12px;background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden;transition:background .3s}
 .timer b{display:block;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 5px}
 #tclock{display:block;font:600 54px/1 var(--round);font-variant-numeric:tabular-nums}
-.timer.focus{background:#ffd9c2}
+.timer.focus{background:#ffe27a}
 .timer.break{background:var(--mint)}
-.timer.paused{background:#ece9e2}
+.timer.paused{background:#e4eef8}
 .rd{font:600 13.5px/1.3 var(--round);color:var(--body2);text-align:right;padding-bottom:4px}
 .tbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(29,28,33,.1)}
 .tbar i{display:block;height:100%;width:0;background:var(--ink)}
@@ -308,15 +308,52 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px;margin:0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:40;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;font:600 15px var(--round);transition:.3s;pointer-events:none;box-shadow:4px 4px 0 var(--ink);max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
-.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));text-align:center;background:radial-gradient(circle,rgba(29,28,33,.13) 1.1px,transparent 1.6px) 0 0/22px 22px,var(--bg);transition:opacity .35s,visibility .35s}
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));text-align:center;background:radial-gradient(ellipse 70% 30% at 50% 100%,#e9f8ff,transparent 70%),linear-gradient(#5dbdff 0,#93d4ff 45%,#cdeeff 100%);transition:opacity .35s,visibility .35s}
+/* the shell order card */
+.avp{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--grape);border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px;margin:0 0 12px;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s;animation:grow .4s cubic-bezier(.3,1.7,.5,1)}
+.avp:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.avp img{width:58px;height:58px;display:block;border-radius:50%}
+.avp b{display:block;font:600 17px/1.15 var(--round)}
+.avp small{display:block;font-size:14px;line-height:1.35;margin:3px 0 8px;color:#2a2340}
+.avp i{display:inline-block;font:600 14.5px/1 var(--round);font-style:normal;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 12px;box-shadow:0 2px 0 var(--ink)}
+.shop{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;background:var(--grape)!important}
+.shop img{width:64px;height:64px;display:block;border-radius:50%}
+.shop b{font:600 18px/1.15 var(--round)}
+/* sky, clouds and sparkles behind the splash and the 3D desk */
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;display:block}
+.sky svg{display:block;width:100%;height:auto}
+.sky .c1{width:clamp(90px,22vw,170px);left:-2%;top:9%;animation:drift 26s ease-in-out infinite alternate}
+.sky .c2{width:clamp(70px,16vw,130px);right:3%;top:30%;animation:drift 21s ease-in-out -6s infinite alternate-reverse}
+.sky .c3{width:clamp(80px,19vw,150px);left:6%;bottom:12%;animation:drift 30s ease-in-out -12s infinite alternate}
+.sky .s1{width:30px;right:14%;top:13%;animation:twinkle 2.6s ease-in-out infinite}
+.sky .s2{width:22px;left:12%;top:40%;animation:twinkle 3.1s ease-in-out -1s infinite}
+.sky .s3{width:26px;right:9%;bottom:24%;animation:twinkle 2.8s ease-in-out -2s infinite}
+.sky .s4{width:18px;left:22%;top:20%;animation:twinkle 3.4s ease-in-out -.5s infinite}
+.stage .sky{z-index:0}.stage .sky .c1{top:7%}.stage .sky .c2{top:14%}.stage .sky .c3{display:none}.stage .sky .s1{top:6%;right:8%}.stage .sky .s2{top:22%;left:6%}
+#gl{z-index:1}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes twinkle{0%,100%{transform:scale(.7) rotate(0)}50%{transform:scale(1.15) rotate(20deg)}}
+/* the critter drawing blinks and twitches his ears */
+.critter .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s infinite}
+.critter .ear{transform-box:fill-box;transform-origin:50% 100%;animation:earw 3.8s ease-in-out infinite}
+.critter .ear.r{animation-delay:-1.9s}
+@keyframes blink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes earw{0%,68%,92%,100%{transform:rotate(0)}74%{transform:rotate(-10deg)}80%{transform:rotate(7deg)}86%{transform:rotate(-3deg)}}
+.sp-go{animation:nudge 3.4s ease-in-out 1.2s infinite}
+.sp-go:active{animation:none}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:rotate(-2.5deg) scale(1.04)}90%{transform:rotate(2.5deg) scale(1.04)}95%{transform:rotate(0) scale(1.02)}}
 .splash.gone{opacity:0;visibility:hidden;pointer-events:none}
 .sp-in{width:100%;max-width:620px;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4svh,20px)}
-.sp-t{font-size:clamp(46px,13.5vw,92px);line-height:.94}
+.sp-t{font-size:clamp(46px,13.5vw,92px);line-height:.98;color:#fff;font-weight:700;letter-spacing:0}
+.sp-t,.sp-t em{--o:.05em;text-shadow:var(--o) 0 0 var(--ink),calc(var(--o)*-1) 0 0 var(--ink),0 var(--o) 0 var(--ink),0 calc(var(--o)*-1) 0 var(--ink),calc(var(--o)*.72) calc(var(--o)*.72) 0 var(--ink),calc(var(--o)*-.72) calc(var(--o)*.72) 0 var(--ink),calc(var(--o)*.72) calc(var(--o)*-.72) 0 var(--ink),calc(var(--o)*-.72) calc(var(--o)*-.72) 0 var(--ink),0 .13em 0 var(--ink)}
+.sp-t em{color:var(--yel);display:inline-block;transform:rotate(-2.5deg)}
+.splash .lab{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:7px 14px;box-shadow:0 3px 0 var(--ink)}
 .sp-pic svg{display:block;height:clamp(150px,36svh,330px);width:auto;animation:sphop 2.4s ease-in-out infinite}
-@keyframes sphop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sphop{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-12px) scale(.98,1.02)}90%{transform:translateY(0) scale(1.03,.97)}}
 .sp-go{width:min(100%,380px);font-size:23px;padding:19px 24px;border-radius:18px;box-shadow:0 5px 0 var(--ink)}
 html.sp,html.sp body{overflow:hidden}
-@media (prefers-reduced-motion:reduce){.sp-pic svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.sp-pic svg,.sky i,.sp-go,.critter .eyes,.critter .ears{animation:none!important}}
 
 @media (min-width:900px) and (min-aspect-ratio:11/10){
   #app{flex-direction:row}
@@ -335,10 +372,11 @@ html.sp,html.sp body{overflow:hidden}
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="splash" id="splash">
+  <div class="sky" aria-hidden="true"><i class="c1"><svg viewBox="0 0 124 62"><path d="M26 56 H100 A17 17 0 0 0 99 23 A24 24 0 0 0 56 13 A19 19 0 0 0 25 29 A13.5 13.5 0 0 0 26 56 Z" fill="#fff" stroke="#1d1c21" stroke-width="3.5" stroke-linejoin="round"/></svg></i><i class="c2"><svg viewBox="0 0 124 62"><path d="M26 56 H100 A17 17 0 0 0 99 23 A24 24 0 0 0 56 13 A19 19 0 0 0 25 29 A13.5 13.5 0 0 0 26 56 Z" fill="#fff" stroke="#1d1c21" stroke-width="3.5" stroke-linejoin="round"/></svg></i><i class="c3"><svg viewBox="0 0 124 62"><path d="M26 56 H100 A17 17 0 0 0 99 23 A24 24 0 0 0 56 13 A19 19 0 0 0 25 29 A13.5 13.5 0 0 0 26 56 Z" fill="#fff" stroke="#1d1c21" stroke-width="3.5" stroke-linejoin="round"/></svg></i><i class="s1"><svg viewBox="0 0 24 24"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="#ffd23f" stroke="#1d1c21" stroke-width="1.8" stroke-linejoin="round"/></svg></i><i class="s2"><svg viewBox="0 0 24 24"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="#ffd23f" stroke="#1d1c21" stroke-width="1.8" stroke-linejoin="round"/></svg></i><i class="s3"><svg viewBox="0 0 24 24"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="#ffd23f" stroke="#1d1c21" stroke-width="1.8" stroke-linejoin="round"/></svg></i><i class="s4"><svg viewBox="0 0 24 24"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="#ffd23f" stroke="#1d1c21" stroke-width="1.8" stroke-linejoin="round"/></svg></i></div>
   <div class="sp-in">
     <p class="lab">AI, in my opinion · Edition 09</p>
     <h1 class="sp-t">Build a lil <em>desk buddy.</em></h1>
-    <div class="sp-pic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 300 368" role="img" aria-label="Tomo, a tomato desk buddy"><rect x="112" y="240" width="76" height="46" rx="14" fill="#fbf6ee" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><rect x="50" y="280" width="200" height="62" rx="24" fill="#fbf6ee" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><rect x="88" y="294" width="124" height="34" rx="17" fill="#ff3b2b" stroke="#1d1c21" stroke-width="4" stroke-linejoin="round"/><text x="150" y="317" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-weight="600" font-size="20" fill="#fbf6ee">Tomo</text><rect x="22" y="28" width="256" height="222" rx="100" ry="96" fill="#ff3b2b" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><rect x="66" y="78" width="168" height="144" rx="26" fill="#1d1c21"/><rect x="74" y="86" width="152" height="128" rx="18" fill="#fbf6ee"/><g transform="translate(74 92) scale(.5429 .5)"><circle cx="60" cy="158" r="9" fill="#ffb49a"/><circle cx="220" cy="158" r="9" fill="#ffb49a"/><circle cx="140" cy="150" r="8" fill="#1d1c21"/><circle cx="140" cy="145" r="8" fill="#fbf6ee"/><rect x="75" y="66" width="40" height="70" rx="20" fill="#1d1c21"/><circle cx="88" cy="84" r="8" fill="#fff"/><circle cx="103" cy="114" r="4" fill="#fff"/><rect x="165" y="66" width="40" height="70" rx="20" fill="#1d1c21"/><circle cx="178" cy="84" r="8" fill="#fff"/><circle cx="193" cy="114" r="4" fill="#fff"/></g><ellipse cx="150" cy="16" rx="12" ry="30" fill="#52c46c" stroke="#1d1c21" stroke-width="5" stroke-linejoin="round" transform="rotate(-70 150 40)"/><ellipse cx="150" cy="16" rx="12" ry="30" fill="#52c46c" stroke="#1d1c21" stroke-width="5" stroke-linejoin="round" transform="rotate(-35 150 40)"/><ellipse cx="150" cy="16" rx="12" ry="30" fill="#52c46c" stroke="#1d1c21" stroke-width="5" stroke-linejoin="round" transform="rotate(0 150 40)"/><ellipse cx="150" cy="16" rx="12" ry="30" fill="#52c46c" stroke="#1d1c21" stroke-width="5" stroke-linejoin="round" transform="rotate(35 150 40)"/><ellipse cx="150" cy="16" rx="12" ry="30" fill="#52c46c" stroke="#1d1c21" stroke-width="5" stroke-linejoin="round" transform="rotate(70 150 40)"/><rect x="144" y="-6" width="12" height="26" rx="6" fill="#2f9e5a" stroke="#1d1c21" stroke-width="5" stroke-linejoin="round"/></svg></div>
+    <div class="sp-pic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 300 368" class="critter" role="img" aria-label="Tomo, a cat desk buddy"><path d="M190 300 C 246 306 270 272 262 238 C 258 222 268 210 280 218" fill="none" stroke="#1d1c21" stroke-width="31" stroke-linecap="round"/><path d="M190 300 C 246 306 270 272 262 238 C 258 222 268 210 280 218" fill="none" stroke="#ff8a2a" stroke-width="19" stroke-linecap="round"/><rect x="50" y="284" width="200" height="58" rx="24" fill="#fbf6ee" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><rect x="92" y="307" width="116" height="27" rx="13.5" fill="#ff8a2a" stroke="#1d1c21" stroke-width="4" stroke-linejoin="round"/><text x="150" y="326.5" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-weight="600" font-size="17" fill="#fbf6ee">Tomo</text><ellipse cx="102" cy="256" rx="16" ry="25" transform="rotate(20 102 256)" fill="#ff8a2a" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><ellipse cx="198" cy="256" rx="16" ry="25" transform="rotate(-20 198 256)" fill="#ff8a2a" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><rect x="104" y="226" width="92" height="72" rx="26" fill="#ff8a2a" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><ellipse cx="150" cy="264" rx="27" ry="22" fill="#fbf6ee" stroke="#1d1c21" stroke-width="4"/><ellipse cx="124" cy="291" rx="22" ry="12" fill="#ff8a2a" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><ellipse cx="176" cy="291" rx="22" ry="12" fill="#ff8a2a" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><g class="ear l"><path d="M40 104 L66 -2 L124 44 Z" fill="#ff8a2a" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><path d="M64 76 L74 22 L104 46 Z" fill="rgba(255,255,255,.4)"/></g><g class="ear r"><path d="M260 104 L234 -2 L176 44 Z" fill="#ff8a2a" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><path d="M236 76 L226 22 L196 46 Z" fill="rgba(255,255,255,.4)"/></g><rect x="22" y="28" width="256" height="222" rx="100" ry="96" fill="#ff8a2a" stroke="#1d1c21" stroke-width="6" stroke-linejoin="round"/><rect x="66" y="78" width="168" height="144" rx="26" fill="#1d1c21"/><rect x="74" y="86" width="152" height="128" rx="18" fill="#fbf6ee"/><g transform="translate(74 92) scale(.5429 .5)"><circle cx="60" cy="158" r="9" fill="#ffb49a"/><circle cx="220" cy="158" r="9" fill="#ffb49a"/><circle cx="131" cy="150" r="7" fill="#1d1c21"/><circle cx="131" cy="146" r="7" fill="#fbf6ee"/><circle cx="149" cy="150" r="7" fill="#1d1c21"/><circle cx="149" cy="146" r="7" fill="#fbf6ee"/><path d="M134 136 H146 L140 142 Z" fill="#1d1c21"/><path d="M14 141 L46 148 M14 161 L46 156 M266 141 L234 148 M266 161 L234 156" stroke="#1d1c21" stroke-width="3" stroke-linecap="round"/><g class="eyes"><rect x="75" y="66" width="40" height="70" rx="20" fill="#1d1c21"/><circle cx="88" cy="84" r="8" fill="#fff"/><circle cx="103" cy="114" r="4" fill="#fff"/><rect x="165" y="66" width="40" height="70" rx="20" fill="#1d1c21"/><circle cx="178" cy="84" r="8" fill="#fff"/><circle cx="193" cy="114" r="4" fill="#fff"/></g></g></svg></div>
     <button class="btn sp-go" id="read" type="button">Read edition 09</button>
   </div>
 </div>
@@ -358,6 +396,7 @@ html.sp,html.sp body{overflow:hidden}
 
 <section id="app" class="cover" aria-label="Build a desk buddy">
   <div class="stage" id="stage">
+    <div class="sky" aria-hidden="true"><i class="c1"><svg viewBox="0 0 124 62"><path d="M26 56 H100 A17 17 0 0 0 99 23 A24 24 0 0 0 56 13 A19 19 0 0 0 25 29 A13.5 13.5 0 0 0 26 56 Z" fill="#fff" stroke="#1d1c21" stroke-width="3.5" stroke-linejoin="round"/></svg></i><i class="c2"><svg viewBox="0 0 124 62"><path d="M26 56 H100 A17 17 0 0 0 99 23 A24 24 0 0 0 56 13 A19 19 0 0 0 25 29 A13.5 13.5 0 0 0 26 56 Z" fill="#fff" stroke="#1d1c21" stroke-width="3.5" stroke-linejoin="round"/></svg></i><i class="c3"><svg viewBox="0 0 124 62"><path d="M26 56 H100 A17 17 0 0 0 99 23 A24 24 0 0 0 56 13 A19 19 0 0 0 25 29 A13.5 13.5 0 0 0 26 56 Z" fill="#fff" stroke="#1d1c21" stroke-width="3.5" stroke-linejoin="round"/></svg></i><i class="s1 st"><svg viewBox="0 0 24 24"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="#ffd23f" stroke="#1d1c21" stroke-width="1.8" stroke-linejoin="round"/></svg></i><i class="s2"><svg viewBox="0 0 24 24"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="#ffd23f" stroke="#1d1c21" stroke-width="1.8" stroke-linejoin="round"/></svg></i></div>
     <canvas id="gl" aria-label="Your desk buddy, built step by step in 3D"></canvas>
     <div class="layer" id="layer">
       <div class="bub" id="bub" hidden></div>
@@ -393,6 +432,7 @@ html.sp,html.sp body{overflow:hidden}
       <span class="tbar"><i id="tbarf"></i></span>
     </div>
     <div class="learn" id="learn" hidden></div>
+    <a class="avp" id="avp" href="https://www.alienvsprinter.com/#order" target="_blank" rel="noopener" hidden><img src="assets/avp-logo.webp" alt="" width="64" height="64" decoding="async"><span><b>No 3D printer? Get my shell printed.</b><small>Alien vs Printer in Tampa does custom 3D prints. Start an order for my shell.</small><i>Order my shell ↗</i></span></a>
     <div class="phone" id="phone" hidden>
       <div id="phonepic"></div>
       <div><b>Keep me on your phone</b><p>Open me as a phone timer. Add me to your home screen and I open like an app.</p><a class="btn sm" id="phonel" href="timer.html" target="_blank" rel="noopener">Open my phone timer ↗</a></div>
@@ -503,11 +543,12 @@ html.sp,html.sp body{overflow:hidden}
       <p>Everything from the build, in one place. Most of these parts come with their pins attached. If yours don't, that's the one bit of soldering.</p>
       <ul class="parts" id="parts"></ul>
       <div class="shop">
-        <b>No 3D printer?</b>
+        <img src="assets/avp-logo.webp" alt="" width="64" height="64" decoding="async">
+        <div><b>No 3D printer? Get his shell printed.</b>
         <p>Alien vs Printer in Tampa does custom 3D printing. Start a custom order and tell them about your buddy. You can also build his shell from LEGO or any small box.</p>
-        <a class="btn sm" href="https://www.alienvsprinter.com/#order" target="_blank" rel="noopener">Start a custom order ↗</a>
+        <a class="btn sm" href="https://www.alienvsprinter.com/#order" target="_blank" rel="noopener">Order his shell from Alien vs Printer ↗</a></div>
       </div>
-      <details class="dt" open>
+      <details class="dt">
         <summary>Where every wire goes</summary>
         <div style="padding:0 13px 8px">
           <table class="wires" id="wtable"></table>
@@ -527,6 +568,17 @@ html.sp,html.sp body{overflow:hidden}
         </div>
       </details>
       <details class="dt">
+        <summary>If something's off</summary>
+        <div style="padding:12px 13px 4px">
+          <ul class="tips">
+            <li><b>The screen stays blank.</b> Check SCL and SDA first. Some screens print SCK and MOSI instead, and they're the same wires.</li>
+            <li><b>No port shows up.</b> Try another USB cable. Some cables only charge.</li>
+            <li><b>He only plays one note.</b> You might have an active buzzer. He needs a passive one, which can play any note.</li>
+            <li><b>Taps act up.</b> The touch sensor sets itself up the moment it gets power, so keep your hands off his face while you plug him in.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="dt">
         <summary>The code</summary>
         <pre class="code" id="code2"></pre>
       </details>
@@ -534,28 +586,9 @@ html.sp,html.sp body{overflow:hidden}
       <p class="tiny" style="margin:12px 0 0">I checked that this code compiles for the ESP32 Dev Module.</p>
     </div>
 
-    <div class="sec box">
-      <p class="lab">If something's off</p>
-      <h3>Little fixes</h3>
-      <ul class="tips">
-        <li><b>The screen stays blank.</b> Check SCL and SDA first. Some screens print SCK and MOSI instead, and they're the same wires.</li>
-        <li><b>No port shows up.</b> Try another USB cable. Some cables only charge.</li>
-        <li><b>He only plays one note.</b> You might have an active buzzer. He needs a passive one, which can play any note.</li>
-        <li><b>Taps act up.</b> The touch sensor sets itself up the moment it gets power, so keep your hands off his face while you plug him in.</li>
-      </ul>
-    </div>
-
     <section class="sec box" id="stack">
       <p class="lab">New every edition</p>
       <h2>My stack, <em>by the numbers.</em></h2>
-      <div class="stats">
-        <div><b>37,121</b><span>prompts I've typed since April 2023</span></div>
-        <div><b>10</b><span>AI tools I've used to type them</span></div>
-        <div><b>1,600+</b><span>hours working with AI</span></div>
-      </div>
-      <h4 class="sh">Where my prompts go</h4>
-      <div class="bars" id="bars" role="list" aria-label="Prompts by platform"></div>
-      <p class="tiny">Counted from my own chat history. Updated December 2026.</p>
       <h4 class="sh">Who did what, the last 14 days</h4>
       <ul class="who" id="who"></ul>
       <h4 class="sh">New in my stack, the last 14 days</h4>
@@ -571,18 +604,9 @@ html.sp,html.sp body{overflow:hidden}
       <p>Anthropic's Claude Corps places early-career builders inside US nonprofits for a year, building AI tools with the teams there. It pays an $85,000 salary for the year.</p>
       <ul>
         <li><b>Apply by</b>Feb 28, 2027</li>
-        <li><b>Who it's for</b>Early-career people who can work in the US without visa sponsorship and are open to moving for the year.</li>
-        <li><b>Before you apply</b>Take two free courses: AI Fluency and Claude 101.</li>
       </ul>
       <a class="btn" href="https://www.anthropic.com/claude-corps" target="_blank" rel="noopener">See Claude Corps ↗</a>
     </section>
-
-    <div class="sec box cam">
-      <p class="lab">Level up</p>
-      <h3>Give him <em>eyes that see.</em></h3>
-      <p>Swap his brain for an ESP32-S3 camera board and he could notice when you sit down, then pause the timer when you walk away. Espressif's free ESP-WHO library finds faces on the board itself. Nothing goes to the cloud, so it never uses up your AI credits.</p>
-      <p class="tiny" style="margin:0">Want this as a future build? <a href="https://ig.me/m/_simisim" target="_blank" rel="noopener">Tell me</a>.</p>
-    </div>
 
     <div class="sec box labhero" id="lab">
       <video id="labvid" src="assets/lab-loop.mp4" poster="assets/lab-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="An Arduino Uno in my robotics lab turns, flips to its back and turns again"></video>
@@ -592,21 +616,7 @@ html.sp,html.sp body{overflow:hidden}
         <p>The ESP32 you just wired lives in my robotics lab in 3D. Spin it, flip it over and tap any pin to see what it does. There are eight real boards in there, and it all runs on your phone.</p>
         <a class="btn lime" href="https://simibharaj.me/robotics-lab/#/explore/esp32" target="_blank" rel="noopener">Explore the ESP32 in my lab ↗</a>
         <a class="btn" href="https://simibharaj.me/robotics-lab/" target="_blank" rel="noopener">Open my robotics lab ↗</a>
-        <p class="lab" style="margin:16px 0 0">Or jump to a board</p>
-        <div class="boards">
-          <a href="https://simibharaj.me/robotics-lab/#/explore/mega" target="_blank" rel="noopener"><img src="assets/boards/mega.webp" alt="Arduino Mega" loading="lazy"><span>Mega</span></a>
-          <a href="https://simibharaj.me/robotics-lab/#/explore/pi4" target="_blank" rel="noopener"><img src="assets/boards/pi4.webp" alt="Raspberry Pi 4" loading="lazy"><span>Pi 4</span></a>
-          <a href="https://simibharaj.me/robotics-lab/#/explore/nano" target="_blank" rel="noopener"><img src="assets/boards/nano.webp" alt="Arduino Nano" loading="lazy"><span>Nano</span></a>
-          <a href="https://simibharaj.me/robotics-lab/#/explore/pico" target="_blank" rel="noopener"><img src="assets/boards/pico.webp" alt="Raspberry Pi Pico" loading="lazy"><span>Pico</span></a>
-        </div>
       </div>
-    </div>
-
-    <div class="sec box study">
-      <p class="lab">For you</p>
-      <h3>Studying for something?</h3>
-      <p>Tell me what it is and I'll build you something like this to practice on.</p>
-      <a class="btn" href="https://ig.me/m/_simisim" target="_blank" rel="noopener">Message me ↗</a>
     </div>
 
     <div class="sec box ad">
@@ -618,16 +628,7 @@ html.sp,html.sp body{overflow:hidden}
 
     <div class="sec dest">
       <a class="btn blue" href="https://aiimo.substack.com/subscribe" target="_blank" rel="noopener">Subscribe to the newsletter</a>
-      <a class="btn lime" href="https://simibharaj.me/robotics-lab/" target="_blank" rel="noopener">Open my robotics lab</a>
       <a class="btn white" href="https://simibharaj.me/" target="_blank" rel="noopener">See my work</a>
-    </div>
-
-    <div class="sec box">
-      <a class="essay" href="https://aiimo.substack.com/p/will-ai-end-or-save-humanity" target="_blank" rel="noopener">
-        <p class="lab">My latest essay</p>
-        <b>Everyone's scared AI will end humanity. What if it's what keeps us alive?</b>
-        <span>Read it ↗</span>
-      </a>
     </div>
 
     <div class="soc">
@@ -694,7 +695,7 @@ const notes = (x,y,n) => { if(reduce) return; for(let i=0;i<(n||6);i++){ const a
 const stepFx = () => { cx.clearRect(0,0,innerWidth,innerHeight); pts = pts.filter(p => p.l > 0); for(const p of pts){ p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .97; p.r += p.vr; p.l -= .018; cx.globalAlpha = Math.max(0,p.l); cx.fillStyle = p.c; cx.strokeStyle = '#1d1c21'; cx.lineWidth = 1.6; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); if(p.k === 'sq'){ cx.fillRect(-p.s/2,-p.s*.3,p.s,p.s*.6); cx.strokeRect(-p.s/2,-p.s*.3,p.s,p.s*.6) } else if(p.k === 'star'){ starPath(cx,p.s*1.2); cx.fill(); cx.stroke() } else if(p.k === 'note'){ drawNote(cx,p.s) } else { cx.beginPath(); cx.arc(0,0,p.s*.28,0,7); cx.fill(); cx.stroke() } cx.restore() } cx.globalAlpha = 1; pRaf = pts.length ? requestAnimationFrame(stepFx) : 0 };
 
 /* ---------- his code ---------- */
-const LOOK = {kind:'tomato', color:KINDS.tomato.c, name:'Tomo', min:25, brk:5};
+const LOOK = {kind:'cat', color:KINDS.cat.c, name:'Tomo', min:25, brk:5};
 const MOUTH = {
   tomato: `void mouth() {                 // a little smile
   face.fillCircle(140, 150, 8, INK);
@@ -928,13 +929,13 @@ const PARTS = {
   rails:{n:'Power rails', t:'<b>Breadboard rails.</b> My brain has one 3.3 volt pin, and my screen and touch sensor both need it. The rail lets them share.', say:'power sharing!'},
   wires:{n:'Wires', t:'<b>Jumper wires.</b> Female ends push onto pins. Male ends go into the rail.', say:'noodles!'}
 };
-const POMO = '<b>This is the pomodoro method.</b> Focus for one short block, take a short break, then go again. It\'s named after a tomato shaped kitchen timer, which is why the first buddy was a tomato.';
+const POMO = '<b>This is the pomodoro method.</b> Focus for one short block, take a short break, then go again. It\'s named after a tomato shaped kitchen timer, which is why one of the critters is a tomato.';
 const ST = [
-  {k:'cover', kick:'AI, in my opinion · Edition 09 · Dec 15, 2026', t:'Meet <em>Tomo.</em>', p:"He's a focus timer that lives on your desk. Tap his face to start, and he tells you when to take a break. You'll wire him up in 3D, then make him a tomato, a cat, a bear, a frog or a robot.", say:"hi! I'm Tomo"},
+  {k:'cover', kick:'AI, in my opinion · Edition 09 · Dec 15, 2026', t:'Meet <em>Tomo.</em>', p:"He's a focus timer that lives on your desk. Tap his face to start, and he tells you when to take a break. You'll wire him up in 3D, then make him a cat, a bear, a frog, a robot or a tomato.", say:"hi! I'm Tomo"},
   {k:'parts', nav:'Parts', t:'Meet my <em>parts.</em>', p:'Six things make me. Tap one to say hi.', next:'Next: wire my face', say:'take a look!'},
   {k:'face', nav:'Face', t:'Give me a <em>face.</em>', p:'Keep the USB cable unplugged while you wire. Press the yellow buttons to plug in each wire. Ten wires and I wake up.', next:'Next: give me a voice', say:'wire my face!', doneP:"Hi!! My brain draws these eyes one pixel at a time.", learn:'<b>You just learned SPI.</b> My screen gets its picture one bit at a time over two wires: a clock that ticks and a data line. Lots of screens and sensors talk this way.', sticker:'Face unlocked!'},
   {k:'touch', nav:'Voice', t:'Taps and <em>beeps.</em>', p:'Five more wires. A touch sensor so I can feel your tap, and a buzzer so I can beep back.', next:'Next: build my body', say:'almost there', doneP:'Now test my sensor and see what happens.', learn:'<b>You just learned inputs and outputs.</b> The sensor is an input: it tells my brain something. The buzzer is an output: my brain makes it do something.', sticker:'Voice unlocked!'},
-  {k:'body', nav:'Body', t:'Give me a <em>body.</em>', p:'Everything tucks inside me. My brain and buzzer sit in the base. The screen becomes my face, with the touch sensor hiding right under it.', next:'Next: make me yours', say:'', doneP:"No 3D printer? Build my shell from LEGO or a small box, or order a print from the build sheet below. Leave my wires a little loose.", sticker:'Body unlocked!'},
+  {k:'body', nav:'Body', t:'Give me a <em>body.</em>', p:'Everything tucks inside me. My brain and buzzer sit in the base. The screen becomes my face, with the touch sensor hiding right under it.', next:'Next: make me yours', say:'', doneP:"I'm all snapped together. Leave my wires a little loose so nothing pulls.", sticker:'Body unlocked!'},
   {k:'yours', nav:'Yours', t:'Make me <em>yours.</em>', p:'Pick what I am, my color and my name. My real code changes as you go.', next:'Next: start my timer', say:'ooh I love it'},
   {k:'focus', nav:'Timer', t:'Tap my <em>face.</em>', p:'', say:'tap my face to start!'}
 ];
@@ -1019,7 +1020,7 @@ const show = i => {
   $('pbox').hidden = s.k !== 'parts';
   $('wc').hidden = !WIRES[s.k];
   $('ybox').hidden = s.k !== 'yours';
-  $('timer').hidden = s.k !== 'focus'; $('phone').hidden = s.k !== 'focus';
+  $('timer').hidden = s.k !== 'focus'; $('phone').hidden = s.k !== 'focus'; $('avp').hidden = s.k !== 'body' && s.k !== 'focus';
   $('learn').hidden = true;
   if(V){ V.view(s.k); V.target(null); V.say(s.say, s.k === 'focus' ? 5000 : 3000) }
   if(WIRES[s.k]) paintWire();
@@ -1202,12 +1203,6 @@ paintKinds(); paintSws();
 const TEAM = [['ChatGPT','robot','#3a3740'],['Codex','robot','#7a5cff'],['Claude','cat','#ff8a2a'],['Claude Code','cat','#ffc93c'],['Polar','bear','#efe6d6'],['Grok','frog','#4cbf6b'],['7 Grok bots','frog','#3d8bff'],['Dot','tomato','#ff3b2b']];
 $('team').innerHTML = TEAM.map(([n,k,c]) => '<div>' + buddySVG(k, c, '', {crop:true, face:true}) + n + '</div>').join('');
 
-/* stack, by the numbers */
-const PROMPTS = [['ChatGPT',23304],['Claude',5202],['Gemini',3323],['Polar',2820],['Codex',714],['Perplexity',598],['Google AI Mode',456],['Grok',334],['Claude Code',267],['DeepSeek',103]];
-{
-  const total = PROMPTS.reduce((a,[,v]) => a + v, 0), max = PROMPTS[0][1];
-  $('bars').innerHTML = PROMPTS.map(([n,v]) => { const sh = v/total*100; return '<div class="bar" role="listitem" title="' + n + ': ' + v.toLocaleString('en-US') + ' prompts, ' + sh.toFixed(1) + '% of the total"><span>' + n + '</span><span class="tr"><i style="width:' + (v/max*72).toFixed(2) + '%"></i><em>' + v.toLocaleString('en-US') + ' <small>' + (sh >= 1 ? Math.round(sh) : '<1') + '%</small></em></span></div>' }).join('');
-}
 const WHO = [
   ['Claude Code','https://claude.com/product/claude-code','cat','#ffc93c','Built this edition with me, from the 3D to the code that runs on the real board.'],
   ['Claude','https://claude.ai','cat','#ff8a2a','Wrote 102 image descriptions for my site and put my AI numbers live.'],
@@ -1258,41 +1253,45 @@ show(0);
 addEventListener('aiimo:read', () => { audio(); sfx.pop(); if(V){ V.happy(1200); V.say("hi! I'm Tomo", 2600) } });
 
 /* ---------- 3D ---------- */
-let THREE = null, RoomEnvironment = null;
-try { THREE = await import('./assets/three/three.module.min.js'); ({ RoomEnvironment } = await import('./assets/three/room.js')) } catch(e) { console.warn('3D off:', e && e.message) }
+let THREE = null, OutlineEffect = null;
+try { THREE = await import('./assets/three/three.module.min.js'); ({ OutlineEffect } = await import('./assets/three/OutlineEffect.js')) } catch(e) { console.warn('3D off:', e && e.message) }
 try { if(!THREE) throw new Error('no three'); V = initScene(); V.look(); show(S.i) } catch(e) { console.warn('3D off:', e && e.message); V = null; document.body.classList.add('nogl'); $('flat').hidden = false; $('flatpic').innerHTML = buddySVG(LOOK.kind, LOOK.color, LOOK.name, {face:true}); $('gl').hidden = true; $('drag').hidden = true }
 
 function initScene(){
   const stage = $('stage'), canvas = $('gl'), tagEl = $('tag'), bubEl = $('bub'), layer = $('layer');
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+  // sticker style: flat toon shading and an ink outline, the same look as the drawings
+  const ink = new OutlineEffect(renderer, {defaultThickness:.0062, defaultColor:[.012,.011,.015], defaultKeepAlive:true});
   const scene = new THREE.Scene();
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .7;
   const cam = new THREE.PerspectiveCamera(30, 1, .1, 300);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.35); sun.position.set(5, 14, 9); scene.add(sun);
-  const rim = new THREE.DirectionalLight(0xdbe6ff, .55); rim.position.set(-9, 6, -6); scene.add(rim);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xe6e2da, .8));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(5, 14, 9); scene.add(sun);
+  const rim = new THREE.DirectionalLight(0xdff1ff, .35); rim.position.set(-9, 6, -6); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8ecff, 1.25));
   const world = new THREE.Group(); scene.add(world);
   const V3 = (x,y,z) => new THREE.Vector3(x,y,z);
+  const mkS = (r, m, x, y, z) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), m); o.position.set(x, y, z); return o };
   const ctex = (w,h,draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'),w,h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t };
   const rrPath = (c,x,y,w,h,r) => { c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath() };
   const easeOutBack = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(t-1,3) + c1*Math.pow(t-1,2) };
   const bounce = t => { const n = 7.5625, d = 2.75; if(t < 1/d) return n*t*t; if(t < 2/d) return n*(t -= 1.5/d)*t + .75; if(t < 2.5/d) return n*(t -= 2.25/d)*t + .9375; return n*(t -= 2.625/d)*t + .984375 };
   const easeIO = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2;
+  const gmap = new THREE.DataTexture(new Uint8Array([168,168,168,255, 222,222,222,255, 255,255,255,255]), 3, 1, THREE.RGBAFormat); gmap.minFilter = gmap.magFilter = THREE.NearestFilter; gmap.needsUpdate = true;
+  const Toon = (o = {}) => { const {roughness, metalness, clearcoat, clearcoatRoughness, sheen, sheenColor, ...q} = o; return new THREE.MeshToonMaterial({gradientMap:gmap, ...q}) };
   const M = {
-    shell: new THREE.MeshPhysicalMaterial({color:0xfbf3ea, roughness:.5, clearcoat:.35, clearcoatRoughness:.45}),
-    head: new THREE.MeshPhysicalMaterial({color:0xff3b2b, roughness:.3, clearcoat:1, clearcoatRoughness:.12, sheen:.3, sheenColor:new THREE.Color(0xffc0b0)}),
-    tint: new THREE.MeshStandardMaterial({color:0xffffff, roughness:.5}),
-    leaf: new THREE.MeshPhysicalMaterial({color:0x52c46c, roughness:.45, clearcoat:.5}),
-    stem: new THREE.MeshPhysicalMaterial({color:0x2f9e5a, roughness:.5, clearcoat:.3}),
-    black: new THREE.MeshPhysicalMaterial({color:0x1d1c21, roughness:.25, clearcoat:1}),
-    pcb: new THREE.MeshStandardMaterial({color:0x1d2433, roughness:.55}),
-    plug: new THREE.MeshStandardMaterial({color:0x26252b, roughness:.45}),
-    gold: new THREE.MeshStandardMaterial({color:0xe7c06a, roughness:.3, metalness:.8}),
-    red: new THREE.MeshStandardMaterial({color:0xd8402f, roughness:.5}),
-    yel: new THREE.MeshPhysicalMaterial({color:0xffd23f, roughness:.3, clearcoat:.8}),
-    steel: new THREE.MeshStandardMaterial({color:0xb8bcc6, roughness:.35, metalness:.5})
+    shell: Toon({color:0xfbf3ea, roughness:.5, clearcoat:.35, clearcoatRoughness:.45}),
+    head: Toon({color:0xff3b2b, roughness:.3, clearcoat:1, clearcoatRoughness:.12, sheen:.3, sheenColor:new THREE.Color(0xffc0b0)}),
+    tint: Toon({color:0xffffff, roughness:.5}),
+    leaf: Toon({color:0x52c46c, roughness:.45, clearcoat:.5}),
+    stem: Toon({color:0x2f9e5a, roughness:.5, clearcoat:.3}),
+    black: Toon({color:0x1d1c21, roughness:.25, clearcoat:1}),
+    pcb: Toon({color:0x1d2433, roughness:.55}),
+    plug: Toon({color:0x26252b, roughness:.45}),
+    gold: Toon({color:0xe7c06a, roughness:.3, metalness:.8}),
+    red: Toon({color:0xd8402f, roughness:.5}),
+    yel: Toon({color:0xffd23f, roughness:.3, clearcoat:.8}),
+    steel: Toon({color:0xb8bcc6, roughness:.35, metalness:.5})
   };
   const shTex = ctex(128,128,(x,w) => { const g = x.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2); g.addColorStop(0,'rgba(30,28,40,.32)'); g.addColorStop(.55,'rgba(30,28,40,.11)'); g.addColorStop(1,'rgba(30,28,40,0)'); x.fillStyle = g; x.fillRect(0,0,w,w) });
   const blob = (parent,w,d,x,z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,d), new THREE.MeshBasicMaterial({map:shTex, transparent:true, depthWrite:false})); m.rotation.x = -Math.PI/2; m.position.set(x,.03,z); parent.add(m); return m };
@@ -1301,7 +1300,7 @@ function initScene(){
   const MW = 15.6, MD = 11.2;
   const matTex = ctex(1248,896,(c,w,h) => {
     const u = w/MW;
-    c.clearRect(0,0,w,h); rrPath(c,4,4,w-8,h-8,46); c.fillStyle = '#3f8a5e'; c.fill(); c.save(); c.clip();
+    c.clearRect(0,0,w,h); rrPath(c,4,4,w-8,h-8,46); c.fillStyle = '#6fd6a8'; c.fill(); c.save(); c.clip();
     c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.5;
     for(let x = u*.8; x < w; x += u*.5){ c.globalAlpha = Math.round((x-u*.8)/(u*.5)) % 2 ? .45 : 1; c.beginPath(); c.moveTo(x,0); c.lineTo(x,h); c.stroke() }
     for(let y = u*.8; y < h; y += u*.5){ c.globalAlpha = Math.round((y-u*.8)/(u*.5)) % 2 ? .45 : 1; c.beginPath(); c.moveTo(0,y); c.lineTo(w,y); c.stroke() }
@@ -1310,7 +1309,7 @@ function initScene(){
     c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.beginPath(); c.moveTo(w*.08,h*.92); c.lineTo(w*.92,h*.92); c.stroke();
     c.restore();
   });
-  const mat = new THREE.Mesh(new THREE.PlaneGeometry(MW,MD), new THREE.MeshStandardMaterial({map:matTex, transparent:true, roughness:.85, alphaTest:.5}));
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(MW,MD), Toon({map:matTex, transparent:true, roughness:.85, alphaTest:.5}));
   mat.rotation.x = -Math.PI/2; mat.position.set(0,0,.2); world.add(mat);
 
   /* ---------- the bench ---------- */
@@ -1322,7 +1321,7 @@ function initScene(){
   blob(esp, BW*1.3, BD*1.5, 0, BZ);
   const slab = new THREE.Mesh(new THREE.BoxGeometry(BW*.96,.12,BD*.86), M.pcb); slab.position.set(0,.19,BZ); esp.add(slab);
   const etex = new THREE.TextureLoader().load('assets/boards/esp32.webp'); etex.colorSpace = THREE.SRGBColorSpace; etex.anisotropy = 8;
-  const etop = new THREE.Mesh(new THREE.PlaneGeometry(BW,BD), new THREE.MeshStandardMaterial({map:etex, transparent:true, alphaTest:.4, roughness:.5, metalness:.1}));
+  const etop = new THREE.Mesh(new THREE.PlaneGeometry(BW,BD), Toon({map:etex, transparent:true, alphaTest:.4, roughness:.5, metalness:.1}));
   etop.rotation.set(-Math.PI/2, 0, Math.PI); etop.position.set(0,.26,BZ); esp.add(etop);
   const PIN = {'27':[331,33],'25':[408,33],'GNDt':[216,34],'3V3':[714,29],'18':[408,402],'23':[676,398],'15':[140,404],'2':[178,403],'4':[255,402]};
   const espPin = k => V3(-(PIN[k][0]/825-.5)*BW, .27, BZ - (PIN[k][1]/436-.5)*BD);
@@ -1331,7 +1330,7 @@ function initScene(){
   const rails = new THREE.Group(); bench.add(rails); parts.rails = rails;
   const RZ = 3.15, holeX = k => -3.3 + k*.3, rowZ = s => s === '+' ? RZ - .27 : RZ + .27;
   blob(rails, 8.4, 2.2, 0, RZ);
-  const rbox = new THREE.Mesh(new THREE.BoxGeometry(7.4,.28,1.25), new THREE.MeshStandardMaterial({color:0xfdfbf8, roughness:.7})); rbox.position.set(0,.14,RZ); rails.add(rbox);
+  const rbox = new THREE.Mesh(new THREE.BoxGeometry(7.4,.28,1.25), Toon({color:0xfdfbf8, roughness:.7})); rbox.position.set(0,.14,RZ); rails.add(rbox);
   const rtex = ctex(1184,200,(c,w,h) => {
     const u = w/7.4; c.fillStyle = '#fdfbf8'; c.fillRect(0,0,w,h);
     c.fillStyle = '#e8423a'; c.fillRect(0,h/2 - .52*u, w, 5); c.fillStyle = '#2f6bff'; c.fillRect(0,h/2 + .52*u - 5, w, 5);
@@ -1341,7 +1340,7 @@ function initScene(){
     c.fillStyle = '#e8423a'; c.fillText('+', 22, h/2 - .27*u); c.fillText('+', w-22, h/2 - .27*u);
     c.fillStyle = '#2f6bff'; c.fillText('−', 22, h/2 + .27*u); c.fillText('−', w-22, h/2 + .27*u);
   });
-  const rtop = new THREE.Mesh(new THREE.PlaneGeometry(7.4,1.25), new THREE.MeshStandardMaterial({map:rtex, roughness:.7})); rtop.rotation.x = -Math.PI/2; rtop.position.set(0,.285,RZ); rails.add(rtop);
+  const rtop = new THREE.Mesh(new THREE.PlaneGeometry(7.4,1.25), Toon({map:rtex, roughness:.7})); rtop.rotation.x = -Math.PI/2; rtop.position.set(0,.285,RZ); rails.add(rtop);
   const railPt = (s,k) => V3(holeX(k), .29, rowZ(s));
 
   // the face: one screen, drawn like the code draws it (2x)
@@ -1366,7 +1365,7 @@ function initScene(){
   blob(bz, 2.8, 2.8, 0, 0);
   const bpcb = new THREE.Mesh(new THREE.BoxGeometry(1.7,.1,1.7), M.pcb); bpcb.position.y = .22; bz.add(bpcb);
   const btex = ctex(340,340,(c,w,h) => { c.fillStyle = '#1d2433'; c.fillRect(0,0,w,h); c.fillStyle = '#fff'; c.font = '700 46px "JetBrains Mono", monospace'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('+', 18, h/2 - .2*(h/1.7)); c.fillText('−', 18, h/2 + .2*(h/1.7)) });
-  const btop = new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7), new THREE.MeshStandardMaterial({map:btex, roughness:.5})); btop.rotation.x = -Math.PI/2; btop.position.y = .275; bz.add(btop);
+  const btop = new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7), Toon({map:btex, roughness:.5})); btop.rotation.x = -Math.PI/2; btop.position.y = .275; bz.add(btop);
   const bcan = new THREE.Group(); bcan.position.set(.2,.28,0); bz.add(bcan);
   const bbody = new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.5,40), M.black); bbody.position.y = .25; bcan.add(bbody);
   const bhole = new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.02,20), new THREE.MeshBasicMaterial({color:0x0c0b0e})); bhole.position.y = .51; bcan.add(bhole);
@@ -1383,14 +1382,14 @@ function initScene(){
     c.fillStyle = '#fff'; c.font = '700 30px "JetBrains Mono", monospace'; c.textAlign = 'center'; c.fillText('TTP223', w*.42, h*.86);
     c.textAlign = 'right'; c.font = '700 24px "JetBrains Mono", monospace'; ['GND','VCC','I/O'].forEach((t,i) => c.fillText(t, w-38, h*.5 + (i-1)*.35*(h/2.0) + 8));
   });
-  const ttop = new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.0), new THREE.MeshStandardMaterial({map:ttex, roughness:.5})); ttop.rotation.x = -Math.PI/2; ttop.position.y = .275; tch.add(ttop);
+  const ttop = new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.0), Toon({map:ttex, roughness:.5})); ttop.rotation.x = -Math.PI/2; ttop.position.y = .275; tch.add(ttop);
   const tled = new THREE.Mesh(new THREE.SphereGeometry(.08,12,8), new THREE.MeshBasicMaterial({color:0x552222})); tled.position.set(-.55,.3,-.75); tch.add(tled);
   const TPZ = i => (i-1)*.35;
   for(let i = 0; i < 3; i++){ const p = new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.45,8), M.gold); p.rotation.z = Math.PI/2; p.position.set(1.05,.24,TPZ(i)); tch.add(p) }
 
   // a coil of spare wires
   const coil = new THREE.Group(); coil.position.set(-4.9, 0, -2.6); bench.add(coil); parts.wires = coil;
-  [[0x3cc8c8,0],[0x5ec8ff,.5],[0xffd23f,1.0],[0x7be3a8,1.5]].forEach(([c,a]) => { const t = new THREE.Mesh(new THREE.TorusGeometry(.8,.07,8,40), new THREE.MeshStandardMaterial({color:c, roughness:.45})); t.rotation.x = Math.PI/2 + .2; t.rotation.z = a; t.position.y = .12 + a*.05; coil.add(t) });
+  [[0x3cc8c8,0],[0x5ec8ff,.5],[0xffd23f,1.0],[0x7be3a8,1.5]].forEach(([c,a]) => { const t = new THREE.Mesh(new THREE.TorusGeometry(.8,.07,8,40), Toon({color:c, roughness:.45})); t.rotation.x = Math.PI/2 + .2; t.rotation.z = a; t.position.y = .12 + a*.05; coil.add(t) });
 
   bench.updateMatrixWorld(true);
   const W2 = (obj, v) => obj.localToWorld(v.clone()).sub(bench.position);
@@ -1413,7 +1412,7 @@ function initScene(){
   for(const w of ALLW){
     const a = pointOf(w.from), b = pointOf(w.to);
     const curve = wireGeo(a, b), geo = new THREE.TubeGeometry(curve, 90, .07, 8, false);
-    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:w.c, roughness:.42}));
+    const mesh = new THREE.Mesh(geo, Toon({color:w.c, roughness:.42}));
     geo.setDrawRange(0,0); mesh.visible = false; bench.add(mesh);
     const ghost = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color:w.c, transparent:true, opacity:.3, depthWrite:false})); ghost.visible = false; bench.add(ghost);
     const plugs = [];
@@ -1435,7 +1434,7 @@ function initScene(){
   const drawPlate = () => { nx.clearRect(0,0,560,84); rrPath(nx,4,4,552,76,36); nx.fillStyle = LOOK.color; nx.fill(); nx.lineWidth = 5; nx.strokeStyle = '#1d1c21'; nx.stroke(); nx.fillStyle = isLight(LOOK.color) ? '#1d1c21' : '#fbf6ee'; nx.font = '600 50px Fredoka, sans-serif'; nx.textAlign = 'center'; nx.textBaseline = 'middle'; nx.fillText(LOOK.name, 280, 46); ntex.needsUpdate = true };
   drawPlate(); if(document.fonts) document.fonts.ready.then(drawPlate);
   const PL = 1.25, rAt = y => 2.45 - .15*(y/.8);
-  const plate = new THREE.Mesh(new THREE.CylinderGeometry(rAt(.62)+.03, rAt(.18)+.03, .44, 40, 1, true, -PL/2, PL), new THREE.MeshStandardMaterial({map:ntex, transparent:true, alphaTest:.5, roughness:.45}));
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(rAt(.62)+.03, rAt(.18)+.03, .44, 40, 1, true, -PL/2, PL), Toon({map:ntex, transparent:true, alphaTest:.5, roughness:.45}));
   plate.position.y = .4; bud.add(plate);
   const pBrain = new THREE.Group(); bud.add(pBrain);
   const mini = new THREE.Mesh(new THREE.BoxGeometry(2.6,.1,1.37), M.pcb); pBrain.add(mini);
@@ -1446,10 +1445,18 @@ function initScene(){
   pBuzz.position.y = 1.0;
   const upper = new THREE.Group(); bud.add(upper);
   const pBody = new THREE.Group(); upper.add(pBody);
-  const bodyM = new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.25,2.2,56), M.shell); bodyM.position.y = 1.9; pBody.add(bodyM);
+  const bodyM = new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.25,2.2,56), M.head); bodyM.position.y = 1.9; pBody.add(bodyM);
   const arms = [];
-  [-1,1].forEach(s => { const g = new THREE.Group(); g.position.set(s*1.25, 2.45, 0); const a = new THREE.Mesh(new THREE.CapsuleGeometry(.34,1.0,8,18), M.shell); a.position.y = -.75; g.add(a); g.userData.s = s; pBody.add(g); arms.push(g) });
+  [-1,1].forEach(s => { const g = new THREE.Group(); g.position.set(s*1.25, 2.45, 0); const a = new THREE.Mesh(new THREE.CapsuleGeometry(.34,1.0,8,18), M.head); a.position.y = -.75; g.add(a); g.userData.s = s; pBody.add(g); arms.push(g) });
 
+  // a tummy, two little feet and, for some critters, a tail
+  const tum = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), M.shell); tum.scale.set(.72,.82,.3); tum.position.set(0,1.75,1.0); pBody.add(tum);
+  [-1,1].forEach(s => { const f = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), M.head); f.scale.set(.5,.3,.62); f.position.set(s*.62,.98,1.05); pBody.add(f) });
+  const TAIL = {};
+  { const curve = new THREE.CatmullRomCurve3([V3(0,1.2,-1.0), V3(.35,1.1,-1.9), V3(1.0,1.7,-2.3), V3(1.25,2.6,-2.05), V3(1.0,3.15,-1.7)]);
+    const g = TAIL.cat = new THREE.Group(); g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .24, 14), M.head)); g.add(mkS(.24, M.head, 1.0, 3.15, -1.7)); g.add(mkS(.27, M.tint, 1.04, 3.2, -1.7)) }
+  TAIL.bear = new THREE.Group(); TAIL.bear.add(mkS(.42, M.head, 0, 1.25, -1.2));
+  Object.values(TAIL).forEach(g => { g.visible = false; pBody.add(g) });
   // his head: round for most animals, ribbed with a dimple for the tomato, boxier for the robot
   const HA = 3.05, HB = 2.55, HC2 = 2.35, HY = 5.05, FW = 3.5, FH = 3.0;
   const soft = t => t <= .5 ? t : t - .78*(t - .5)*(t - .5);
@@ -1481,13 +1488,13 @@ function initScene(){
   const H0 = headFor('tomato');
   const headM = new THREE.Mesh(H0.geo, M.head); pHead.add(headM);
   const roundA = (w,h,r) => { const t = ctex(256, Math.round(256*h/w), (c,W,H) => { c.fillStyle = '#000'; c.fillRect(0,0,W,H); c.fillStyle = '#fff'; rrPath(c,1,1,W-2,H-2,r*W/w); c.fill() }); t.colorSpace = THREE.NoColorSpace; return t };
-  const bez = new THREE.Mesh(H0.bez, new THREE.MeshPhysicalMaterial({color:0x1d1c21, roughness:.25, clearcoat:1, alphaMap:roundA(FW+.42, FH+.42, .72), alphaTest:.5})); pHead.add(bez);
+  const bez = new THREE.Mesh(H0.bez, Toon({color:0x1d1c21, roughness:.25, clearcoat:1, alphaMap:roundA(FW+.42, FH+.42, .72), alphaTest:.5})); pHead.add(bez);
   const hface = new THREE.Mesh(H0.face, new THREE.MeshBasicMaterial({map:ftex, alphaMap:roundA(FW, FH, .5), alphaTest:.5, toneMapped:false})); pHead.add(hface);
-  const gloss = new THREE.Mesh(H0.gloss, new THREE.MeshPhysicalMaterial({color:0xffffff, transparent:true, opacity:.07, roughness:.05, clearcoat:1, alphaMap:roundA(FW, FH, .5), depthWrite:false})); pHead.add(gloss);
+  const gloss = new THREE.Mesh(H0.gloss, Toon({color:0xffffff, transparent:true, opacity:.07, roughness:.05, clearcoat:1, alphaMap:roundA(FW, FH, .5), depthWrite:false})); pHead.add(gloss);
   // the touch sensor hides inside his head, just under the screen
   const pTouch = new THREE.Group(); pHead.add(pTouch);
   const tmini = new THREE.Mesh(new THREE.BoxGeometry(1.1,.9,.08), M.red); pTouch.add(tmini);
-  const tpad = new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.02,24), new THREE.MeshStandardMaterial({color:0xe8c890, roughness:.4})); tpad.rotation.x = Math.PI/2; tpad.position.z = .05; pTouch.add(tpad);
+  const tpad = new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.02,24), Toon({color:0xe8c890, roughness:.4})); tpad.rotation.x = Math.PI/2; tpad.position.z = .05; pTouch.add(tpad);
   const TY0 = -1.25, TZ0 = H0.headZ(0, -1.25) - .4;
   pTouch.position.set(0, TY0, TZ0);
 
@@ -1521,12 +1528,12 @@ function initScene(){
     const kind = LOOK.kind;
     M.head.color.set(LOOK.color);
     const c = new THREE.Color(LOOK.color);
-    M.head.sheenColor.copy(c).lerp(new THREE.Color(0xffffff), .55);
     M.tint.color.copy(c).lerp(isLight(LOOK.color) ? new THREE.Color(0x1d1c21) : new THREE.Color(0xffffff), isLight(LOOK.color) ? .14 : .45);
     if(kind !== kindNow){
       kindNow = kind; const H = headFor(kind);
       headM.geometry = H.geo; bez.geometry = H.bez; hface.geometry = H.face; gloss.geometry = H.gloss;
       Object.entries(EX).forEach(([k,g]) => g.visible = k === kind);
+      Object.entries(TAIL).forEach(([k,g]) => g.visible = k === kind);
     }
   };
 
@@ -1671,9 +1678,20 @@ function initScene(){
   });
   stage.addEventListener('pointercancel', () => down = false);
 
+  // no outline on flat decals, shadows, glass or see-through bits; thinner on wires
+  const inkThick = new Set(), inkThin = new Set();
+  scene.traverse(o => {
+    if(!o.isMesh) return;
+    const m = o.material, g = o.geometry;
+    const flat = g.type === 'PlaneGeometry' || g.type === 'CircleGeometry' || (g.type === 'CylinderGeometry' && g.parameters.openEnded);
+    if(flat || m.transparent || m.alphaTest > 0 || m.isMeshBasicMaterial){ m.userData.outlineParameters = {visible:false}; inkThick.delete(m); inkThin.delete(m) }
+    else if(!m.userData.outlineParameters) (g.type === 'TubeGeometry' && m !== M.head ? inkThin : inkThick).add(m);
+  });
+  // outlines keep the same width in pixels whatever the screen size: about 3.4px, 2.2px on wires
+  const setInk = (w, h) => { const k = 2/Math.max(200, h), aspect = w/h; inkThick.forEach(m => m.userData.outlineParameters = {thickness:3.2*k, aspect}); inkThin.forEach(m => m.userData.outlineParameters = {thickness:2*k, aspect}) };
   let onScreen = true;
   new IntersectionObserver(es => { onScreen = es[0].isIntersecting }, {rootMargin:'80px'}).observe(stage);
-  const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); setView(viewKey); camS.d = camT.d };
+  const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return; renderer.setSize(w, h, false); setInk(w, h); cam.aspect = w/h; cam.updateProjectionMatrix(); setView(viewKey); camS.d = camT.d };
   resize(); addEventListener('resize', resize);
   if(window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   camS.t.copy(camT.t); camS.p = camT.p;
@@ -1738,7 +1756,7 @@ function initScene(){
       if(now > bubUntil) bubEl.hidden = true;
       else { const fn = budS > .5 ? anchor.head : (anchor[bubAt] || anchor.face); const q = proj(fn()); bubEl.style.left = clamp(q.x, 120, W-120) + 'px'; bubEl.style.top = clamp(q.y, 70, H-10) + 'px' }
     }
-    renderer.render(scene, cam);
+    ink.render(scene, cam);
   };
   requestAnimationFrame(loop);
   setView('cover'); camS.t.copy(camT.t); camS.d = camT.d; camS.p = camT.p;

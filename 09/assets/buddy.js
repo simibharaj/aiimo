@@ -3,23 +3,23 @@
 export const INK = '#1d1c21', CREAM = '#fbf6ee', BLUSH = '#ffb49a';
 
 export const KINDS = {
-  tomato: {n:'Tomato', c:'#ff3b2b'},
   cat:    {n:'Cat',    c:'#ff8a2a'},
-  bear:   {n:'Bear',   c:'#9a6a48'},
-  frog:   {n:'Frog',   c:'#4cbf6b'},
-  robot:  {n:'Robot',  c:'#3d8bff'}
+  bear:   {n:'Bear',   c:'#b07a52'},
+  frog:   {n:'Frog',   c:'#4fd16e'},
+  robot:  {n:'Robot',  c:'#3d9bff'},
+  tomato: {n:'Tomato', c:'#ff4a3a'}
 };
 
 export const COLORS = [
-  ['Tomato','#ff3b2b'], ['Orange','#ff8a2a'], ['Sunny','#ffc93c'], ['Leaf','#4cbf6b'], ['Sky','#3d8bff'],
-  ['Grape','#7a5cff'], ['Cocoa','#9a6a48'], ['Charcoal','#3a3740'], ['Cream','#efe6d6']
+  ['Orange','#ff8a2a'], ['Sunny','#ffc93c'], ['Lime','#9be15d'], ['Leaf','#4fd16e'], ['Aqua','#2fd0c8'], ['Sky','#3d9bff'],
+  ['Grape','#8a63ff'], ['Tomato','#ff4a3a'], ['Cocoa','#b07a52'], ['Charcoal','#3a3740'], ['Cream','#f3ead9']
 ];
 
 export const mmss = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0') };
 export const rgb565 = hex => { const n = parseInt(hex.slice(1),16), r = n>>16&255, g = n>>8&255, b = n&255; return '0x' + (((r>>3)<<11)|((g>>2)<<5)|(b>>3)).toString(16).toUpperCase().padStart(4,'0') };
 export const isLight = hex => { const n = parseInt(hex.slice(1),16), r = (n>>16&255)/255, g = (n>>8&255)/255, b = (n&255)/255; return .2126*r + .7152*g + .0722*b > .62 };
 export const cleanName = v => (v||'').replace(/[^A-Za-z0-9 \-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
-export const okKind = k => Object.prototype.hasOwnProperty.call(KINDS, k) ? k : 'tomato';
+export const okKind = k => Object.prototype.hasOwnProperty.call(KINDS, k) ? k : 'cat';
 export const okColor = c => /^#[0-9a-f]{6}$/i.test(c||'') ? c.toLowerCase() : null;
 
 export const rrPath = (c,x,y,w,h,r) => { c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath() };
@@ -39,7 +39,7 @@ export function drawFace(c, s){
   const line = (x1,y1,x2,y2) => { c.beginPath(); c.moveTo(x1*k,(y1+1)*k); c.lineTo(x2*k,(y2+1)*k); c.stroke() };
   c.fillStyle = CREAM; c.fillRect(0,0,W,H);
   c.fillStyle = BLUSH; circ(60,158,9); circ(220,158,9);
-  const kind = s.kind || 'tomato';
+  const kind = s.kind || 'cat';
   if(kind === 'robot'){ c.fillStyle = INK; rr(122,146,36,8,4) }
   else if(kind === 'cat'){
     c.fillStyle = INK; circ(131,150,7); c.fillStyle = CREAM; circ(131,146,7);
@@ -119,16 +119,17 @@ export function buddySVG(kind, color, name, o = {}){
   const light = isLight(color);
   const tint = light ? 'rgba(29,28,33,.12)' : 'rgba(255,255,255,.4)';
   let back = '', front = '';
+  const ear = (side, inner) => '<g class="ear ' + side + '">' + inner + '</g>';
   if(kind === 'cat'){
-    back += '<path d="M40 104 L66 -2 L124 44 Z" fill="' + color + '" ' + st + '/><path d="M260 104 L234 -2 L176 44 Z" fill="' + color + '" ' + st + '/>';
-    back += '<path d="M64 76 L74 22 L104 46 Z" fill="' + tint + '"/><path d="M236 76 L226 22 L196 46 Z" fill="' + tint + '"/>';
+    back += ear('l', '<path d="M40 104 L66 -2 L124 44 Z" fill="' + color + '" ' + st + '/><path d="M64 76 L74 22 L104 46 Z" fill="' + tint + '"/>');
+    back += ear('r', '<path d="M260 104 L234 -2 L176 44 Z" fill="' + color + '" ' + st + '/><path d="M236 76 L226 22 L196 46 Z" fill="' + tint + '"/>');
   }
   if(kind === 'bear'){
-    back += '<circle cx="58" cy="52" r="42" fill="' + color + '" ' + st + '/><circle cx="242" cy="52" r="42" fill="' + color + '" ' + st + '/>';
-    back += '<circle cx="62" cy="56" r="20" fill="' + tint + '"/><circle cx="238" cy="56" r="20" fill="' + tint + '"/>';
+    back += ear('l', '<circle cx="58" cy="52" r="42" fill="' + color + '" ' + st + '/><circle cx="62" cy="56" r="20" fill="' + tint + '"/>');
+    back += ear('r', '<circle cx="242" cy="52" r="42" fill="' + color + '" ' + st + '/><circle cx="238" cy="56" r="20" fill="' + tint + '"/>');
   }
   if(kind === 'frog'){
-    back += '<circle cx="92" cy="40" r="46" fill="' + color + '" ' + st + '/><circle cx="208" cy="40" r="46" fill="' + color + '" ' + st + '/>';
+    back += ear('l', '<circle cx="92" cy="40" r="46" fill="' + color + '" ' + st + '/>') + ear('r', '<circle cx="208" cy="40" r="46" fill="' + color + '" ' + st + '/>');
   }
   if(kind === 'robot'){
     back += '<path d="M150 30 V2" stroke="' + INK + '" stroke-width="6"/><circle cx="150" cy="-4" r="11" fill="#ffd23f" ' + st + '/>';
@@ -150,16 +151,23 @@ export function buddySVG(kind, color, name, o = {}){
       frog:'<circle cx="140" cy="140" r="20" fill="'+INK+'"/><circle cx="140" cy="133" r="20" fill="'+CREAM+'"/>'
     }[kind];
     const eye = x => '<rect x="'+(x-20)+'" y="66" width="40" height="70" rx="20" fill="'+INK+'"/><circle cx="'+(x-7)+'" cy="84" r="8" fill="#fff"/><circle cx="'+(x+8)+'" cy="114" r="4" fill="#fff"/>';
-    face = '<g transform="translate(74 92) scale(.5429 .5)"><circle cx="60" cy="158" r="9" fill="'+BLUSH+'"/><circle cx="220" cy="158" r="9" fill="'+BLUSH+'"/>' + m + eye(95) + eye(185) + '</g>';
+    face = '<g transform="translate(74 92) scale(.5429 .5)"><circle cx="60" cy="158" r="9" fill="'+BLUSH+'"/><circle cx="220" cy="158" r="9" fill="'+BLUSH+'"/>' + m + '<g class="eyes">' + eye(95) + eye(185) + '</g></g>';
   }
   const crop = o.crop ? '0 -16 300 270' : '0 -16 300 368';
+  // his body sits on the base: arms, a tummy, two feet, and a tail for the cat and the bear
+  const tail = o.crop ? '' : kind === 'cat' ? '<path d="M190 300 C 246 306 270 272 262 238 C 258 222 268 210 280 218" fill="none" stroke="' + INK + '" stroke-width="31" stroke-linecap="round"/><path d="M190 300 C 246 306 270 272 262 238 C 258 222 268 210 280 218" fill="none" stroke="' + color + '" stroke-width="19" stroke-linecap="round"/>'
+    : kind === 'bear' ? '<circle cx="214" cy="284" r="17" fill="' + color + '" ' + st + '/>' : '';
+  const body = o.crop ? '' :
+    '<ellipse cx="102" cy="256" rx="16" ry="25" transform="rotate(20 102 256)" fill="' + color + '" ' + st + '/><ellipse cx="198" cy="256" rx="16" ry="25" transform="rotate(-20 198 256)" fill="' + color + '" ' + st + '/>' +
+    '<rect x="104" y="226" width="92" height="72" rx="26" fill="' + color + '" ' + st + '/>' +
+    '<ellipse cx="150" cy="264" rx="27" ry="22" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="4"/>';
+  const feet = o.crop ? '' : '<ellipse cx="124" cy="291" rx="22" ry="12" fill="' + color + '" ' + st + '/><ellipse cx="176" cy="291" rx="22" ry="12" fill="' + color + '" ' + st + '/>';
   const base = o.crop ? '' :
-    '<rect x="112" y="240" width="76" height="46" rx="14" fill="' + CREAM + '" ' + st + '/>' +
-    '<rect x="50" y="280" width="200" height="62" rx="24" fill="' + CREAM + '" ' + st + '/>' +
-    '<rect x="88" y="294" width="124" height="34" rx="17" fill="' + color + '" ' + st.replace('6','4') + '/>' +
-    '<text x="150" y="317" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-weight="600" font-size="20" fill="' + plateText + '">' + String(name || '').replace(/[&<>"]/g,'') + '</text>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + crop + '" role="img" aria-label="' + (name ? String(name).replace(/[&<>"]/g,'') + ', a ' : 'A ') + KINDS[kind].n.toLowerCase() + ' desk buddy">' +
-    base + back +
+    '<rect x="50" y="284" width="200" height="58" rx="24" fill="' + CREAM + '" ' + st + '/>' +
+    '<rect x="92" y="307" width="116" height="27" rx="13.5" fill="' + color + '" ' + st.replace('6','4') + '/>' +
+    '<text x="150" y="326.5" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-weight="600" font-size="17" fill="' + plateText + '">' + String(name || '').replace(/[&<>"]/g,'') + '</text>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + crop + '"' + (o.anim ? ' class="critter"' : '') + ' role="img" aria-label="' + (name ? String(name).replace(/[&<>"]/g,'') + ', a ' : 'A ') + KINDS[kind].n.toLowerCase() + ' desk buddy">' +
+    tail + base + body + feet + back +
     '<rect x="22" y="28" width="256" height="222" ' + r + ' fill="' + color + '" ' + st + '/>' +
     '<rect x="66" y="78" width="168" height="144" rx="26" fill="' + INK + '"/>' +
     '<rect x="74" y="86" width="152" height="128" rx="18" fill="' + CREAM + '"/>' +

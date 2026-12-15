@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Desk buddy timer | AI, in my opinion</title>
-<meta name="description" content="A tiny focus timer with a face. Pick a tomato, cat, bear, frog or robot, tap his face to focus, and he tells you when to take a break.">
-<meta name="theme-color" content="#f2efe8" id="theme">
+<meta name="description" content="A tiny focus timer with a face. Pick a cat, bear, frog, robot or tomato, tap his face to focus, and he tells you when to take a break.">
+<meta name="theme-color" content="#a9dcff" id="theme">
 <meta property="og:title" content="Desk buddy timer">
 <meta property="og:description" content="A tiny focus timer with a face. Tap him to focus. He tells you when to take a break.">
-<meta property="og:image" content="https://simibharaj.me/aiimo/09/assets/cover-desk-buddy.jpg">
+<meta property="og:image" content="https://simibharaj.me/aiimo/09/assets/cover-desk-critter.jpg">
 <link rel="manifest" href="timer.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -21,15 +21,15 @@
 @font-face{font-family:Fredoka;font-weight:300 700;src:url(assets/fonts/fredoka.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Inter Tight';font-weight:100 900;src:url(assets/fonts/inter-tight.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'JetBrains Mono';font-weight:100 800;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');font-display:swap}
-:root{--bg:#f2efe8;--ink:#1d1c21;--soft:#6b6873;--acc:#2f6bff;--yel:#ffd23f;--lime:#c6f432;--mint:#8fe3bf;--sky:#cfe3ff;--paper:#f7f5f0;--paper2:#ebe7df;
+:root{--bg:#a9dcff;--ink:#1d1c21;--soft:#56606e;--acc:#7646ff;--yel:#ffd23f;--lime:#b8f03a;--mint:#7ee8bd;--sky:#a8dcff;--paper:#f2f8ff;--paper2:#dcebf8;
   --round:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;--body:"Inter Tight",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-body{min-height:100svh;transition:background .5s;background:radial-gradient(circle,rgba(29,28,33,.12) 1.1px,transparent 1.6px) 0 0/22px 22px,var(--bg)}
-body.focus{--bg:#ffe1cf}
-body.break{--bg:#d3f3e4}
-body.paused{--bg:#e9e5dc}
+body{min-height:100svh;transition:background-color .5s;background:radial-gradient(circle,rgba(255,255,255,.7) 1.6px,transparent 2.2px) 0 0/24px 24px,linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.45)) fixed,var(--bg)}
+body.focus{--bg:#ffd95e}
+body.break{--bg:#8ce8c2}
+body.paused{--bg:#cfdced}
 a{color:inherit;text-underline-offset:3px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
@@ -51,11 +51,11 @@ main{max-width:460px;margin:0 auto;padding:0 18px calc(30px + env(safe-area-inse
 .panel{background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px 16px;margin:0 0 16px;position:relative;overflow:hidden}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;font:600 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;background:var(--paper)}
-body.focus .pill{background:#ffb38a}
+body.focus .pill{background:#ff9d3d}
 body.break .pill{background:var(--mint)}
 .dots{display:flex;gap:5px}
 .dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
-.dots i.on{background:var(--lime)}
+.dots i.on{background:var(--org,#ff8a2a)}
 .clock{display:block;text-align:center;font:600 clamp(64px,22vw,92px)/1 var(--round);font-variant-numeric:tabular-nums;margin:10px 0 6px}
 .sub{text-align:center;margin:0 0 14px;color:var(--soft);font:500 15px var(--round)}
 .bar{height:10px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper);margin:0 0 14px}
@@ -105,7 +105,10 @@ h2{font:600 22px/1.1 var(--round);margin:0 0 10px}
 .mini b{font:600 32px/1 var(--round);font-variant-numeric:tabular-nums}
 .mini .btn{width:100%;max-width:200px;padding:8px;font-size:15px}
 body.pip{margin:0;background:var(--bg)}
-@media (prefers-reduced-motion:reduce){.fig.sq,.fig.hop{animation:none}}
+.critter .ear{transform-box:fill-box;transform-origin:50% 100%;animation:earw 3.8s ease-in-out infinite}
+.critter .ear.r{animation-delay:-1.9s}
+@keyframes earw{0%,68%,92%,100%{transform:rotate(0)}74%{transform:rotate(-10deg)}80%{transform:rotate(7deg)}86%{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.fig.sq,.fig.hop,.critter .ear{animation:none}}
 </style>
 </head>
 <body>
@@ -232,7 +235,7 @@ const onT = ev => {
 };
 
 /* his picture and face */
-const paintPic = () => { $('pic').innerHTML = buddySVG(L.kind, L.color, L.name); $('nm').value = L.name; $('fv').textContent = L.min + ' min'; $('bv').textContent = L.brk + ' min'; document.title = L.name + ' timer | AI, in my opinion' };
+const paintPic = () => { $('pic').innerHTML = buddySVG(L.kind, L.color, L.name, {anim:true}); $('nm').value = L.name; $('fv').textContent = L.min + ' min'; $('bv').textContent = L.brk + ' min'; document.title = L.name + ' timer | AI, in my opinion' };
 const fctx = $('face').getContext('2d'), mctx = $('mface').getContext('2d');
 let blinkT = 0, nextBlink = 2500, lastKey = '';
 const drawNow = () => {
@@ -261,7 +264,7 @@ const paint = () => {
   $('dots').innerHTML = [0,1,2,3].map(i => '<i class="' + (i < filled ? 'on' : '') + '"></i>').join('');
   $('dots').setAttribute('aria-label', T.rounds + (T.rounds === 1 ? ' round' : ' rounds') + ' done');
   document.title = T.running ? mmss(left) + ' ' + T.mode + ' · ' + L.name : L.name + ' timer | AI, in my opinion';
-  $('theme').content = {rest:'#f2efe8', paused:'#e9e5dc', focus:'#ffe1cf', break:'#d3f3e4'}[mode];
+  $('theme').content = {rest:'#a9dcff', paused:'#cfdced', focus:'#ffd95e', break:'#8ce8c2'}[mode];
   lastKey = ''; drawNow();
 };
 const toggle = () => { audio(); T.toggle(); anim('sq'); sfx.squish() };
@@ -283,7 +286,7 @@ const paintSws = () => { $('sws').innerHTML = COLORS.map(([n,c]) => '<button cla
 const changed = () => { saveLook(); paintPic(); paintKinds(); paintSws(); lastKey = ''; drawNow() };
 $('kinds').onclick = e => { const b = e.target.closest('button'); if(!b) return; audio(); L.kind = b.dataset.k; L.color = KINDS[L.kind].c; changed(); anim('sq'); sfx.squish(); happyT = performance.now() + 900 };
 $('sws').onclick = e => { const b = e.target.closest('button'); if(!b) return; audio(); L.color = b.dataset.c; changed(); sfx.tick() };
-$('nm').addEventListener('input', () => { L.name = cleanName($('nm').value) || 'Tomo'; saveLook(); $('pic').innerHTML = buddySVG(L.kind, L.color, L.name); lastKey = ''; drawNow() });
+$('nm').addEventListener('input', () => { L.name = cleanName($('nm').value) || 'Tomo'; saveLook(); $('pic').innerHTML = buddySVG(L.kind, L.color, L.name, {anim:true}); lastKey = ''; drawNow() });
 const stepT = (key, d, lo, hi) => { audio(); L[key] = Math.min(hi, Math.max(lo, L[key] + d)); T.setTimes(L.min, L.brk); saveLook(); paintPic(); paint(); sfx.tick() };
 $('fm').onclick = () => stepT('min', L.min > 5 ? -5 : -1, 1, 120); $('fp').onclick = () => stepT('min', L.min < 5 ? 1 : 5, 1, 120);
 $('bm').onclick = () => stepT('brk', -1, 1, 60); $('bp').onclick = () => stepT('brk', 1, 1, 60);

@@ -3,8 +3,8 @@
   "short_name": "Buddy",
   "description": "A tiny focus timer with a face, from Edition 09 of AI, in my opinion.",
   "display": "standalone",
-  "background_color": "#f2efe8",
-  "theme_color": "#f2efe8",
+  "background_color": "#a9dcff",
+  "theme_color": "#a9dcff",
   "icons": [
     {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
