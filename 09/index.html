@@ -205,6 +205,14 @@ a.tile.hot{border-color:var(--ink);box-shadow:3px 3px 0 #ff72ab}
 .tile span{margin-top:auto;font-weight:700;font-size:15px;display:inline-flex;gap:6px;align-items:center}
 a.tile:hover{border-color:#262523;box-shadow:2px 2px 0 #272425}
 .socials{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
+.dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);margin-top:clamp(24px,3vw,38px)}
+.dest a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:18px 22px;background:var(--ink);color:#fff;border:1px solid #161116;border-radius:7px;box-shadow:4px 4px 0 #ff72ab;font-size:clamp(18px,1.6vw,21px);font-weight:750;letter-spacing:-.01em;line-height:1.2;text-decoration:none}
+.dest a svg{color:var(--lime);flex:none}
+.dest a:hover{background:#3b2730}
+.adcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;margin-top:clamp(24px,3vw,38px);padding:clamp(18px,2.4vw,30px);background:#fff;border:1.5px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--lime)}
+.adcard h3{font:400 clamp(28px,2.6vw,40px)/1.02 var(--display);text-transform:uppercase;margin:0 0 8px}
+.adcard p{margin:0;font-size:18px;line-height:1.45;color:#2f2b2d;max-width:48ch}
+@media(max-width:820px){.dest,.adcard{grid-template-columns:1fr}.adcard .solid{justify-self:start}}
 .socials a{font-weight:650;text-underline-offset:4px;text-decoration-color:#d09db4;min-height:44px;display:inline-flex;align-items:center}
 .foot{border-top:1px solid var(--rule);padding-block:18px 26px;font-size:15px;color:var(--soft)}
 .foot p{max-width:80ch}
@@ -368,6 +376,15 @@ a.tile:hover{border-color:#262523;box-shadow:2px 2px 0 #272425}
     <a class="tile" href="https://ig.me/m/_simisim"><h3>Tell me what you're building</h3><p>Wired the light, or asked AI for your next project? Send me what you made.</p><span>Message me on Instagram →</span></a>
   </div>
   <div id="opps"></div>
+  <nav class="dest" aria-label="Where to next">
+    <a href="https://aiimo.substack.com/subscribe">Subscribe to the newsletter <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <a href="https://simibharaj.me/robotics-lab/">Open my robotics lab <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <a href="https://simibharaj.me/">See my work <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </nav>
+  <aside class="adcard" aria-label="Website audit">
+    <div><h3>Is your website losing you customers?</h3><p>I audit small business sites and show you exactly what to fix.</p></div>
+    <a class="solid" href="https://simibharaj.me/#audit">Get a website audit <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </aside>
   <div class="row" style="margin-top:22px"><button class="link" id="share" type="button">Copy the link to this edition</button><span class="src" id="shared"></span></div>
   <nav class="socials" aria-label="Simi elsewhere">
     <a href="https://www.instagram.com/_simisim/">Instagram</a>
