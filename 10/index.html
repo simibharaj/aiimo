@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warm wishes | AI, in my opinion · Edition 10</title>
+<meta name="theme-color" content="#0b0f17">
+<meta name="description" content="Edition 10 of AI, in my opinion. A snow card: wipe the snow off, then send one to your friends with their name on it.">
+<link rel="canonical" href="https://simibharaj.me/aiimo/10/">
+<meta property="og:title" content="Warm wishes">
+<meta property="og:description" content="There is snow on your card. Wipe it off, then send one to your friends.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://simibharaj.me/aiimo/10/">
+<meta property="og:site_name" content="AI, in my opinion">
+<meta property="og:image" content="https://simibharaj.me/aiimo/10/assets/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="The words Warm wishes above a box with glittering snow lying on its top edge, at night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Warm wishes">
+<meta name="twitter:description" content="There is snow on your card. Wipe it off, then send one to your friends.">
+<meta name="twitter:image" content="https://simibharaj.me/aiimo/10/assets/cover.jpg">
+<meta name="twitter:image:alt" content="The words Warm wishes above a box with glittering snow lying on its top edge, at night">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6336f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 21.3V2.7M20.1 16.7 3.9 7.4M20.1 7.3 3.9 16.7'/%3E%3C/svg%3E">
+<style>
+/* Plan: as plain as a home screen at night. A greeting, one box with a short note, and glittering snow that
+   keeps collecting on top of the box and can be wiped off. Warm white plus one pink. */
+@font-face{font-family:"Fraunces";src:url(assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(assets/fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(assets/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+:root{
+  --bg:#0b0f17; --box:#151a25; --ink:#f5f2ec; --soft:#a4abb8; --line:rgba(255,255,255,.12); --pink:#ff86ae;
+  --lift:0 20px 44px -24px rgba(0,0,0,.9);
+  --display:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#131b2c 0%,var(--bg) 62%) var(--bg);color:var(--ink);font:450 18px/1.5 var(--body);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+
+  <!-- the greeting, the note, and one quiet line under it: these are all the words on the page -->
+  <style>
+  .stage{position:relative;height:100%;overflow:hidden;display:grid;place-items:center;padding:56px 0 7vh;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .center{width:min(100% - 40px,500px)}
+  .greet{margin:0 0 48px;font:400 clamp(34px,9.6vw,50px)/1.08 var(--display);letter-spacing:-.015em;text-align:center;text-wrap:balance}
+  .greet em{display:inline-block;font-weight:400;color:var(--pink);transform-origin:50% 70%}
+  .greet em.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1) 1}
+  @keyframes pop{from{transform:scale(.8);opacity:.2}to{transform:none;opacity:1}}
+  .note{padding:22px 24px 20px;background:var(--box);border:1px solid var(--line);border-radius:22px;box-shadow:var(--lift)}
+  .note p{margin:0 0 8px;text-wrap:pretty}
+  .note .pub{font:italic 440 1.06em/1 var(--display);white-space:nowrap}
+  .note .you{font:italic 460 1.08em/1 var(--display);color:var(--pink)}
+  .note .sign{margin:14px 0 0;font:italic 460 27px/1.15 var(--display)}
+  .note .theirs{margin:2px 0 0;font-size:21px;line-height:1.45;overflow-wrap:anywhere;text-wrap:pretty}
+  .say{position:relative;z-index:3;display:flex;align-items:center;gap:8px;margin:18px -8px 0;padding:5px 5px 5px 14px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,255,255,.045);-webkit-user-select:text;user-select:text}
+  .say:focus-within{border-color:rgba(255,134,174,.75)}
+  .say input{flex:1;min-width:0;height:40px;padding:0;border:0;outline:0;background:transparent;font-size:17px;color:var(--ink)}
+  .say input::placeholder{color:var(--soft);opacity:1}
+  .say button{flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--pink);color:#230a14;display:grid;place-items:center}
+  .say button[disabled]{opacity:.5}
+  .say button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+  .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .from{margin:0 0 10px;text-align:center;font-size:15px;color:var(--soft)}
+  .from[hidden]{display:none}
+  .ask{margin:0;max-width:31ch;text-align:center;font-size:15px;line-height:1.4}
+  .under{position:relative;z-index:3;display:grid;justify-items:center;gap:12px;margin-top:22px;font-size:15px;color:var(--soft)}
+  .share{height:42px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;background:var(--pink);color:#230a14;font:600 15px/1 var(--body)}
+  .share:hover{filter:brightness(1.07)}
+  .links{display:flex;gap:20px;margin:0;line-height:26px}
+  .links [hidden]{display:none}
+  .said{min-height:20px;margin:0;font-size:14px;text-align:center;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+  .quiet{padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+  .quiet:hover{color:var(--ink)}
+  @media (max-width:379px){.note{font-size:17px}}
+  @media (max-height:600px){.stage{padding:46px 0 8px}.under{margin-top:14px;gap:8px}}
+  @media (max-height:500px){
+    .stage{padding:44px 0 0}
+    .greet{font-size:30px;margin-bottom:36px}
+    .note{padding:12px 20px 12px}.note p{margin-bottom:2px}.note .sign{margin-top:4px;font-size:22px}
+    .say{margin-top:8px}.say input{height:32px}.say button{width:30px;height:30px}
+    .under{margin-top:8px;gap:4px}.share{height:34px}.ask{display:none}.said{min-height:0}
+    .greet{margin-bottom:30px}
+  }
+  </style>
+  <div class="center">
+    <p class="from" id="fromLine" hidden></p>
+    <h1 class="greet"><span id="lead">Warm wishes</span><em id="toName"></em></h1>
+    <article class="note" id="note">
+      <p>Thank you for reading <em class="pub">ai, in my opinion</em> this year.</p>
+      <p>In 2027 I wanna hear <em class="you">your</em> opinions too!!!!!</p>
+      <p class="sign">Love, Simi</p>
+      <form class="say" id="sayForm" novalidate>
+        <label class="hide" for="opinion">Your opinion</label>
+        <input id="opinion" name="opinion" type="text" placeholder="Type your opinion" autocomplete="off" maxlength="400" enterkeyhint="send">
+        <button type="submit" id="sayBtn" aria-label="Send to Simi" title="Send to Simi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+    </article>
+    <div class="under">
+      <p class="ask">Bring a friend along for 2027.</p>
+      <button class="share" id="shareBtn" type="button">Send snow to a friend</button>
+      <p class="links">
+        <button class="quiet" id="newsBtn" type="button">Share the newsletter</button>
+        <button class="quiet" id="nameBtn" type="button" hidden>Add your name</button>
+        <a class="quiet" id="subBtn" href="https://simibharaj.me/#write" target="_blank" rel="noopener" hidden>Get the newsletter</a>
+      </p>
+      <p class="said" id="said" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- the snow: the drift on the box, then everything in the air -->
+  <style>
+  #pile,#fall{position:absolute;inset:0;width:100%;height:100%}
+  #pile{z-index:1;touch-action:none}
+  #fall{z-index:2;pointer-events:none}
+  </style>
+  <canvas id="pile" aria-hidden="true"></canvas>
+  <canvas id="fall" aria-hidden="true"></canvas>
+
+  <!-- the two switches -->
+  <style>
+  .bar{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + 10px) 0 calc(env(safe-area-inset-left,0px) + 18px)}
+  .bar>*{pointer-events:auto}
+  .mark{font:540 15px/1 var(--body);color:var(--soft);text-decoration:none;padding:12px 0}
+  .switches{display:flex;gap:2px}
+  .switch{width:42px;height:42px;padding:0;border:0;border-radius:12px;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+  .switch:hover{background:var(--line)}
+  .switch svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .switch .slash{display:none}
+  .switch[aria-pressed="false"]{color:var(--soft);opacity:.75}
+  .switch[aria-pressed="false"] .slash{display:block}
+  .namebar{position:absolute;z-index:4;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 60px);max-width:400px;margin:0 auto;padding:14px;
+    background:var(--box);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift);-webkit-user-select:text;user-select:text}
+  .namebar[hidden]{display:none}
+  .namebar label{display:block;margin-bottom:8px;font-size:15px;color:var(--soft)}
+  .namebar div{display:flex;gap:8px}
+  .namebar input{flex:1;min-width:0;height:46px;padding:0 12px;font-size:18px;background:transparent;border:1px solid var(--line);border-radius:10px}
+  .namebar button{height:46px;padding:0 18px;border:0;border-radius:10px;cursor:pointer;background:var(--pink);color:#fff;font:600 16px/1 var(--body)}
+  .namebar{max-height:calc(100% - 70px);overflow:auto}
+  .card{display:grid;gap:8px}
+  .card .cardhead{display:flex;align-items:center;justify-content:space-between;margin:0}
+  .card .cardhead b{font:italic 460 21px/1.1 var(--display)}
+  .card #cardShut{width:36px;height:36px;padding:0;background:none;color:var(--soft);font:400 26px/1 var(--body)}
+  .card .row label{width:44px;flex:none;margin:0;align-self:center}
+  .card textarea{display:block;width:100%;min-height:68px;padding:10px 12px;font:inherit;font-size:18px;line-height:1.35;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;resize:none}
+  .card #cardGo{width:100%;color:#230a14}
+  .card .cardsaid{margin:0;font-size:14px;color:var(--soft);text-align:center;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+  .card .cardsaid:empty{display:none}
+  .skip{position:absolute;z-index:4;left:-9999px;bottom:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--box)}
+  .skip:focus{left:16px}
+  </style>
+  <header class="bar">
+    <a class="mark" href="https://simibharaj.me/#write" target="_blank" rel="noopener">ai, in my opinion</a>
+    <div class="switches">
+      <button class="switch" id="snowBtn" type="button" aria-pressed="true" aria-label="Falling snow" title="Falling snow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.3L12 2.7M12 5.9L14.2 4.4M12 5.9L9.8 4.4M20.1 16.7L3.9 7.4M6.7 9L6.5 6.3M6.7 9L4.3 10.1M20.1 7.3L3.9 16.7M6.7 15.1L4.3 13.9M6.7 15.1L6.5 17.7M12 18.1L9.8 19.6M12 18.1L14.2 19.6M17.3 15.1L17.5 17.7M17.3 15.1L19.7 13.9M17.3 9L19.7 10.1M17.3 9L17.5 6.3"/><path class="slash" d="M4 20 20 4" stroke-width="2.2"/></svg>
+      </button>
+      <button class="switch" id="soundBtn" type="button" aria-pressed="true" aria-label="Bells" title="Bells">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17.5V11a6 6 0 0 1 12 0v6.5l1.8 2H4.2zM10 20.5a2 2 0 0 0 4 0M12 5V3.2"/><path class="slash" d="M4 20 20 4" stroke-width="2.2"/></svg>
+      </button>
+    </div>
+  </header>
+  <form class="namebar" id="nameForm" hidden novalidate>
+    <label for="firstName">Your first name</label>
+    <div>
+      <input id="firstName" name="firstName" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="done">
+      <button type="submit">Add</button>
+    </div>
+  </form>
+  <form class="namebar card" id="cardForm" hidden novalidate>
+    <p class="cardhead"><b>Send your own snow</b><button type="button" id="cardShut" aria-label="Close">&times;</button></p>
+    <div class="row"><label for="cardTo">To</label><input id="cardTo" type="text" placeholder="Their first name" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="next"></div>
+    <div class="row"><label for="cardFrom">From</label><input id="cardFrom" type="text" placeholder="Your first name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="next"></div>
+    <label class="hide" for="cardMsg">Your message</label>
+    <textarea id="cardMsg" rows="2" maxlength="140" enterkeyhint="send" placeholder="Your message"></textarea>
+    <button type="submit" id="cardGo">Send</button>
+    <p class="cardsaid" id="cardSaid" role="status" aria-live="polite"></p>
+  </form>
+  <button class="skip" id="clearBtn" type="button">Clear the snow</button>
+</main>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const stage = $('stage'), note = $('note'), greet = document.querySelector('.greet'), pile = $('pile'), fall = $('fall'), lead = $('lead'), toName = $('toName'),
+      shareBtn = $('shareBtn'), said = $('said'), nameBtn = $('nameBtn'), nameForm = $('nameForm'), field = $('firstName'), clearBtn = $('clearBtn'),
+      sayForm = $('sayForm'), opinion = $('opinion'), sayBtn = $('sayBtn'), newsBtn = $('newsBtn'), subBtn = $('subBtn'), fromLine = $('fromLine'), ask = document.querySelector('.ask'),
+      cardForm = $('cardForm'), cardTo = $('cardTo'), cardFrom = $('cardFrom'), cardMsg = $('cardMsg'), cardGo = $('cardGo'), cardSaid = $('cardSaid'), cardShut = $('cardShut'),
+      snowBtn = $('snowBtn'), soundBtn = $('soundBtn');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+/* what the page remembers: the name and the two switches */
+const S = { name: '', from: '', msg: '', snow: !calm, sound: true };
+/* a private preview has no link of its own to pass on, and sends nothing */
+const preview = !!window.claude || /claudeusercontent\.com$|claude\.ai$/.test(location.hostname);
+
+/* ---------- the name ---------- */
+function cleanName(raw) {
+  if (!raw || /first_name|%/.test(raw)) return '';
+  let s = String(raw).normalize('NFC').replace(/[_+]/g, ' ').replace(/[^\p{L}\p{M}' .\-]/gu, '')
+    .replace(/\s+/g, ' ').trim().slice(0, 24).trim();
+  if (s && s === s.toLowerCase()) s = s.replace(/(^|[\s\-'])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  return s;
+}
+/* a reader's own words for a friend: plain text only, one short message */
+function cleanMsg(raw) {
+  return String(raw || '').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140).trim();
+}
+/* a personal link ends in the name, like .../#Dana or .../#Mary_Ann. a card a reader sends on also says who it is from and what they wrote: .../#Dana~Priya~Merry_Christmas%21 */
+function fromLink() {
+  const h = location.hash.slice(1), out = ['', '', ''];
+  if (!h || /^(settings|sidebar|customize|upgrade|downloads|comment-.*)$/i.test(h)) return out;
+  const parts = h.split('~');
+  for (let k = 0; k < 3; k++) {
+    let p = k < 2 ? parts[k] || '' : parts.slice(2).join('~');
+    try { p = decodeURIComponent(p.replace(/_/g, ' ')); } catch (e) { p = ''; }
+    out[k] = k < 2 ? cleanName(p) : cleanMsg(p);
+  }
+  return out;
+}
+const inLink = t => encodeURIComponent(t).replace(/[!'()*~]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()).replace(/_/g, '%5F').replace(/%20/g, '_');
+/* a card that came from a reader shows their words in the box in place of Simi's note */
+function dress() {
+  const theirs = !!S.msg;
+  fromLine.hidden = !S.from; fromLine.textContent = S.from ? S.from + ' sent you some snow.' : '';
+  if (theirs) {
+    note.textContent = '';
+    const p = document.createElement('p'); p.className = 'theirs'; p.textContent = S.msg; note.appendChild(p);
+    if (S.from) { const g = document.createElement('p'); g.className = 'sign'; g.textContent = S.from; note.appendChild(g); }
+  }
+  ask.hidden = theirs; shareBtn.textContent = theirs || S.from ? 'Send your own snow' : 'Send snow to a friend';
+  subBtn.hidden = !S.from && !theirs; newsBtn.hidden = !!S.from || theirs;
+}
+function applyName(pop) {
+  const n = S.name;
+  lead.textContent = n ? 'Warm wishes, ' : 'Warm wishes';
+  toName.textContent = n;
+  nameBtn.hidden = !!n;
+  document.title = n ? 'Warm wishes, ' + n : 'Warm wishes from Simi';
+  if (pop && n && !calm) { toName.classList.remove('pop'); void toName.offsetWidth; toName.classList.add('pop'); }
+}
+
+/* ---------- the look of the snow at night ---------- */
+let LOOK = null, dirty = true;
+function readLook() { LOOK = { dark: true, top: '#ffffff', mid: '#eaf0fa', low: '#b4c2dd', edge: '', cast: 'rgba(0,0,0,.5)' }; dirty = true; }
+
+/* ---------- the snow on the box: how deep it lies at each point along the top edge ---------- */
+const px = pile.getContext('2d'), fx = fall.getContext('2d');
+const STEP = 3, CLUMP = 64, STEEP = STEP, FLAKE = 44;     /* column width, snow per falling clump, how steep loose snow can stand, snow per landed flake */
+let W = 0, H = 0, DPR = 1, R = 22, x0 = 0, x1 = 0, base = 0, n = 0, NEED = 52, TALL = 82;
+let deep = new Float32Array(0), flr = new Float32Array(0), bumpA = new Float32Array(0), bumpB = new Float32Array(0),
+    tmp = new Float32Array(0), show = new Float32Array(0), fresh = new Float32Array(0);
+let full = 1, begun = 1, gone = 0, armed = true, pushed = false;
+const air = [], spill = { '-1': 0, '1': 0 }; let tossed = 0;
+const hash2 = (x, y) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+function lump(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+const amount = () => { let s = 0; for (let i = 0; i < n; i++) s += deep[i]; return s * STEP; };
+const column = x => clamp(Math.floor((x - x0) / STEP), 0, n - 1);
+const surface = x => { const i = column(x); return flr[i] - deep[i]; };
+function measure(keep) {
+  W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(window.devicePixelRatio || 1, 2);
+  for (const c of [pile, fall]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  const s = stage.getBoundingClientRect(), b = note.getBoundingClientRect(), g = greet.getBoundingClientRect();
+  x0 = b.left - s.left + 3; x1 = b.right - s.left - 3; base = b.top - s.top + 1;
+  NEED = clamp(base - (g.bottom - s.top), 28, 70); TALL = NEED + 20;                             /* the room between the box and the greeting above it */
+  R = clamp(Math.min(W, H) * .06, 20, 26);                                                        /* how wide a finger pushes */
+  const m = Math.max(4, Math.floor((x1 - x0) / STEP)), anew = !keep || m !== n;
+  n = m; flr = new Float32Array(n);
+  const rad = parseFloat(getComputedStyle(note).borderTopLeftRadius) || 0;                        /* the snow follows the box's rounded corners */
+  for (let i = 0; i < n; i++) {
+    const x = s.left + x0 + (i + .5) * STEP, d = Math.min(x - b.left, b.right - x), k = rad - d;
+    flr[i] = base + (k > 0 ? rad - Math.sqrt(Math.max(0, rad * rad - k * k)) : 0);
+  }
+  if (anew) layDrift();
+  dirty = true;
+}
+function layDrift() {
+  deep = new Float32Array(n); bumpA = new Float32Array(n); bumpB = new Float32Array(n); tmp = new Float32Array(n); show = new Float32Array(n); fresh = new Float32Array(n);
+  const seed = Math.random() * 90;
+  for (let i = 0; i < n; i++) {
+    const e = clamp(Math.min(i, n - 1 - i) * STEP / 16, 0, 1), cap = .42 + .58 * (1 - (1 - e) * (1 - e));          /* lower and rounded at the two ends */
+    deep[i] = (11 + 13 * lump(i / 26 + seed, 1.3) + 5 * lump(i / 9 + seed, 7.7)) * cap;
+    bumpA[i] = (lump(i / 9 + seed, 3.1) - .5) * 2.6; bumpB[i] = lump(i / 8 + seed, 5.2);
+  }
+  full = begun = Math.max(1, amount()); gone = 0; armed = true; note0 = -1; spill['-1'] = spill['1'] = tossed = 0;
+}
+/* settled snow holds its shape. snow that has just been moved slumps until no slope is too steep, and what reaches an end goes over the edge */
+function slide(a, b) {
+  const d = deep[a] - deep[b];
+  if (d <= STEEP || (fresh[a] <= 0 && fresh[b] <= 0)) return 0;
+  const m = (d - STEEP) * .45; deep[a] -= m; deep[b] += m;
+  if (fresh[a] < .25) fresh[a] = .25; if (fresh[b] < .25) fresh[b] = .25;
+  return m;
+}
+function settle(overEdge) {
+  let moved = 0;
+  for (let i = 0; i < n - 1; i++) moved += slide(i, i + 1);
+  for (let i = n - 1; i > 0; i--) moved += slide(i, i - 1);
+  for (const side of [-1, 1]) {
+    const i = side < 0 ? 0 : n - 1;
+    if (fresh[i] > 0 && deep[i] > STEEP) {
+      const m = (deep[i] - STEEP) * .3; deep[i] -= m; moved += m; if (fresh[i] < .25) fresh[i] = .25;
+      if (overEdge) shed(side, m * STEP, 0, 0);
+    }
+  }
+  return moved;
+}
+const newClump = (x, y, vx, vy, land, vol, wait) => ({ x, y, vx, vy, r: rnd(3.4, 8.6), s: (Math.random() * clumps.length) | 0, land, vol: vol || CLUMP, wait: wait || 0 });
+function shed(side, vol, vx, vy) {
+  spill[side] += vol; let k = 0;
+  while (spill[side] >= CLUMP) {
+    spill[side] -= CLUMP; k++;
+    air.push(newClump((side < 0 ? x0 - 2 : x1 + 2) + rnd(-2, 2), flr[side < 0 ? 0 : n - 1] - rnd(1, 14), side * rnd(20, 80) + vx * .5, vy * .25 - rnd(0, 60), false));
+  }
+  if (k) fell(k * CLUMP);
+}
+/* snow coming down onto the box: a flake settles quietly, a clump lands loose. whatever misses the ends is gone */
+function lay(x, vol, quiet) {
+  const half = quiet ? 8 : 4, j = column(x), each = vol / ((half * 2 + 1) * STEP);
+  for (let k = -half; k <= half; k++) {
+    const i = j + k;
+    if (i < 0 || i >= n) { if (!quiet) shed(i < 0 ? -1 : 1, each * STEP, 0, 0); continue; }
+    deep[i] += each; if (!quiet) fresh[i] = .4;
+  }
+  dirty = true;
+}
+/* snow that has just been set down rounds itself off for a moment; the rest is left alone */
+function soften(dt) {
+  let any = false; tmp.fill(0);
+  for (let i = 0; i < n - 1; i++) {
+    if (fresh[i] <= 0 && fresh[i + 1] <= 0) continue;
+    const m = .2 * (deep[i] - deep[i + 1]); tmp[i] -= m; tmp[i + 1] += m; any = true;
+  }
+  if (!any) return false;
+  for (let i = 0; i < n; i++) { deep[i] += tmp[i]; if (fresh[i] > 0) fresh[i] -= dt; }
+  return true;
+}
+/* a heap pushed too high crumbles off the front of the box */
+function crest(i, dir, vx) {
+  if (deep[i] <= TALL) return;
+  tossed += (deep[i] - TALL) * STEP; deep[i] = TALL; let k = 0;
+  while (tossed >= CLUMP) {
+    tossed -= CLUMP; k++;
+    air.push(newClump(x0 + (i + .5) * STEP + rnd(-5, 5), flr[i] - TALL * rnd(.35, 1), dir * rnd(20, 140) + vx * .2, -rnd(40, 220), false));
+  }
+  if (k) fell(k * CLUMP);
+}
+/* a finger moving from a to b: the snow in its way is scooped up and set down just ahead, so it heaps up in front of the finger.
+   at the end of the box there is nowhere to set it down, and it goes over the edge */
+function pushSeg(ax, ay, bx, by, ms) {
+  const mx = bx - ax, my = by - ay, dist = Math.hypot(mx, my), dt = Math.max(ms, 4) / 1000;
+  const vx = clamp(mx / dt, -2600, 2600), vy = clamp(my / dt, -2600, 2600), sp = Math.hypot(vx, vy);
+  const dir = Math.abs(vx) > 40 ? Math.sign(vx) : 0, steps = Math.max(1, Math.ceil(dist / (R * .4)));
+  let moved = 0;
+  for (let k = 1; k <= steps; k++) {
+    const cx = ax + mx * k / steps, cy = ay + my * k / steps;
+    if (cx + R < x0 || cx - R > x1 || cy - R > base + 14 || cy + R < base - TALL - 40) continue;
+    let took = 0;
+    for (let i = column(cx - R), last = column(cx + R); i <= last; i++) {
+      const off = x0 + (i + .5) * STEP - cx; if (Math.abs(off) >= R) continue;
+      const half = Math.sqrt(R * R - off * off), top = cy - half, bot = cy + half, fl = flr[i], surf = fl - deep[i];
+      if (bot <= surf || top >= fl) continue;
+      const stays = Math.max(0, fl - Math.max(bot, surf)) + Math.max(0, Math.min(top, fl) - surf);
+      if (stays < deep[i]) { took += (deep[i] - stays) * STEP; deep[i] = stays; fresh[i] = .3; }
+    }
+    if (!took) continue;
+    moved += took;
+    if (sp > 250 && !calm) {                                                    /* a fast swipe sends some of it flying */
+      const up = took * clamp((sp - 250) / 1100, 0, .4); took -= up; tossed += up; let c = 0;
+      while (tossed >= CLUMP) {
+        tossed -= CLUMP; c++;
+        air.push(newClump(cx + dir * R + rnd(-6, 6), base - rnd(6, NEED * .7), vx * .4 + rnd(-90, 90), vy * .2 - rnd(140, 340), false));
+      }
+      if (c) fell(c * CLUMP);
+    }
+    for (const d of dir ? [dir] : [-1, 1]) {
+      const j = Math.floor((cx + d * (R + STEP) - x0) / STEP), each = took / (dir ? 1 : 2) / (14 * STEP);
+      for (let q = 0; q < 14; q++) {
+        const i = j + d * q;
+        if (i < 0) shed(-1, each * STEP, vx, vy); else if (i >= n) shed(1, each * STEP, vx, vy); else { deep[i] += each; fresh[i] = .4; crest(i, d, vx); }
+      }
+    }
+  }
+  if (moved) dirty = true;
+  return { moved, sp };
+}
+/* the last of it goes at once */
+function sweepOff() {
+  let left = 0; for (const c of air) c.land = false;
+  for (let i = 0; i < n; i++) {
+    left += deep[i] * STEP; const y = flr[i] - deep[i] / 2; deep[i] = 0; fresh[i] = 0;
+    while (left >= CLUMP && !calm) { left -= CLUMP; air.push(newClump(x0 + (i + .5) * STEP, y, rnd(-170, 170), -rnd(120, 340), false)); }
+  }
+  gone = full; dirty = true;
+}
+/* a fine speckle, so the snow reads as snow and not as a white shape */
+let grain = null, grainDark = null;
+function grainFor(dark) {
+  const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
+  for (let k = 0; k < 520; k++) {
+    const shade = Math.random() < .6;
+    x.fillStyle = shade ? 'rgba(' + (dark ? '60,80,120' : '96,122,170') + ',' + rnd(.05, dark ? .22 : .16).toFixed(3) + ')' : 'rgba(255,255,255,' + rnd(.2, .6).toFixed(3) + ')';
+    const r = rnd(.5, 1.3); x.beginPath(); x.arc(rnd(0, 96), rnd(0, 96), r, 0, 6.283); x.fill();
+  }
+  return c;
+}
+function drawDrift() {
+  px.setTransform(DPR, 0, 0, DPR, 0, 0); px.clearRect(0, 0, W, H);
+  let peak = 0; show.set(deep);                                                    /* what is drawn is a rounded-off version of the heights */
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 0; i < n; i++) { let sum = 0; for (let k = -2; k <= 2; k++) sum += show[clamp(i + k, 0, n - 1)]; tmp[i] = sum / 5; }
+    show.set(tmp);
+  }
+  for (let i = 0; i < n; i++) if (show[i] > peak) peak = show[i];
+  if (peak < .4) return;
+  const top = i => flr[i] - show[i] - bumpA[i] * Math.min(1, show[i] / 9);
+  const lip = i => flr[i] + Math.min(5.5, show[i] * .3) * (.5 + .5 * bumpB[i]);          /* how far it hangs over the front edge */
+  const p = new Path2D();
+  p.moveTo(x0, lip(0)); p.lineTo(x0, top(0));
+  for (let i = 0; i < n - 1; i++) { const xa = x0 + (i + .5) * STEP; p.quadraticCurveTo(xa, top(i), xa + STEP / 2, (top(i) + top(i + 1)) / 2); }
+  p.lineTo(x1, top(n - 1)); p.lineTo(x1, lip(n - 1));
+  for (let i = n - 1; i >= 0; i--) p.lineTo(x0 + (i + .5) * STEP, lip(i));
+  p.closePath();
+  px.save(); px.translate(0, 2.5); px.fillStyle = LOOK.cast; px.fill(p); px.restore();
+  const g = px.createLinearGradient(0, base - peak - 3, 0, base + 14);
+  g.addColorStop(0, LOOK.top); g.addColorStop(.5, LOOK.mid); g.addColorStop(1, LOOK.low);
+  px.fillStyle = g; px.fill(p);
+  if (LOOK.dark ? !grainDark : !grain) { if (LOOK.dark) grainDark = grainFor(true); else grain = grainFor(false); }
+  px.save(); px.clip(p); px.setTransform(1, 0, 0, 1, 0, 0);
+  px.fillStyle = px.createPattern(LOOK.dark ? grainDark : grain, 'repeat');
+  px.fillRect((x0 - 4) * DPR, (base - peak - 12) * DPR, (x1 - x0 + 8) * DPR, (peak + 40) * DPR);
+  px.restore();
+  if (LOOK.edge) {                                                               /* on a light page the white needs a faint outline */
+    px.strokeStyle = LOOK.edge; px.lineWidth = 1; px.lineJoin = 'round'; px.beginPath(); let pen = false;
+    for (let i = 0; i < n; i++) {
+      if (show[i] < 2.2) { pen = false; continue; }
+      const x = x0 + (i + .5) * STEP;
+      if (pen) px.lineTo(x, top(i));
+      else { if (i === 0) { px.moveTo(x0, lip(0)); px.lineTo(x0, top(0)); px.lineTo(x, top(i)); } else px.moveTo(x, top(i)); pen = true; }
+    }
+    if (pen) { px.lineTo(x1, top(n - 1)); px.lineTo(x1, lip(n - 1)); }
+    px.stroke();
+  }
+}
+
+/* ---------- everything in the air: falling flakes, clumps of pushed snow, glints on the drift ---------- */
+const TINTS = ['255,255,255', '248,251,254', '240,245,251', '231,239,249'];
+const SHAPES = [[[23, 34, 18], [38, 30, 19], [33, 38, 16]], [[21, 31, 16], [33, 33, 20], [45, 34, 14]], [[28, 28, 17], [38, 36, 18], [23, 38, 15], [43, 28, 12]]];
+function lumpOf(t, shape) {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  x.translate(32, 32); x.scale(1, .84); x.translate(-32, -32);
+  for (const [cx, cy, cr] of shape) {
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, cr);
+    g.addColorStop(0, 'rgba(' + t + ',1)'); g.addColorStop(.5, 'rgba(' + t + ',1)'); g.addColorStop(.8, 'rgba(' + t + ',.6)'); g.addColorStop(1, 'rgba(' + t + ',0)');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, cr, 0, 6.283); x.fill();
+  }
+  return c;
+}
+const clumps = [], shades = [];
+for (const shape of SHAPES) { for (const t of TINTS) clumps.push(lumpOf(t, shape)); }
+for (let i = 0; i < clumps.length; i++) shades.push(lumpOf('86,112,160', SHAPES[(i / TINTS.length) | 0]));
+function softDot(stops) {
+  const c = document.createElement('canvas'); c.width = c.height = 48;
+  const x = c.getContext('2d'), g = x.createRadialGradient(24, 24, 0, 24, 24, 24);
+  for (const [at, color] of stops) g.addColorStop(at, color);
+  x.fillStyle = g; x.fillRect(0, 0, 48, 48); return c;
+}
+const flakeLight = softDot([[0, 'rgba(142,166,204,.8)'], [.45, 'rgba(152,176,212,.45)'], [1, 'rgba(164,186,220,0)']]);
+const flakeDark = softDot([[0, 'rgba(255,255,255,1)'], [.35, 'rgba(255,255,255,.9)'], [.7, 'rgba(210,226,255,.25)'], [1, 'rgba(210,226,255,0)']]);
+const GLINT = ['255,140,186', '112,188,255', '255,198,104', '186,160,255'];
+let flakes = [], glints = [], haze = 0, boost = 0; const twinkles = [], sparks = [];
+function star(x, y, r, rgb, a) {
+  const q = r * .2;
+  fx.globalAlpha = a * .3; fx.drawImage(flakeDark, x - r * 1.7, y - r * 1.7, r * 3.4, r * 3.4); fx.globalAlpha = 1;
+  fx.fillStyle = 'rgba(' + rgb + ',' + Math.min(1, a).toFixed(3) + ')';
+  fx.beginPath(); fx.moveTo(x, y - r); fx.lineTo(x + q, y - q); fx.lineTo(x + r, y); fx.lineTo(x + q, y + q);
+  fx.lineTo(x, y + r); fx.lineTo(x - q, y + q); fx.lineTo(x - r, y); fx.lineTo(x - q, y - q); fx.closePath(); fx.fill();
+}
+function newFlake(anywhere) {
+  const z = Math.random();
+  return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8, z, r: .9 + z * z * 2.6, vy: 22 + z * 52,
+           ph: Math.random() * 6.283, sp: .5 + Math.random() * .9, amp: 5 + z * 16, ex: 0, ey: 0, lands: Math.random() < .8, tw: Math.random() < .18, hue: (Math.random() * 4) | 0 };
+}
+function sizeFall() {
+  const want = clamp(Math.round(W * H / 5400), 56, 170);
+  while (flakes.length < want) flakes.push(newFlake(true));
+  flakes.length = want;
+  glints = []; for (let k = 0; k < 46; k++) glints.push({ u: rnd(.03, .97), d: rnd(.25, .9), ph: rnd(0, 6.283), sp: rnd(1.3, 3.4), sz: rnd(3.4, 8), hue: k % 4 });
+}
+let hover = null;
+function drawFall(dt, now) {
+  fx.setTransform(DPR, 0, 0, DPR, 0, 0); fx.clearRect(0, 0, W, H);
+  haze += ((S.snow ? 1 : 0) - haze) * Math.min(1, dt * 7); twinkles.length = 0;
+  if (haze > .02) {
+    const dot = LOOK.dark ? flakeDark : flakeLight, near = hover && now - hover.t < 160 ? hover : null, room = amount() < (NEED + 2) * (x1 - x0);
+    for (const f of flakes) {
+      f.y += (f.vy + f.ey) * dt; f.ph += f.sp * dt; f.x += f.ex * dt; f.ex *= .93; f.ey *= .93;
+      if (near) {                                                                /* flakes scatter away from a moving finger */
+        const dx = f.x - near.x, dy = f.y - near.y, d = Math.hypot(dx, dy);
+        if (d < 90 && d > 1) { const k = (90 - d) * 40 * dt; f.ex += dx / d * k; f.ey += dy / d * k; }
+      }
+      const x = f.x + Math.sin(f.ph) * f.amp;
+      if (f.lands && x > x0 && x < x1 && f.y >= surface(x) && f.y < base + 16) { if (room) lay(x, FLAKE * (1 + 2.5 * boost), true); Object.assign(f, newFlake(false)); continue; }   /* most settle on the box */
+      if (f.y > H + 8 || f.y < -60 || f.x < -40 || f.x > W + 40) { Object.assign(f, newFlake(false)); continue; }
+      const d = f.r * 3.7; fx.globalAlpha = (.6 + f.z * .4) * haze; fx.drawImage(dot, x - d / 2, f.y - d / 2, d, d);
+      if (f.tw) { const a = Math.pow(Math.max(0, Math.sin(now / 1000 * (1.1 + f.sp) + f.ph * 3)), 12); if (a > .06) twinkles.push(x, f.y, (2.4 + f.r * 1.5) * (.6 + .4 * a), f.hue, a * haze); }
+    }
+  }
+  for (const c of air) {
+    if (c.wait > 0) continue;
+    if (!LOOK.dark) { fx.globalAlpha = .26; fx.drawImage(shades[c.s], c.x - c.r, c.y - c.r + 1.2, c.r * 2, c.r * 2); }
+    fx.globalAlpha = 1; fx.drawImage(clumps[c.s], c.x - c.r, c.y - c.r, c.r * 2, c.r * 2);
+  }
+  fx.globalAlpha = 1; if (LOOK.dark) fx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < twinkles.length; k += 5) star(twinkles[k], twinkles[k + 1], twinkles[k + 2], GLINT[twinkles[k + 3]], twinkles[k + 4]);
+  for (const g of glints) {
+    const x = x0 + g.u * (x1 - x0), ci = column(x), d = deep[ci]; if (d < 5) continue;
+    const a = Math.pow(.5 + .5 * Math.sin(now / 1000 * g.sp + g.ph), 4); if (a < .05) continue;
+    star(x, flr[ci] - d * g.d, g.sz * (.5 + .5 * a), GLINT[g.hue], a * .95);
+  }
+  for (let k = sparks.length - 1; k >= 0; k--) {                                 /* the burst of glitter when an opinion is sent */
+    const p = sparks[k]; p.t += dt; if (p.t >= p.life) { sparks.splice(k, 1); continue; }
+    p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    const a = 1 - p.t / p.life; star(p.x, p.y, p.r * (.5 + .5 * a), GLINT[p.hue], a);
+  }
+  fx.globalCompositeOperation = 'source-over';
+}
+function stepAir(dt) {
+  for (let k = air.length - 1; k >= 0; k--) {
+    const c = air[k];
+    if (c.wait > 0) { c.wait -= dt; continue; }
+    c.vy += 1400 * dt; c.x += c.vx * dt; c.y += c.vy * dt;
+    if (c.land) {
+      if (c.vy > 0 && c.x > x0 && c.x < x1 && c.y >= surface(c.x) - 2) {
+        if (deep[column(c.x)] < TALL - 3) { lay(c.x, c.vol, true); air.splice(k, 1); continue; }                              /* it came back down on the box */
+        c.land = false; c.vx = c.vx * .4 + rnd(-70, 70); c.vy = -rnd(40, 140); fell(c.vol);                          /* no room on the heap: it tumbles off the front */
+      } else if (c.y > base + 16) { c.land = false; fell(c.vol); }
+    }
+    if (c.y > H + 30) air.splice(k, 1);
+  }
+}
+
+/* ---------- the loop ---------- */
+const pointers = new Map(); let nudge = null, running = false, lastT = 0;
+function frame(now) {
+  const dt = Math.min(.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
+  if (nudge) stepNudge(now, dt);
+  let moved = 0; for (let k = 0; k < 6; k++) moved += settle(true);
+  if (soften(dt)) moved += 1;
+  if (moved > .02) dirty = true;
+  stepAir(dt);
+  const now2 = amount();
+  if (armed) { if (now2 > full) full = now2; if (pushed && now2 <= full * .12) finish(); }
+  else if (now2 >= begun * .4) { armed = true; gone = 0; note0 = -1; full = now2; stage.dataset.clear = "no"; }      /* it has snowed over again */
+  if (boost > 0) boost = Math.max(0, boost - dt / 14);
+  if (dirty) { drawDrift(); dirty = false; }
+  drawFall(dt, now);
+  if (S.snow || haze > .02 || air.length || sparks.length || moved > .02 || nudge || pointers.size) requestAnimationFrame(frame); else running = false;
+}
+function kick() { if (running) return; running = true; lastT = performance.now(); requestAnimationFrame(frame); }
+
+/* ---------- pushing: a finger on a phone, or just the mouse passing through ---------- */
+const local = e => { const s = stage.getBoundingClientRect(); return { x: e.clientX - s.left, y: e.clientY - s.top }; };
+function felt(r) {
+  if (!r.moved) return;
+  pushed = true;
+  nudge = null; buzz(6, 70); pushSound(r.moved, r.sp);
+}
+const fingers = 'ontouchstart' in window;
+function shut() {
+  if (!nameForm.hidden) { nameForm.hidden = true; field.blur(); }
+  if (!cardForm.hidden) { cardForm.hidden = true; if (cardForm.contains(document.activeElement)) document.activeElement.blur(); }
+  if (document.activeElement === opinion) opinion.blur();
+}
+pile.addEventListener('pointerdown', e => {
+  shut();
+  if (fingers && e.pointerType === 'touch') return;
+  unlock(); const p = local(e);
+  if (e.pointerType !== 'mouse') { try { pile.setPointerCapture(e.pointerId); } catch (err) {} }
+  pointers.set(e.pointerId, { x: p.x, y: p.y, t: e.timeStamp });
+  felt(pushSeg(p.x, p.y, p.x, p.y, 16)); kick();
+});
+pile.addEventListener('pointermove', e => {
+  if (fingers && e.pointerType === 'touch') return;
+  const p = local(e); hover = { x: p.x, y: p.y, t: performance.now() };
+  let P = pointers.get(e.pointerId);
+  if (!P) { if (e.pointerType === 'mouse') pointers.set(e.pointerId, { x: p.x, y: p.y, t: e.timeStamp }); kick(); return; }
+  const list = e.getCoalescedEvents ? e.getCoalescedEvents() : []; let moved = 0, sp = 0;
+  for (const ev of (list.length ? list : [e])) {
+    const q = local(ev), r = pushSeg(P.x, P.y, q.x, q.y, (ev.timeStamp - P.t) || 8);
+    moved += r.moved; sp = Math.max(sp, r.sp); P.x = q.x; P.y = q.y; P.t = ev.timeStamp;
+  }
+  felt({ moved, sp }); kick();
+});
+function lift(e) { if (fingers && e.pointerType === 'touch') return; if (e.pointerType !== 'mouse') pointers.delete(e.pointerId); unlock(); hush(); }
+pile.addEventListener('pointerup', lift);
+pile.addEventListener('pointercancel', lift);
+pile.addEventListener('pointerleave', e => { if (fingers && e.pointerType === 'touch') return; pointers.delete(e.pointerId); hover = null; hush(); });
+if (fingers) {
+  pile.addEventListener('touchstart', e => {
+    e.preventDefault(); unlock(); shut();
+    for (const t of e.changedTouches) { const p = local(t); pointers.set('t' + t.identifier, { x: p.x, y: p.y, t: e.timeStamp }); felt(pushSeg(p.x, p.y, p.x, p.y, 16)); }
+    kick();
+  }, { passive: false });
+  pile.addEventListener('touchmove', e => {
+    e.preventDefault(); let moved = 0, sp = 0;
+    for (const t of e.changedTouches) {
+      const P = pointers.get('t' + t.identifier); if (!P) continue;
+      const q = local(t), r = pushSeg(P.x, P.y, q.x, q.y, (e.timeStamp - P.t) || 8);
+      moved += r.moved; sp = Math.max(sp, r.sp); P.x = q.x; P.y = q.y; P.t = e.timeStamp; hover = { x: q.x, y: q.y, t: performance.now() };
+    }
+    felt({ moved, sp }); kick();
+  }, { passive: false });
+  const letGo = e => { for (const t of e.changedTouches) pointers.delete('t' + t.identifier); hover = null; unlock(); hush(); };
+  pile.addEventListener('touchend', letGo); pile.addEventListener('touchcancel', letGo);
+}
+stage.addEventListener('click', e => { unlock(); if (!e.target.closest('.namebar, .under')) { nameForm.hidden = true; cardForm.hidden = true; } });
+/* a small slump at one end, once, so it is plain the snow can come off */
+function startNudge() { if (pushed || calm || !armed) return; nudge = { t0: performance.now(), from: x1 - 34, to: x1 + 24, y: base - 6, last: null }; kick(); }
+function stepNudge(now, dt) {
+  const t = Math.min(1, (now - nudge.t0) / 560), x = nudge.from + (nudge.to - nudge.from) * t;
+  if (nudge.last !== null) pushSeg(nudge.last, nudge.y, x, nudge.y, Math.max(8, dt * 1000));
+  nudge.last = x; if (t >= 1) nudge = null;
+}
+
+/* ---------- a tap you can feel, where the phone allows it ---------- */
+const iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let lastBuzz = 0;
+function buzz(pattern, gap) {
+  const now = performance.now(); if (now - lastBuzz < (gap || 60)) return; lastBuzz = now;
+  try { if (navigator.vibrate) { navigator.vibrate(pattern); return; } } catch (e) {}
+  if (!iPhone) return;
+  try {                                    /* older iPhones tick when a hidden switch flips; newer ones ignore this */
+    const l = document.createElement('label'), c = document.createElement('input');
+    l.setAttribute('aria-hidden', 'true'); l.style.display = 'none'; c.type = 'checkbox'; c.setAttribute('switch', '');
+    l.appendChild(c); document.body.appendChild(l); l.click(); document.body.removeChild(l);
+  } catch (e) {}
+}
+
+/* ---------- the bells: soft and few, made in the browser, no audio files ---------- */
+let AC = null, master = null, room = null, waiting = null;
+let note0 = -1, lastTink = 0, lastJingle = 0, touchedPage = false;
+function ensureAudio() {
+  if (AC) return AC;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  try { AC = new Ctx(); } catch (e) { AC = null; return null; }
+  const comp = AC.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 20; comp.ratio.value = 4; comp.attack.value = .006; comp.release.value = .25;
+  master = AC.createGain(); master.gain.value = S.sound ? 1 : 0; master.connect(comp); comp.connect(AC.destination);
+  /* a little room around the bells: a decaying wash of noise used as an echo */
+  const len = Math.floor(AC.sampleRate * 2.6), ir = AC.createBuffer(2, len, AC.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < len; i++) { lp += ((Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4) - lp) * .3; d[i] = lp; } }
+  const conv = AC.createConvolver(), back = AC.createGain(); conv.buffer = ir; back.gain.value = .6;
+  room = AC.createGain(); room.gain.value = .6; room.connect(conv); conv.connect(back); back.connect(master);
+  return AC;
+}
+function unlock() {
+  touchedPage = true;
+  if (!S.sound && !AC) return;
+  const ac = ensureAudio(); if (!ac) return;
+  if (ac.state === 'running') return flush();
+  try { const p = ac.resume(); if (p && p.then) p.then(flush).catch(() => {}); } catch (e) {}
+}
+function flush() { if (AC && AC.state === 'running' && waiting) { const f = waiting; waiting = null; f(); } }
+function play(f, keep) {
+  if (!S.sound || (!AC && !touchedPage)) return;
+  const ac = ensureAudio(); if (!ac) return;
+  if (ac.state === 'running') f(); else { if (keep || !waiting || !waiting.keep) { waiting = f; f.keep = !!keep; } unlock(); }
+}
+function tone(freq, t, peak, dur, to) {
+  const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = freq;
+  g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(to); o.start(t); o.stop(t + dur + .05);
+}
+/* one soft bell: a pure note, a quieter octave over it and a little warmth under it, with a slow tail */
+function chime(freq, t, vel, dur) {
+  const out = AC.createGain(), pan = AC.createStereoPanner ? AC.createStereoPanner() : null;
+  out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(.21 * vel, t + .014); out.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  if (pan) { pan.pan.value = rnd(-.4, .4); out.connect(pan); pan.connect(master); pan.connect(room); } else { out.connect(master); out.connect(room); }
+  tone(freq, t, 1, dur, out); tone(freq * 2, t, .2, dur * .45, out); tone(freq * 3, t, .05, dur * .22, out); tone(freq / 2, t, .14, dur * .7, out);
+}
+/* eleven notes of a five-note scale, low to high. any two of them sound good together, and the more snow has gone the higher the next one */
+const CLIMB = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093];
+function fell(vol) {
+  gone += vol;
+  const now = performance.now(), step = Math.min(CLIMB.length - 1, Math.floor(gone / full * 12));
+  if (step > note0) {
+    const from = Math.max(note0 + 1, step - 2); note0 = step; buzz(9, 45);
+    play(() => { for (let k = from; k <= step; k++) chime(CLIMB[k], AC.currentTime + (k - from) * .07, .5, 1.9); });
+  } else if (now - lastTink > 220) {
+    lastTink = now;
+    play(() => chime(CLIMB[clamp(step + (Math.random() * 3 | 0) - 1, 0, CLIMB.length - 1)], AC.currentTime, .14, 1));
+  }
+}
+/* while the snow is being pushed, a light twinkle now and then */
+function pushSound(moved, sp) {
+  const now = performance.now();
+  if (now - lastJingle > 190) { lastJingle = now; play(() => chime(CLIMB[5 + (Math.random() * 6 | 0)] * 2, AC.currentTime, clamp(sp / 5200, .05, .14), .6)); }
+}
+function hush() {}
+const C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5, E6 = 1318.51, G6 = 1567.98;
+/* the box is clear: six soft notes going up, and a quiet chord under the last of them */
+function flourish() {
+  buzz([14, 40, 26], 0);
+  play(() => {
+    const t = AC.currentTime + .03;
+    [C5, E5, G5, C6, E6, G6].forEach((f, k) => chime(f, t + k * .09, .55, 2.6));
+    chime(C5 / 2, t + .5, .35, 3); chime(G5 / 2, t + .5, .25, 3);
+  }, true);
+}
+
+/* ---------- the few things that happen ---------- */
+function finish() {
+  if (!armed) return;
+  armed = false; pushed = true; nudge = null; sweepOff(); stage.dataset.clear = "yes";
+  applyName(true); flourish(); boost = 1; kick();                       /* and for a little while it snows harder, so the box is not bare for long */
+}
+clearBtn.addEventListener('click', () => { unlock(); finish(); });
+/* the reader's own name on their card */
+nameBtn.addEventListener('click', () => { cardForm.hidden = true; field.value = ''; nameForm.hidden = false; field.focus(); });
+field.addEventListener('keydown', e => { if (e.key === 'Escape') { nameForm.hidden = true; field.blur(); } });
+nameForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const typed = cleanName(field.value); nameForm.hidden = true; field.blur(); settlePage();
+  if (!typed) return;
+  S.name = typed; applyName(true); unlock(); buzz(10, 0); measure(true); kick();
+  play(() => { const t = AC.currentTime + .02; chime(C6, t, .5, 1.8); chime(E6, t + .09, .5, 1.8); chime(G6, t + .18, .5, 2); });
+});
+/* sharing: the phone's own share sheet where there is one, otherwise the link is copied */
+const NEWS = 'https://simibharaj.me/#write';
+let saidTimer = 0;
+function say(text, keep) { said.textContent = text; clearTimeout(saidTimer); saidTimer = setTimeout(() => { said.textContent = ''; }, keep || 7000); }
+async function pass(data) {
+  try { if (navigator.share) { await navigator.share(data); return 'shared'; } } catch (e) { if (e && e.name === 'AbortError') return 'stopped'; }
+  try { await navigator.clipboard.writeText(data.url); return 'copied'; } catch (e) { return ''; }
+}
+newsBtn.addEventListener('click', async () => {
+  unlock(); buzz(8, 0);
+  const how = await pass({ title: 'ai, in my opinion', text: "This is the AI newsletter I read. You'd like it.", url: NEWS });
+  if (how === 'copied') say('Link copied.'); else if (!how) say(NEWS, 20000);
+});
+
+/* a card of the reader's own: who it is to, who it is from, and a line they write. it all travels in the link */
+const mine = { from: '', msg: '' };
+function seasonal() {
+  const d = new Date(), m = d.getMonth(), day = d.getDate();
+  return m === 11 && day <= 25 ? 'Merry Christmas!' : m === 11 && day <= 30 ? 'Happy holidays!' : (m === 11 && day === 31) || (m === 0 && day === 1) ? 'Happy New Year!' : 'Warm wishes!';
+}
+shareBtn.addEventListener('click', () => {
+  unlock(); buzz(8, 0); nameForm.hidden = true;
+  cardTo.value = ''; cardFrom.value = mine.from || S.name; cardMsg.value = mine.msg || seasonal(); cardSaid.textContent = '';
+  cardForm.hidden = false; cardTo.focus();
+});
+cardShut.addEventListener('click', () => { cardForm.hidden = true; settlePage(); });
+cardForm.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { cardForm.hidden = true; return; }
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  if (e.target === cardTo) { e.preventDefault(); cardFrom.focus(); }
+  else if (e.target === cardFrom) { e.preventDefault(); cardMsg.focus(); }
+  else if (e.target === cardMsg) { e.preventDefault(); cardGo.click(); }
+});
+cardForm.addEventListener('submit', async e => {
+  e.preventDefault(); unlock(); buzz(8, 0);
+  const to = cleanName(cardTo.value), from = cleanName(cardFrom.value), msg = cleanMsg(cardMsg.value);
+  mine.from = from; mine.msg = msg;
+  if (preview) { cardSaid.textContent = 'Sending switches on once the card is on your site.'; return; }
+  const tail = [to, from, msg].map(inLink).join('~').replace(/~+$/, ''), url = location.origin + location.pathname + (tail ? '#' + tail : '');
+  const how = await pass({ title: 'Warm wishes', text: (to ? to + ', ' : '') + "I'm sending you some snow. Wipe it off the card.", url });
+  if (how === 'stopped') return;
+  cardSaid.textContent = how === 'shared' ? 'Sent. Who is next?' : how === 'copied' ? 'Link copied. Paste it to your friend.' : url;
+  cardTo.value = '';
+});
+[cardTo, cardFrom, cardMsg].forEach(el => el.addEventListener('blur', () => setTimeout(() => { if (!cardForm.contains(document.activeElement)) settlePage(); }, 60)));
+
+/* opinions: typed in the box and sent straight to Simi, with nothing to sign in to */
+const INBOX = 'https://us.i.posthog.com/i/v0/e/', KEY = 'phc_rvvAvB9S8o7coUaqNoLeqbDRumqsqZ7kFdsRqAbdVMxE';
+function cheer() {
+  const b = note.getBoundingClientRect(), s = stage.getBoundingClientRect(), cx = b.left - s.left + b.width / 2, cy = b.bottom - s.top - 34;
+  if (!calm) for (let k = 0; k < 36; k++) { const a = rnd(-Math.PI, 0), v = rnd(140, 430); sparks.push({ x: cx + rnd(-b.width * .42, b.width * .42), y: cy, vx: Math.cos(a) * v * .5, vy: Math.sin(a) * v, life: rnd(.7, 1.5), t: 0, r: rnd(3, 7), hue: k % 4 }); }
+  play(() => { const t = AC.currentTime + .02; [C6, E6, G6, 2093].forEach((f, k) => chime(f, t + k * .08, .5, 2)); });
+  kick();
+}
+let sending = false;
+sayForm.addEventListener('submit', async e => {
+  e.preventDefault(); if (sending) return;
+  const text = opinion.value.replace(/\s+/g, ' ').trim().slice(0, 400);
+  if (!text) { opinion.focus(); return; }
+  unlock(); buzz(10, 0);
+  if (preview) { opinion.value = ''; opinion.blur(); settlePage(); cheer(); say('Nothing is sent from this preview. On your site it goes straight to you.', 9000); return; }
+  sending = true; sayBtn.disabled = true; let ok = false;
+  try {
+    const r = await fetch(INBOX, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, keepalive: true,
+      body: JSON.stringify({ api_key: KEY, event: 'opinion shared', distinct_id: 'card-' + Math.random().toString(36).slice(2) + Date.now().toString(36),
+        properties: { opinion: text, reader_name: S.name, sent_by: S.from, card: 'warm wishes 2026', $process_person_profile: false, $geoip_disable: true } }) });
+    ok = r.ok;
+  } catch (err) {}
+  sending = false; sayBtn.disabled = false;
+  if (ok) { opinion.value = ''; opinion.blur(); settlePage(); cheer(); say('Sent to Simi. Thank you!'); return; }
+  let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (err) {}
+  say(copied ? 'That did not go through. Your words are copied. ' : 'That did not go through. ', 30000);
+  const a = document.createElement('a'); a.className = 'quiet'; a.href = 'https://ig.me/m/_simisim'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = copied ? 'Paste them to Simi here.' : 'Message Simi here.'; said.appendChild(a);
+});
+opinion.addEventListener('blur', () => setTimeout(settlePage, 60));
+function settlePage() { scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; stage.scrollTop = 0; }
+field.addEventListener('blur', () => setTimeout(settlePage, 60));
+snowBtn.addEventListener('click', () => { S.snow = !S.snow; snowBtn.setAttribute('aria-pressed', String(S.snow)); buzz(6, 0); kick(); });
+soundBtn.addEventListener('click', () => {
+  S.sound = !S.sound; soundBtn.setAttribute('aria-pressed', String(S.sound)); buzz(6, 0);
+  if (S.sound) unlock();
+  if (master) master.gain.setTargetAtTime(S.sound ? 1 : 0, AC.currentTime, .02);
+  if (S.sound) play(() => chime(E6, AC.currentTime + .02, .5, 1.4));
+});
+let lastW = 0, lastH = 0;
+addEventListener('resize', () => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (Math.abs(w - lastW) < 3 && Math.abs(h - lastH) < 3) return;
+  const turned = Math.abs(w - lastW) > 40; lastW = w; lastH = h;
+  measure(!turned); sizeFall(); kick();
+});
+
+/* ---------- start, and keep the name and the switches after a refresh of this page ---------- */
+function start(saved) {
+  saved = saved || {};
+  const linked = fromLink();
+  S.name = linked[0] || cleanName(saved.name) || ''; S.from = linked[1]; S.msg = linked[2];
+  dress();
+  if (typeof saved.snow === 'boolean') S.snow = saved.snow;
+  if (typeof saved.sound === 'boolean') S.sound = saved.sound;
+  haze = S.snow ? 1 : 0;
+  snowBtn.setAttribute('aria-pressed', String(S.snow)); soundBtn.setAttribute('aria-pressed', String(S.sound));
+  readLook(); applyName(false); measure(false); sizeFall();
+  lastW = stage.clientWidth; lastH = stage.clientHeight;
+  kick(); setTimeout(startNudge, 1700);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(pushed); kick(); });
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ name: S.name, snow: S.snow, sound: S.sound }));
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>
