@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Warm wishes | AI, in my opinion · Edition 10</title>
 <meta name="theme-color" content="#0b0f17">
-<meta name="description" content="Edition 10 of AI, in my opinion. A snow card: wipe the snow off, then send one to your friends with their name on it.">
+<meta name="description" content="Edition 10 of AI, in my opinion. A snow card. Wipe the snow off to read it.">
 <link rel="canonical" href="https://simibharaj.me/aiimo/10/">
 <meta property="og:title" content="Warm wishes">
-<meta property="og:description" content="There is snow on your card. Wipe it off, then send one to your friends.">
+<meta property="og:description" content="There is snow on your card. Wipe it off.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://simibharaj.me/aiimo/10/">
 <meta property="og:site_name" content="AI, in my opinion">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The words Warm wishes above a box with glittering snow lying on its top edge, at night">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Warm wishes">
-<meta name="twitter:description" content="There is snow on your card. Wipe it off, then send one to your friends.">
+<meta name="twitter:description" content="There is snow on your card. Wipe it off.">
 <meta name="twitter:image" content="https://simibharaj.me/aiimo/10/assets/cover.jpg">
 <meta name="twitter:image:alt" content="The words Warm wishes above a box with glittering snow lying on its top edge, at night">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6336f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 21.3V2.7M20.1 16.7 3.9 7.4M20.1 7.3 3.9 16.7'/%3E%3C/svg%3E">
@@ -61,61 +61,20 @@ button,input{font:inherit;color:inherit}
   .note .pub{font:italic 440 1.06em/1 var(--display);white-space:nowrap}
   .note .you{font:italic 460 1.08em/1 var(--display);color:var(--pink)}
   .note .sign{margin:14px 0 0;font:italic 460 27px/1.15 var(--display)}
-  .note .theirs{margin:2px 0 0;font-size:21px;line-height:1.45;overflow-wrap:anywhere;text-wrap:pretty}
-  .say{position:relative;z-index:3;display:flex;align-items:center;gap:8px;margin:18px -8px 0;padding:5px 5px 5px 14px;border:1px solid var(--line);border-radius:999px;
-    background:rgba(255,255,255,.045);-webkit-user-select:text;user-select:text}
-  .say:focus-within{border-color:rgba(255,134,174,.75)}
-  .say input{flex:1;min-width:0;height:40px;padding:0;border:0;outline:0;background:transparent;font-size:17px;color:var(--ink)}
-  .say input::placeholder{color:var(--soft);opacity:1}
-  .say button{flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--pink);color:#230a14;display:grid;place-items:center}
-  .say button[disabled]{opacity:.5}
-  .say button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-  .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .from{margin:0 0 10px;text-align:center;font-size:15px;color:var(--soft)}
-  .from[hidden]{display:none}
-  .ask{margin:0;max-width:31ch;text-align:center;font-size:15px;line-height:1.4}
-  .under{position:relative;z-index:3;display:grid;justify-items:center;gap:12px;margin-top:22px;font-size:15px;color:var(--soft)}
-  .share{height:42px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;background:var(--pink);color:#230a14;font:600 15px/1 var(--body)}
-  .share:hover{filter:brightness(1.07)}
-  .links{display:flex;gap:20px;margin:0;line-height:26px}
-  .links [hidden]{display:none}
-  .said{min-height:20px;margin:0;font-size:14px;text-align:center;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
-  .quiet{padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-  .quiet:hover{color:var(--ink)}
   @media (max-width:379px){.note{font-size:17px}}
-  @media (max-height:600px){.stage{padding:46px 0 8px}.under{margin-top:14px;gap:8px}}
   @media (max-height:500px){
     .stage{padding:44px 0 0}
     .greet{font-size:30px;margin-bottom:36px}
-    .note{padding:12px 20px 12px}.note p{margin-bottom:2px}.note .sign{margin-top:4px;font-size:22px}
-    .say{margin-top:8px}.say input{height:32px}.say button{width:30px;height:30px}
-    .under{margin-top:8px;gap:4px}.share{height:34px}.ask{display:none}.said{min-height:0}
-    .greet{margin-bottom:30px}
+    .note{padding:14px 20px 12px}.note .sign{margin-top:6px;font-size:23px}
   }
   </style>
   <div class="center">
-    <p class="from" id="fromLine" hidden></p>
     <h1 class="greet"><span id="lead">Warm wishes</span><em id="toName"></em></h1>
     <article class="note" id="note">
       <p>Thank you for reading <em class="pub">ai, in my opinion</em> this year.</p>
       <p>In 2027 I wanna hear <em class="you">your</em> opinions too!!!!!</p>
       <p class="sign">Love, Simi</p>
-      <form class="say" id="sayForm" novalidate>
-        <label class="hide" for="opinion">Your opinion</label>
-        <input id="opinion" name="opinion" type="text" placeholder="Type your opinion" autocomplete="off" maxlength="400" enterkeyhint="send">
-        <button type="submit" id="sayBtn" aria-label="Send to Simi" title="Send to Simi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-      </form>
     </article>
-    <div class="under">
-      <p class="ask">Bring a friend along for 2027.</p>
-      <button class="share" id="shareBtn" type="button">Send snow to a friend</button>
-      <p class="links">
-        <button class="quiet" id="newsBtn" type="button">Share the newsletter</button>
-        <button class="quiet" id="nameBtn" type="button" hidden>Add your name</button>
-        <a class="quiet" id="subBtn" href="https://simibharaj.me/#write" target="_blank" rel="noopener" hidden>Get the newsletter</a>
-      </p>
-      <p class="said" id="said" role="status" aria-live="polite"></p>
-    </div>
   </div>
 
   <!-- the snow: the drift on the box, then everything in the air -->
@@ -140,28 +99,11 @@ button,input{font:inherit;color:inherit}
   .switch .slash{display:none}
   .switch[aria-pressed="false"]{color:var(--soft);opacity:.75}
   .switch[aria-pressed="false"] .slash{display:block}
-  .namebar{position:absolute;z-index:4;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 60px);max-width:400px;margin:0 auto;padding:14px;
-    background:var(--box);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift);-webkit-user-select:text;user-select:text}
-  .namebar[hidden]{display:none}
-  .namebar label{display:block;margin-bottom:8px;font-size:15px;color:var(--soft)}
-  .namebar div{display:flex;gap:8px}
-  .namebar input{flex:1;min-width:0;height:46px;padding:0 12px;font-size:18px;background:transparent;border:1px solid var(--line);border-radius:10px}
-  .namebar button{height:46px;padding:0 18px;border:0;border-radius:10px;cursor:pointer;background:var(--pink);color:#fff;font:600 16px/1 var(--body)}
-  .namebar{max-height:calc(100% - 70px);overflow:auto}
-  .card{display:grid;gap:8px}
-  .card .cardhead{display:flex;align-items:center;justify-content:space-between;margin:0}
-  .card .cardhead b{font:italic 460 21px/1.1 var(--display)}
-  .card #cardShut{width:36px;height:36px;padding:0;background:none;color:var(--soft);font:400 26px/1 var(--body)}
-  .card .row label{width:44px;flex:none;margin:0;align-self:center}
-  .card textarea{display:block;width:100%;min-height:68px;padding:10px 12px;font:inherit;font-size:18px;line-height:1.35;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;resize:none}
-  .card #cardGo{width:100%;color:#230a14}
-  .card .cardsaid{margin:0;font-size:14px;color:var(--soft);text-align:center;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
-  .card .cardsaid:empty{display:none}
   .skip{position:absolute;z-index:4;left:-9999px;bottom:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--box)}
   .skip:focus{left:16px}
   </style>
   <header class="bar">
-    <a class="mark" href="https://simibharaj.me/#write" target="_blank" rel="noopener">ai, in my opinion</a>
+    <a class="mark" href="https://aiimo.substack.com" target="_blank" rel="noopener">ai, in my opinion</a>
     <div class="switches">
       <button class="switch" id="snowBtn" type="button" aria-pressed="true" aria-label="Falling snow" title="Falling snow">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.3L12 2.7M12 5.9L14.2 4.4M12 5.9L9.8 4.4M20.1 16.7L3.9 7.4M6.7 9L6.5 6.3M6.7 9L4.3 10.1M20.1 7.3L3.9 16.7M6.7 15.1L4.3 13.9M6.7 15.1L6.5 17.7M12 18.1L9.8 19.6M12 18.1L14.2 19.6M17.3 15.1L17.5 17.7M17.3 15.1L19.7 13.9M17.3 9L19.7 10.1M17.3 9L17.5 6.3"/><path class="slash" d="M4 20 20 4" stroke-width="2.2"/></svg>
@@ -171,22 +113,6 @@ button,input{font:inherit;color:inherit}
       </button>
     </div>
   </header>
-  <form class="namebar" id="nameForm" hidden novalidate>
-    <label for="firstName">Your first name</label>
-    <div>
-      <input id="firstName" name="firstName" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="done">
-      <button type="submit">Add</button>
-    </div>
-  </form>
-  <form class="namebar card" id="cardForm" hidden novalidate>
-    <p class="cardhead"><b>Send your own snow</b><button type="button" id="cardShut" aria-label="Close">&times;</button></p>
-    <div class="row"><label for="cardTo">To</label><input id="cardTo" type="text" placeholder="Their first name" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="next"></div>
-    <div class="row"><label for="cardFrom">From</label><input id="cardFrom" type="text" placeholder="Your first name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="next"></div>
-    <label class="hide" for="cardMsg">Your message</label>
-    <textarea id="cardMsg" rows="2" maxlength="140" enterkeyhint="send" placeholder="Your message"></textarea>
-    <button type="submit" id="cardGo">Send</button>
-    <p class="cardsaid" id="cardSaid" role="status" aria-live="polite"></p>
-  </form>
   <button class="skip" id="clearBtn" type="button">Clear the snow</button>
 </main>
 
@@ -195,17 +121,13 @@ button,input{font:inherit;color:inherit}
 'use strict';
 const $ = id => document.getElementById(id);
 const stage = $('stage'), note = $('note'), greet = document.querySelector('.greet'), pile = $('pile'), fall = $('fall'), lead = $('lead'), toName = $('toName'),
-      shareBtn = $('shareBtn'), said = $('said'), nameBtn = $('nameBtn'), nameForm = $('nameForm'), field = $('firstName'), clearBtn = $('clearBtn'),
-      sayForm = $('sayForm'), opinion = $('opinion'), sayBtn = $('sayBtn'), newsBtn = $('newsBtn'), subBtn = $('subBtn'), fromLine = $('fromLine'), ask = document.querySelector('.ask'),
-      cardForm = $('cardForm'), cardTo = $('cardTo'), cardFrom = $('cardFrom'), cardMsg = $('cardMsg'), cardGo = $('cardGo'), cardSaid = $('cardSaid'), cardShut = $('cardShut'),
+      clearBtn = $('clearBtn'),
       snowBtn = $('snowBtn'), soundBtn = $('soundBtn');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
 /* what the page remembers: the name and the two switches */
-const S = { name: '', from: '', msg: '', snow: !calm, sound: true };
-/* a private preview has no link of its own to pass on, and sends nothing */
-const preview = !!window.claude || /claudeusercontent\.com$|claude\.ai$/.test(location.hostname);
+const S = { name: '', snow: !calm, sound: true };
 
 /* ---------- the name ---------- */
 function cleanName(raw) {
@@ -215,40 +137,17 @@ function cleanName(raw) {
   if (s && s === s.toLowerCase()) s = s.replace(/(^|[\s\-'])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
   return s;
 }
-/* a reader's own words for a friend: plain text only, one short message */
-function cleanMsg(raw) {
-  return String(raw || '').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140).trim();
-}
-/* a personal link ends in the name, like .../#Dana or .../#Mary_Ann. a card a reader sends on also says who it is from and what they wrote: .../#Dana~Priya~Merry_Christmas%21 */
-function fromLink() {
-  const h = location.hash.slice(1), out = ['', '', ''];
-  if (!h || /^(settings|sidebar|customize|upgrade|downloads|comment-.*)$/i.test(h)) return out;
-  const parts = h.split('~');
-  for (let k = 0; k < 3; k++) {
-    let p = k < 2 ? parts[k] || '' : parts.slice(2).join('~');
-    try { p = decodeURIComponent(p.replace(/_/g, ' ')); } catch (e) { p = ''; }
-    out[k] = k < 2 ? cleanName(p) : cleanMsg(p);
-  }
-  return out;
-}
-const inLink = t => encodeURIComponent(t).replace(/[!'()*~]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()).replace(/_/g, '%5F').replace(/%20/g, '_');
-/* a card that came from a reader shows their words in the box in place of Simi's note */
-function dress() {
-  const theirs = !!S.msg;
-  fromLine.hidden = !S.from; fromLine.textContent = S.from ? S.from + ' sent you some snow.' : '';
-  if (theirs) {
-    note.textContent = '';
-    const p = document.createElement('p'); p.className = 'theirs'; p.textContent = S.msg; note.appendChild(p);
-    if (S.from) { const g = document.createElement('p'); g.className = 'sign'; g.textContent = S.from; note.appendChild(g); }
-  }
-  ask.hidden = theirs; shareBtn.textContent = theirs || S.from ? 'Send your own snow' : 'Send snow to a friend';
-  subBtn.hidden = !S.from && !theirs; newsBtn.hidden = !!S.from || theirs;
+/* a personal link ends in the name, like .../#Dana or .../#Mary_Ann */
+function nameFromLink() {
+  let h = location.hash.slice(1);
+  if (!h || /^(settings|sidebar|customize|upgrade|downloads|comment-.*)$/i.test(h)) return '';
+  try { h = decodeURIComponent(h.split('~')[0]); } catch (e) { return ''; }
+  return cleanName(h);
 }
 function applyName(pop) {
   const n = S.name;
   lead.textContent = n ? 'Warm wishes, ' : 'Warm wishes';
   toName.textContent = n;
-  nameBtn.hidden = !!n;
   document.title = n ? 'Warm wishes, ' + n : 'Warm wishes from Simi';
   if (pop && n && !calm) { toName.classList.remove('pop'); void toName.offsetWidth; toName.classList.add('pop'); }
 }
@@ -485,7 +384,7 @@ function softDot(stops) {
 const flakeLight = softDot([[0, 'rgba(142,166,204,.8)'], [.45, 'rgba(152,176,212,.45)'], [1, 'rgba(164,186,220,0)']]);
 const flakeDark = softDot([[0, 'rgba(255,255,255,1)'], [.35, 'rgba(255,255,255,.9)'], [.7, 'rgba(210,226,255,.25)'], [1, 'rgba(210,226,255,0)']]);
 const GLINT = ['255,140,186', '112,188,255', '255,198,104', '186,160,255'];
-let flakes = [], glints = [], haze = 0, boost = 0; const twinkles = [], sparks = [];
+let flakes = [], glints = [], haze = 0, boost = 0; const twinkles = [];
 function star(x, y, r, rgb, a) {
   const q = r * .2;
   fx.globalAlpha = a * .3; fx.drawImage(flakeDark, x - r * 1.7, y - r * 1.7, r * 3.4, r * 3.4); fx.globalAlpha = 1;
@@ -535,11 +434,6 @@ function drawFall(dt, now) {
     const a = Math.pow(.5 + .5 * Math.sin(now / 1000 * g.sp + g.ph), 4); if (a < .05) continue;
     star(x, flr[ci] - d * g.d, g.sz * (.5 + .5 * a), GLINT[g.hue], a * .95);
   }
-  for (let k = sparks.length - 1; k >= 0; k--) {                                 /* the burst of glitter when an opinion is sent */
-    const p = sparks[k]; p.t += dt; if (p.t >= p.life) { sparks.splice(k, 1); continue; }
-    p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-    const a = 1 - p.t / p.life; star(p.x, p.y, p.r * (.5 + .5 * a), GLINT[p.hue], a);
-  }
   fx.globalCompositeOperation = 'source-over';
 }
 function stepAir(dt) {
@@ -572,7 +466,7 @@ function frame(now) {
   if (boost > 0) boost = Math.max(0, boost - dt / 14);
   if (dirty) { drawDrift(); dirty = false; }
   drawFall(dt, now);
-  if (S.snow || haze > .02 || air.length || sparks.length || moved > .02 || nudge || pointers.size) requestAnimationFrame(frame); else running = false;
+  if (S.snow || haze > .02 || air.length || moved > .02 || nudge || pointers.size) requestAnimationFrame(frame); else running = false;
 }
 function kick() { if (running) return; running = true; lastT = performance.now(); requestAnimationFrame(frame); }
 
@@ -584,13 +478,7 @@ function felt(r) {
   nudge = null; buzz(6, 70); pushSound(r.moved, r.sp);
 }
 const fingers = 'ontouchstart' in window;
-function shut() {
-  if (!nameForm.hidden) { nameForm.hidden = true; field.blur(); }
-  if (!cardForm.hidden) { cardForm.hidden = true; if (cardForm.contains(document.activeElement)) document.activeElement.blur(); }
-  if (document.activeElement === opinion) opinion.blur();
-}
 pile.addEventListener('pointerdown', e => {
-  shut();
   if (fingers && e.pointerType === 'touch') return;
   unlock(); const p = local(e);
   if (e.pointerType !== 'mouse') { try { pile.setPointerCapture(e.pointerId); } catch (err) {} }
@@ -615,7 +503,7 @@ pile.addEventListener('pointercancel', lift);
 pile.addEventListener('pointerleave', e => { if (fingers && e.pointerType === 'touch') return; pointers.delete(e.pointerId); hover = null; hush(); });
 if (fingers) {
   pile.addEventListener('touchstart', e => {
-    e.preventDefault(); unlock(); shut();
+    e.preventDefault(); unlock();
     for (const t of e.changedTouches) { const p = local(t); pointers.set('t' + t.identifier, { x: p.x, y: p.y, t: e.timeStamp }); felt(pushSeg(p.x, p.y, p.x, p.y, 16)); }
     kick();
   }, { passive: false });
@@ -631,7 +519,7 @@ if (fingers) {
   const letGo = e => { for (const t of e.changedTouches) pointers.delete('t' + t.identifier); hover = null; unlock(); hush(); };
   pile.addEventListener('touchend', letGo); pile.addEventListener('touchcancel', letGo);
 }
-stage.addEventListener('click', e => { unlock(); if (!e.target.closest('.namebar, .under')) { nameForm.hidden = true; cardForm.hidden = true; } });
+stage.addEventListener('click', () => unlock());
 /* a small slump at one end, once, so it is plain the snow can come off */
 function startNudge() { if (pushed || calm || !armed) return; nudge = { t0: performance.now(), from: x1 - 34, to: x1 + 24, y: base - 6, last: null }; kick(); }
 function stepNudge(now, dt) {
@@ -733,93 +621,6 @@ function finish() {
   applyName(true); flourish(); boost = 1; kick();                       /* and for a little while it snows harder, so the box is not bare for long */
 }
 clearBtn.addEventListener('click', () => { unlock(); finish(); });
-/* the reader's own name on their card */
-nameBtn.addEventListener('click', () => { cardForm.hidden = true; field.value = ''; nameForm.hidden = false; field.focus(); });
-field.addEventListener('keydown', e => { if (e.key === 'Escape') { nameForm.hidden = true; field.blur(); } });
-nameForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const typed = cleanName(field.value); nameForm.hidden = true; field.blur(); settlePage();
-  if (!typed) return;
-  S.name = typed; applyName(true); unlock(); buzz(10, 0); measure(true); kick();
-  play(() => { const t = AC.currentTime + .02; chime(C6, t, .5, 1.8); chime(E6, t + .09, .5, 1.8); chime(G6, t + .18, .5, 2); });
-});
-/* sharing: the phone's own share sheet where there is one, otherwise the link is copied */
-const NEWS = 'https://simibharaj.me/#write';
-let saidTimer = 0;
-function say(text, keep) { said.textContent = text; clearTimeout(saidTimer); saidTimer = setTimeout(() => { said.textContent = ''; }, keep || 7000); }
-async function pass(data) {
-  try { if (navigator.share) { await navigator.share(data); return 'shared'; } } catch (e) { if (e && e.name === 'AbortError') return 'stopped'; }
-  try { await navigator.clipboard.writeText(data.url); return 'copied'; } catch (e) { return ''; }
-}
-newsBtn.addEventListener('click', async () => {
-  unlock(); buzz(8, 0);
-  const how = await pass({ title: 'ai, in my opinion', text: "This is the AI newsletter I read. You'd like it.", url: NEWS });
-  if (how === 'copied') say('Link copied.'); else if (!how) say(NEWS, 20000);
-});
-
-/* a card of the reader's own: who it is to, who it is from, and a line they write. it all travels in the link */
-const mine = { from: '', msg: '' };
-function seasonal() {
-  const d = new Date(), m = d.getMonth(), day = d.getDate();
-  return m === 11 && day <= 25 ? 'Merry Christmas!' : m === 11 && day <= 30 ? 'Happy holidays!' : (m === 11 && day === 31) || (m === 0 && day === 1) ? 'Happy New Year!' : 'Warm wishes!';
-}
-shareBtn.addEventListener('click', () => {
-  unlock(); buzz(8, 0); nameForm.hidden = true;
-  cardTo.value = ''; cardFrom.value = mine.from || S.name; cardMsg.value = mine.msg || seasonal(); cardSaid.textContent = '';
-  cardForm.hidden = false; cardTo.focus();
-});
-cardShut.addEventListener('click', () => { cardForm.hidden = true; settlePage(); });
-cardForm.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { cardForm.hidden = true; return; }
-  if (e.key !== 'Enter' || e.shiftKey) return;
-  if (e.target === cardTo) { e.preventDefault(); cardFrom.focus(); }
-  else if (e.target === cardFrom) { e.preventDefault(); cardMsg.focus(); }
-  else if (e.target === cardMsg) { e.preventDefault(); cardGo.click(); }
-});
-cardForm.addEventListener('submit', async e => {
-  e.preventDefault(); unlock(); buzz(8, 0);
-  const to = cleanName(cardTo.value), from = cleanName(cardFrom.value), msg = cleanMsg(cardMsg.value);
-  mine.from = from; mine.msg = msg;
-  if (preview) { cardSaid.textContent = 'Sending switches on once the card is on your site.'; return; }
-  const tail = [to, from, msg].map(inLink).join('~').replace(/~+$/, ''), url = location.origin + location.pathname + (tail ? '#' + tail : '');
-  const how = await pass({ title: 'Warm wishes', text: (to ? to + ', ' : '') + "I'm sending you some snow. Wipe it off the card.", url });
-  if (how === 'stopped') return;
-  cardSaid.textContent = how === 'shared' ? 'Sent. Who is next?' : how === 'copied' ? 'Link copied. Paste it to your friend.' : url;
-  cardTo.value = '';
-});
-[cardTo, cardFrom, cardMsg].forEach(el => el.addEventListener('blur', () => setTimeout(() => { if (!cardForm.contains(document.activeElement)) settlePage(); }, 60)));
-
-/* opinions: typed in the box and sent straight to Simi, with nothing to sign in to */
-const INBOX = 'https://us.i.posthog.com/i/v0/e/', KEY = 'phc_rvvAvB9S8o7coUaqNoLeqbDRumqsqZ7kFdsRqAbdVMxE';
-function cheer() {
-  const b = note.getBoundingClientRect(), s = stage.getBoundingClientRect(), cx = b.left - s.left + b.width / 2, cy = b.bottom - s.top - 34;
-  if (!calm) for (let k = 0; k < 36; k++) { const a = rnd(-Math.PI, 0), v = rnd(140, 430); sparks.push({ x: cx + rnd(-b.width * .42, b.width * .42), y: cy, vx: Math.cos(a) * v * .5, vy: Math.sin(a) * v, life: rnd(.7, 1.5), t: 0, r: rnd(3, 7), hue: k % 4 }); }
-  play(() => { const t = AC.currentTime + .02; [C6, E6, G6, 2093].forEach((f, k) => chime(f, t + k * .08, .5, 2)); });
-  kick();
-}
-let sending = false;
-sayForm.addEventListener('submit', async e => {
-  e.preventDefault(); if (sending) return;
-  const text = opinion.value.replace(/\s+/g, ' ').trim().slice(0, 400);
-  if (!text) { opinion.focus(); return; }
-  unlock(); buzz(10, 0);
-  if (preview) { opinion.value = ''; opinion.blur(); settlePage(); cheer(); say('Nothing is sent from this preview. On your site it goes straight to you.', 9000); return; }
-  sending = true; sayBtn.disabled = true; let ok = false;
-  try {
-    const r = await fetch(INBOX, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, keepalive: true,
-      body: JSON.stringify({ api_key: KEY, event: 'opinion shared', distinct_id: 'card-' + Math.random().toString(36).slice(2) + Date.now().toString(36),
-        properties: { opinion: text, reader_name: S.name, sent_by: S.from, card: 'warm wishes 2026', $process_person_profile: false, $geoip_disable: true } }) });
-    ok = r.ok;
-  } catch (err) {}
-  sending = false; sayBtn.disabled = false;
-  if (ok) { opinion.value = ''; opinion.blur(); settlePage(); cheer(); say('Sent to Simi. Thank you!'); return; }
-  let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (err) {}
-  say(copied ? 'That did not go through. Your words are copied. ' : 'That did not go through. ', 30000);
-  const a = document.createElement('a'); a.className = 'quiet'; a.href = 'https://ig.me/m/_simisim'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = copied ? 'Paste them to Simi here.' : 'Message Simi here.'; said.appendChild(a);
-});
-opinion.addEventListener('blur', () => setTimeout(settlePage, 60));
-function settlePage() { scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; stage.scrollTop = 0; }
-field.addEventListener('blur', () => setTimeout(settlePage, 60));
 snowBtn.addEventListener('click', () => { S.snow = !S.snow; snowBtn.setAttribute('aria-pressed', String(S.snow)); buzz(6, 0); kick(); });
 soundBtn.addEventListener('click', () => {
   S.sound = !S.sound; soundBtn.setAttribute('aria-pressed', String(S.sound)); buzz(6, 0);
@@ -838,9 +639,7 @@ addEventListener('resize', () => {
 /* ---------- start, and keep the name and the switches after a refresh of this page ---------- */
 function start(saved) {
   saved = saved || {};
-  const linked = fromLink();
-  S.name = linked[0] || cleanName(saved.name) || ''; S.from = linked[1]; S.msg = linked[2];
-  dress();
+  S.name = nameFromLink() || cleanName(saved.name) || '';
   if (typeof saved.snow === 'boolean') S.snow = saved.snow;
   if (typeof saved.sound === 'boolean') S.sound = saved.sound;
   haze = S.snow ? 1 : 0;
